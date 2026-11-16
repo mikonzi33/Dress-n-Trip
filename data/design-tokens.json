@@ -1,0 +1,21 @@
+{
+  "brand": "Dress’n Trip",
+  "colors": {
+    "forest": "#10382F",
+    "forestDeep": "#092A24",
+    "cream": "#F7F4EA",
+    "sand": "#E6D8C5",
+    "olive": "#74795B",
+    "limeAccent": "#E6EBA8",
+    "text": "#172B25",
+    "muted": "#6F746C",
+    "border": "#E4DED2"
+  },
+  "fonts": {
+    "heading": "Cormorant Garamond / Georgia",
+    "body": "Inter / system-ui"
+  },
+  "target": "French market, accessible mid-range, mobile-first, editorial warmth, reliable commerce UX",
+  "slogan": "Voyagez léger, restez organisé.",
+  "secondary_slogan": "De la valise au placard, sans tout déballer."
+}

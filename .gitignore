@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+dist/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+playwright-report/
+test-results/
+.openai/*.tar.gz
+.openai/source-workflow-state.json

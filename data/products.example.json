@@ -1,0 +1,128 @@
+[
+  {
+    "id": "dressing-s",
+    "slug": "dressing-de-voyage-cabine",
+    "name": "Dressing de voyage — Format cabine",
+    "category": "Dressing de voyage",
+    "priceEUR": 24.9,
+    "currency": "EUR",
+    "status": "concept_demo",
+    "description": "Organisateur de voyage suspendu pour courts séjours. Les dimensions et caractéristiques définitives restent à valider.",
+    "variants": [
+      {
+        "id": "dressing-s-vert-olive",
+        "name": "Vert olive",
+        "colorHex": "#74795B",
+        "image": "/images/catalog/vert-olive-reference-crop.png",
+        "available": true,
+        "sku": "DNT-S-01"
+      },
+      {
+        "id": "dressing-s-beige",
+        "name": "Beige",
+        "colorHex": "#DDC7AC",
+        "image": "/images/catalog/beige-reference-crop.png",
+        "available": true,
+        "sku": "DNT-S-02"
+      },
+      {
+        "id": "dressing-s-anthracite",
+        "name": "Anthracite",
+        "colorHex": "#424444",
+        "image": "/images/catalog/anthracite-reference-crop.png",
+        "available": true,
+        "sku": "DNT-S-03"
+      },
+      {
+        "id": "dressing-s-bleu-marine",
+        "name": "Bleu marine",
+        "colorHex": "#263D58",
+        "image": "/images/catalog/bleu-marine-reference-crop.png",
+        "available": true,
+        "sku": "DNT-S-04"
+      },
+      {
+        "id": "dressing-s-terracotta",
+        "name": "Terracotta",
+        "colorHex": "#A85B42",
+        "image": "/images/catalog/terracotta-reference-crop.png",
+        "available": true,
+        "sku": "DNT-S-05"
+      }
+    ]
+  },
+  {
+    "id": "dressing-l",
+    "slug": "dressing-de-voyage-grand-format",
+    "name": "Dressing de voyage — Grand format",
+    "category": "Dressing de voyage",
+    "priceEUR": 34.9,
+    "currency": "EUR",
+    "status": "concept_demo",
+    "description": "Organisateur suspendu pour grandes valises. Taille, poids et matière à confirmer par prototype.",
+    "variants": [
+      {
+        "id": "dressing-l-vert-olive",
+        "name": "Vert olive",
+        "colorHex": "#74795B",
+        "image": "/images/catalog/vert-olive-reference-crop.png",
+        "available": true,
+        "sku": "DNT-L-01"
+      },
+      {
+        "id": "dressing-l-beige",
+        "name": "Beige",
+        "colorHex": "#DDC7AC",
+        "image": "/images/catalog/beige-reference-crop.png",
+        "available": true,
+        "sku": "DNT-L-02"
+      },
+      {
+        "id": "dressing-l-anthracite",
+        "name": "Anthracite",
+        "colorHex": "#424444",
+        "image": "/images/catalog/anthracite-reference-crop.png",
+        "available": true,
+        "sku": "DNT-L-03"
+      },
+      {
+        "id": "dressing-l-bleu-marine",
+        "name": "Bleu marine",
+        "colorHex": "#263D58",
+        "image": "/images/catalog/bleu-marine-reference-crop.png",
+        "available": true,
+        "sku": "DNT-L-04"
+      },
+      {
+        "id": "dressing-l-terracotta",
+        "name": "Terracotta",
+        "colorHex": "#A85B42",
+        "image": "/images/catalog/terracotta-reference-crop.png",
+        "available": true,
+        "sku": "DNT-L-05"
+      }
+    ]
+  },
+  {
+    "id": "packing-cubes",
+    "slug": "pochettes-de-compression",
+    "name": "Set de pochettes de compression",
+    "category": "Accessoires",
+    "priceEUR": 19.9,
+    "currency": "EUR",
+    "status": "proposed_not_verified",
+    "description": "Accessoire complémentaire proposé pour la démonstration. Pas encore un produit confirmé.",
+    "variants": []
+  },
+  {
+    "id": "garment-cover",
+    "slug": "housse-de-voyage",
+    "name": "Housse à vêtements de voyage",
+    "category": "Accessoires",
+    "priceEUR": 14.9,
+    "currency": "EUR",
+    "status": "proposed_not_verified",
+    "description": "Accessoire complémentaire proposé pour la démonstration. Pas encore un produit confirmé.",
+    "variants": []
+  }
+]
