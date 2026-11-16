@@ -15,3 +15,11 @@ Repères pour les prochains agents :
 - Les sources d’images sont incluses dans `assets/generated/` et les conversions reproductibles via `npm run assets`. Le concept est à trois compartiments et deux crochets avec sangles crème. Les deux formats partagent les mêmes rendus sans échelle.
 - GitHub demandé : `mikonzi33/Dress-n-Trip`. Conserver l’identité du projet dans `.openai/hosting.json` pour les mises à jour Sites ; ne pas créer un second projet.
 - Tests locaux : `PLAYWRIGHT_CHANNEL=chrome npm run test:browser` pour Chrome installé, ou `npx playwright install chromium` puis `npm run test:browser`. CI utilise Chromium. Préférer le build statique pour le test de livraison.
+
+## 2026-11-16 15:33 - Codex
+
+- Task: corriger le déploiement Vercel `NEXT_NO_ROUTES_MANIFEST` pour l’export statique.
+- Changed: `vercel.json` utilise `framework: null` ; commande `npm run build`, sortie `out` et en-têtes de sécurité conservés. Aucun changement de conception ou de comportement de la boutique.
+- Verified: `npm run build` réussi ; contrôle JSON confirmant que seul `framework` change et présence des pages exportées dans `out/`.
+- Memory: pour ce déploiement statique, conserver le preset Vercel « Other » (`framework: null`), afin de servir `out/` sans le traitement serveur Next.js. Documentation : https://vercel.com/docs/project-configuration/vercel-json#framework.
+- Next: vérifier le statut Vercel associé au commit poussé sur `main`.
