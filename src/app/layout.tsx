@@ -7,6 +7,7 @@ import { SiteFooter, SiteHeader, ShopRuntime } from '@/components/shell';
 import { origin } from '@/lib/seo';
 import './globals.css';
 import './atelier.css';
+import './configurator.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     default: 'Dress’n Trip — Le Dressing Atelier',
     template: '%s | Dress’n Trip',
   },
-  description: `Le Dressing Atelier : deux étagères réglables et un blocage à vis intérieur. Évolution en plastique en développement à ${announcedPrice}, boutique de démonstration.`,
+  description: `Le Dressing Atelier : deux étagères réglables, quatre finitions dont trois habillages en cuir vegan, pièces d’aspect métal en plastique peint argenté. Démonstration à ${announcedPrice}.`,
   applicationName: 'Dress’n Trip',
   icons: { icon: '/icon.png' },
   openGraph: {

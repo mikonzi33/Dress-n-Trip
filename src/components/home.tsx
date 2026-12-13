@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Layers3, Luggage, ShieldCheck, PanelLeftClose, Grip, Sparkles, Plus } from 'lucide-react';
-import { currentVariant, money, productHref } from '@/lib/catalog';
+import { currentVariant, variants, money, productHref } from '@/lib/catalog';
 import { designDetails } from '@/lib/product-design';
 import { AddToCart, FavoriteButton } from './shop-controls';
 
@@ -19,7 +19,8 @@ export function Hero() {
         </h1>
         <p>
           Deux étagères qui montent et descendent, trois espaces à composer. Le module de voyage
-          évolue vers une structure en plastique, avec la légèreté comme priorité.
+          évolue vers une structure en plastique, mate ou habillée de cuir vegan, avec la légèreté
+          comme priorité.
         </p>
         <div className="atelier-hero-actions">
           <Link href={productHref()} className="button button-green">
@@ -164,9 +165,9 @@ export function QualitySection() {
           <em>Un objectif de légèreté.</em>
         </h2>
         <p>
-          Un corps et deux étagères en plastique sont envisagés. Une finition mate, ivoire et taupe,
-          donne le ton ; plastique teinté ou surface peinte restent des options à comparer. Le
-          dessin privilégie des parois fines et des fixations discrètes.
+          Un corps et deux étagères en plastique sont envisagés, en finition mate ivoire et taupe ou
+          avec un habillage fin en cuir vegan : kaki, café foncé ou café clair. Les pièces d’aspect
+          métallisé sont prévues en plastique peint argenté.
         </p>
         <p>
           Des mousses encadrent les fixations dans le dessin. Des bandes souples légèrement
@@ -276,36 +277,54 @@ export function Benefits() {
   );
 }
 export function AtelierOffer() {
+  const [selectedFinish, setSelectedFinish] = useState(variants[1]);
   return (
-    <section className="section atelier-offer">
+    <section id="finitions" className="section atelier-offer" aria-labelledby="finishes-title">
       <div className="atelier-offer-visual">
         <Image
-          src={currentVariant.image}
-          alt={currentVariant.alt}
+          src={selectedFinish.image}
+          alt={selectedFinish.alt}
           width={1100}
           height={1100}
           sizes="(max-width: 760px) 90vw, 45vw"
         />
       </div>
       <div className="atelier-offer-copy">
-        <span className="eyebrow">Le prochain chapitre de Dress’n Trip</span>
-        <h2>Le Dressing Atelier</h2>
+        <span className="eyebrow">Quatre finitions, votre façon de voyager</span>
+        <h2 id="finishes-title">Le même module. Votre signature.</h2>
         <p>
-          Deux étagères réglables, une structure en plastique envisagée et une finition projetée
-          ivoire & taupe. La légèreté reste un objectif à vérifier sur prototype.
+          Plastique mat ou habillage en cuir vegan : composez l’allure de votre Atelier, puis
+          essayez la hauteur des deux étagères dans l’espace de personnalisation.
+        </p>
+        <div className="home-finish-options" role="group" aria-label="Les finitions de l’Atelier">
+          {variants.map((variant) => (
+            <button
+              key={variant.sku}
+              type="button"
+              aria-pressed={variant.sku === selectedFinish.sku}
+              onClick={() => setSelectedFinish(variant)}
+            >
+              <span style={{ background: variant.color.hex }} aria-hidden="true" />
+              {variant.color.name}
+            </button>
+          ))}
+        </div>
+        <p className="home-selected-finish" aria-live="polite">
+          <strong>{selectedFinish.color.name}</strong> · {selectedFinish.color.materialLabel}
         </p>
         <strong className="atelier-offer-price">{money(currentVariant.price)}</strong>
         <span className="atelier-price-label">Prix annoncé pour le projet</span>
         <div className="atelier-offer-controls">
-          <AddToCart variant={currentVariant} />
-          <FavoriteButton sku={currentVariant.sku} />
+          <AddToCart variant={selectedFinish} />
+          <FavoriteButton sku={selectedFinish.sku} />
         </div>
-        <Link href={productHref()} className="text-link">
-          Voir tous les détails
+        <Link href={productHref(selectedFinish)} className="text-link">
+          Personnaliser ce modèle
         </Link>
         <p className="atelier-disclosure">
           Simulation uniquement. Aucun paiement, aucune réservation de stock ni expédition.
-          Composition et caractéristiques définitives à confirmer.
+          Composition, poids et prix définitifs des finitions vegan à confirmer. Montant affiché
+          commun aux configurations de démonstration.
         </p>
       </div>
     </section>

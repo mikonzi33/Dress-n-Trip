@@ -47,7 +47,7 @@ export const imageLabels = {
   concept: {
     badge: 'Rendu du concept Atelier',
     caption:
-      'Projection générée : corps et étagères en plastique envisagés. Géométrie des guidages, assemblages et poids à valider sur un prochain prototype.',
+      'Projection générée : structure et étagères en plastique, habillage vegan en option. Pièces d’aspect métallisé en plastique peint argenté. Géométrie, matières et poids à valider. Les détails communs sont illustrés en finition ivoire.',
   },
   prototype: {
     badge: 'Photo du prototype actuel',
@@ -79,7 +79,7 @@ export const designDetails = [
   {
     id: 'plastic',
     title: 'La légèreté comme objectif',
-    text: 'Un corps et des étagères en plastique sont envisagés, avec une finition mate, teintée ou peinte. Épaisseur, polymère, assemblage et poids seront déterminés sur prototype.',
+    text: 'Un corps et des étagères en plastique, avec une finition mate ou un habillage en cuir vegan fin. Les pièces d’aspect métallisé sont prévues en plastique peint argenté. Épaisseur, assemblage et poids seront testés sur prototype.',
     image: gallery[0],
     icon: 'layers',
   },

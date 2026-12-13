@@ -12,10 +12,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Read `README.md`, `docs/HANDOFF.md` and the original `CODEX_MASTER_PROMPT.md` before substantive changes.
 - Preserve the cream/forest brand and the rigid three-compartment product direction documented in `docs/ATELIER_DESIGN.md`. Distinguish the photographed physical prototype from the projected premium Atelier design.
-- The module has exactly two independently height-adjustable internal shelves, secured by interior screw locks (owner-confirmed prototype principle). Current projected direction is thin plastic body and shelves, ivory/taupe matte or optional painted finish. Low weight is a design goal, not a measured specification; the old leather trunk rendering is superseded.
+- The module has exactly two independently height-adjustable internal shelves, secured by interior screw locks (owner-confirmed prototype principle). Current projected direction is thin plastic body and shelves: ivory/taupe matte plus thin vegan wraps in khaki, dark coffee and light coffee. All metallic-looking appearance parts are silver-painted plastic. Low weight is a design goal, not a measured specification; the old bulky trunk rendering is superseded.
 - Keep the store in explicitly labeled demo mode until real business, product, payment and fulfillment details are validated. Never fabricate reviews, certifications, partnerships, specifications or availability.
 - Active product data lives in `src/lib/catalog.ts`; use integer cents and stable variant SKUs.
-- The current development model is `DNT-AT-01` at 3499 cents. Additional sizes and finishes are planned, not current inventory. Keep legacy product URL aliases and the explicit retirement notice for old cart/favorite SKUs.
+- The Atelier demo has four projected finish SKUs: `DNT-AT-01`, `DNT-AT-KH`, `DNT-AT-CF`, `DNT-AT-CL`, all using 3499 cents for simulation; final vegan finish prices remain unconfirmed. Keep legacy product URL aliases, selected finish query links and the retirement notice for old SKUs. Shelf sliders are an illustrative preview, not saved cart configuration or validated dimensions.
 - Keep shared data outside client component modules. Preserve SSR-safe store hydration and the absence of personal data in demo receipts.
 - Run lint, typecheck, unit tests and build for application changes; run the relevant browser tests for shopping or accessibility changes.
 - Keep changes committed and pushed to the configured GitHub remote. Add concise handoff context in `docs/HANDOFF.md` after meaningful work.

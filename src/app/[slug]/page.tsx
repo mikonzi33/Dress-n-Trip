@@ -79,7 +79,7 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
             ...productFaq,
             {
               title: 'Quelle finition est envisagée ?',
-              text: 'Le rendu Atelier explore un corps et des étagères en plastique mat ivoire et taupe. Une matière teintée ou une finition peinte sont des options à valider. Le prototype photographié est clair. Les autres couleurs et les futurs formats restent à l’étude.',
+              text: 'Quatre finitions sont proposées à la découverte : plastique mat ivoire et taupe, ou habillage en cuir vegan kaki, café foncé et café clair sur la même structure plastique. Les pièces d’aspect métallique sont en plastique peint argenté dans le projet. Composition, poids, tenue des finitions et tarifs définitifs restent à valider.',
             },
             {
               title: 'Mon panier et mes favoris sont-ils sauvegardés ?',

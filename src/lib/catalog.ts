@@ -1,5 +1,46 @@
-/** Current project model. Future sizes and finishes are not commercial variants. */
-export const colors = [{ id: 'ivoire-taupe', name: 'Ivoire & taupe', hex: '#c4b29a' }] as const;
+/** Selectable concept finishes for one model; these are not manufactured inventory. */
+export const colors = [
+  {
+    id: 'ivoire-taupe',
+    name: 'Ivoire & taupe',
+    hex: '#c4b29a',
+    material: 'plastic',
+    materialLabel: 'Plastique mat',
+    sku: 'DNT-AT-01',
+    image: '/images/atelier/open.webp',
+    alt: 'Projection du Dressing Atelier en plastique ivoire et taupe : deux étagères réglables, vis de blocage intérieures et façade ouverte',
+  },
+  {
+    id: 'vegan-kaki',
+    name: 'Kaki',
+    hex: '#74745a',
+    material: 'vegan',
+    materialLabel: 'Habillage en cuir vegan',
+    sku: 'DNT-AT-KH',
+    image: '/images/atelier/vegan-kaki.webp',
+    alt: 'Projection du Dressing Atelier avec habillage extérieur en cuir vegan kaki envisagé, deux étagères réglables et façade ouverte',
+  },
+  {
+    id: 'vegan-cafe',
+    name: 'Café foncé',
+    hex: '#4b342c',
+    material: 'vegan',
+    materialLabel: 'Habillage en cuir vegan',
+    sku: 'DNT-AT-CF',
+    image: '/images/atelier/vegan-cafe.webp',
+    alt: 'Projection du Dressing Atelier avec habillage extérieur en cuir vegan café foncé envisagé, deux étagères réglables et façade ouverte',
+  },
+  {
+    id: 'vegan-caramel',
+    name: 'Café clair',
+    hex: '#b68252',
+    material: 'vegan',
+    materialLabel: 'Habillage en cuir vegan',
+    sku: 'DNT-AT-CL',
+    image: '/images/atelier/vegan-caramel.webp',
+    alt: 'Projection du Dressing Atelier avec habillage extérieur en cuir vegan café clair envisagé, deux étagères réglables et façade ouverte',
+  },
+] as const;
 export type ColorId = (typeof colors)[number]['id'];
 export type FormatId = 'atelier';
 export const products = [
@@ -11,7 +52,7 @@ export const products = [
     price: 3499,
     code: 'AT',
     description:
-      'Deux étagères réglables en hauteur, trois espaces à organiser et un blocage intérieur à vis. Une évolution à corps et étagères en plastique envisagés, avec la légèreté comme objectif de conception.',
+      'Deux étagères réglables en hauteur, trois espaces à organiser et un blocage intérieur à vis. Une structure en plastique envisagée, à explorer en finition mate ou avec un habillage extérieur en cuir vegan projeté. La légèreté reste un objectif de conception.',
   },
 ];
 export type Product = (typeof products)[number];
@@ -26,9 +67,9 @@ export function variantFor(format: FormatId, color: ColorId) {
   return {
     ...product,
     color: shade,
-    sku: 'DNT-AT-01',
-    image: '/images/atelier/open.webp',
-    alt: 'Projection du Dressing Atelier en plastique ivoire et taupe : deux étagères réglables, vis de blocage intérieures et façade ouverte',
+    sku: shade.sku,
+    image: shade.image,
+    alt: shade.alt,
     stock: 'demo' as const,
   };
 }
@@ -36,7 +77,12 @@ export type Variant = ReturnType<typeof variantFor>;
 export const variants = products.flatMap((p) => colors.map((c) => variantFor(p.id, c.id)));
 export const currentVariant = variants[0];
 export const findVariant = (sku: string) => variants.find((v) => v.sku === sku);
-export const productHref = (v: Variant = currentVariant) => `/produit/${v.slug}/`;
+export const productHref = (v: Variant = currentVariant) => {
+  const path = `/produit/${v.slug}/`;
+  return v.color.id === currentVariant.color.id
+    ? path
+    : `${path}?couleur=${encodeURIComponent(v.color.id)}`;
+};
 export const money = (cents: number) =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(cents / 100);
 export const announcedPrice = money(currentVariant.price);
@@ -58,7 +104,7 @@ export function filterCatalog(filters: CatalogFilters) {
   return variants
     .filter((v) => {
       const haystack = normalize(
-        `${v.name} ${v.label} ${v.color.name} mini dressing rigide amovible trois compartiments deux étagères réglables hauteur vis plastique léger cabine silicone mousse suspension ${v.sku}`,
+        `${v.name} ${v.label} ${v.color.name} ${v.color.materialLabel} mini dressing rigide amovible trois compartiments deux étagères réglables hauteur vis plastique léger cabine silicone mousse suspension clips joint fermoirs quincaillerie plastique peint argenté ${v.sku}`,
       );
       return (
         words.every((word) => haystack.includes(word)) &&

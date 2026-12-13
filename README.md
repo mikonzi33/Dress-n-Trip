@@ -1,6 +1,6 @@
 # Dress’n Trip
 
-Une boutique française fonctionnelle en **Next.js App Router, TypeScript, React et Tailwind CSS**. La version actuelle présente **Le Dressing Atelier**, un seul modèle en développement, au prix annoncé de **34,99 €** (`3499` centimes, SKU `DNT-AT-01`). L’identité Dress’n Trip associe crème, vert forêt et titres Cormorant Garamond à une direction produit fine, en plastique mat ivoire et taupe. La légèreté est un objectif de conception ; aucun poids mesuré n’est annoncé.
+Une boutique française fonctionnelle en **Next.js App Router, TypeScript, React et Tailwind CSS**. La version actuelle présente **Le Dressing Atelier**, un module en développement décliné en **quatre finitions de démonstration** : plastique Ivoire & taupe, vegan Kaki, vegan Café foncé et vegan Café clair. Le prix de base annoncé est **34,99 €** (`3499` centimes), utilisé pour les quatre finitions dans la simulation ; les tarifs finaux des habillages vegan restent à valider. L’identité Dress’n Trip associe crème, vert forêt et titres Cormorant Garamond à un produit fin, avec la légèreté comme objectif de conception et aucun poids mesuré annoncé.
 
 **Cette version est une démonstration complète, pas un service de vente actif.** Elle ne prend aucun paiement et ne transmet aucune commande. Le prix est celui annoncé pour le projet ; les caractéristiques finales, la fiscalité et les conditions commerciales restent à valider avant la vente. Les photos du prototype actuel et les rendus de la version Atelier projetée sont identifiés séparément.
 
@@ -29,10 +29,10 @@ Le build produit **`out/`**, un site statique avec du JavaScript React réelleme
 ## Ce qui fonctionne
 
 - Accueil responsive : présentation Atelier, deux étagères réglables formant trois compartiments, explication du blocage à vis intérieur, distinction entre prototype, référence technique et design projeté, puis histoire de marque.
-- Catalogue d’un seul modèle : recherche insensible aux accents, filtres de catégorie/modèle/finition projetée, tri, résultat vide et réinitialisation. Les formats et coloris supplémentaires sont à l’étude.
-- Fiche actuelle `/produit/dressing-de-voyage-atelier/` : prix annoncé, quantité, galerie du module ouvert, schéma de réglage, détail du mécanisme, référence technique et photos du prototype, agrandissement et accordéons. Les anciennes URL cabine et grand format restent utilisables comme alias et indiquent la nouvelle URL canonique.
+- Catalogue du même modèle en quatre finitions projetées : recherche insensible aux accents, filtres de catégorie/modèle/finition, tri, résultat vide et réinitialisation. D’autres formats restent à l’étude.
+- Fiche actuelle `/produit/dressing-de-voyage-atelier/` : choix fonctionnel de finition, prix de simulation, quantité, galerie adaptée, schéma de réglage, détail du mécanisme, référence technique et photos du prototype, agrandissement et accordéons. Deux curseurs illustrent le réglage indépendant des étagères. Les anciennes URL cabine et grand format restent utilisables comme alias et indiquent la nouvelle URL canonique.
 - Panier persistant avec fusion du même SKU, quantité de 1 à 20, retrait, sous-total et total en centimes entiers. Tiroir accessible depuis l’en-tête et panier complet.
-- Favoris persistants pour le SKU actuel, avec retrait et ajout au panier. Les anciennes sélections des modèles remplacés sont retirées à l’hydratation, avec une notification invitant à revoir le nouveau produit. Pas de compte factice.
+- Favoris persistants par SKU de finition, avec retrait et ajout de la configuration choisie au panier. Les anciennes sélections des modèles remplacés sont retirées à l’hydratation, avec une notification invitant à revoir le produit actuel. Pas de compte factice.
 - Commande de démonstration : formulaire français validé, récapitulatif, consentement explicite, annulation et succès exacts. Aucune saisie de carte.
 - Contact et newsletter : validation locale, retours d’état honnêtes, aucun envoi ou abonnement externe simulé.
 - Histoire, savoir-faire, trois articles de conseils originaux, FAQ, livraison/retours et pages légales provisoires.
@@ -56,16 +56,16 @@ src/
     commande/           Démonstration, succès et annulation
   components/           Navigation, cartes, catalogue, galerie, panier et formulaires
   lib/
-    catalog.ts          Source de vérité : modèle Atelier, prix, SKU, alias et filtres
+    catalog.ts          Source de vérité : modèle Atelier, 4 finitions/SKU, prix, alias et filtres
     commerce.ts         Calculs et validation des données persistées
     store.ts            Zustand, hydratation et stockage local tolérant aux erreurs
     forms.ts            Validation du formulaire de livraison
     content.ts          Contenus éditoriaux et textes provisoires
     product-faq.ts      FAQ commune au serveur et au client
     seo.ts              Origine et métadonnées
-public/images/atelier/  Projection actuelle, vue ouverte, réglage et mécanisme intérieur
+public/images/atelier/  Projections des 4 finitions, vues ouvertes, réglage et mécanisme
 public/images/prototype/ Photos du prototype et référence technique distincte
-assets/generated/       Source de la projection actuelle ; anciens concepts archivés
+assets/generated/       Sources des 4 planches actuelles ; anciens concepts archivés
 assets/prototype/       Photos extraites de la présentation et référence de réglage fournie
 assets/brand/           Logo de marque approuvé
 references/             Références historiques du projet
@@ -99,13 +99,15 @@ PLAYWRIGHT_CHANNEL=chrome npm run test:browser
 
 Pour une autre instance déjà en fonctionnement, définir `PLAYWRIGHT_BASE_URL`. Les captures de l’accueil se trouvent dans `docs/qa/`. Le rapport HTML détaillé est généré dans `playwright-report/` (ignoré par Git). La CI installe Chromium et exécute ces tests sur le build statique.
 
-La suite actuelle comprend 17 tests métier/persistance et 22 cas navigateur sur les deux tailles d’écran. Elle couvre notamment le prix annoncé, les alias des anciennes fiches, la suppression des SKU remplacés lors de l’hydratation et les parcours de démonstration. Voir `docs/VERIFICATION.md` pour le dernier résultat de validation.
+La suite couvre les données du catalogue, les prix et calculs, les finitions, le stockage, les alias des anciennes fiches et les parcours de démonstration sur les deux tailles d’écran. Consulter `docs/VERIFICATION.md` pour les effectifs et le dernier résultat de validation.
 
 ## Stockage et confidentialité de la démonstration
 
 `dress-n-trip-shop-v1` dans `localStorage` contient seulement les SKU, quantités et favoris. Les données sont normalisées à la lecture ; un prix altéré dans le navigateur ne remplace pas le catalogue. Le stockage désactivé n’empêche pas la navigation, mais la persistance n’est alors pas garantie.
 
-La clé reste identique pour reconnaître les anciennes sélections. Seul `DNT-AT-01` est un SKU actif : les anciens SKU sont supprimés du panier et des favoris à l’hydratation, puis une notification invite à consulter le modèle et son nouveau prix. Une ancienne sélection n’est jamais convertie silencieusement en achat du nouveau modèle.
+La clé reste identique pour reconnaître les anciennes sélections. Les quatre SKU actifs sont `DNT-AT-01` (plastique), `DNT-AT-KH` (vegan Kaki), `DNT-AT-CF` (vegan Café foncé) et `DNT-AT-CL` (vegan Café clair). Les SKU des modèles remplacés sont supprimés du panier et des favoris à l’hydratation, puis une notification invite à consulter le catalogue actuel. Une ancienne sélection n’est jamais convertie silencieusement en achat d’un autre modèle.
+
+La personnalisation conserve la finition choisie au moyen de son SKU. Les deux curseurs d’étagère sont une prévisualisation CSS du réglage physique ; leurs hauteurs ne sont enregistrées ni dans le panier ni dans les récapitulatifs et ne constituent pas une commande de fabrication sur mesure. Aucun nom, monogramme ou autre donnée personnelle n’est recueilli par cette prévisualisation.
 
 La commande conserve dans `sessionStorage` un récapitulatif non personnel : référence `DEMO-…`, date, SKU, quantités et total. **Nom, adresse et e-mail n’y figurent pas** et ne sont jamais envoyés. Les récapitulatifs déjà créés conservent leurs valeurs d’origine ; ils ne sont pas recalculés au nouveau tarif. Les formulaires contact/newsletter n’enregistrent aucune donnée. Aucun service de paiement, de messagerie, d’analytics ou de gestion de stock n’est connecté.
 
@@ -115,13 +117,15 @@ Le prototype repose sur un **cadre rigide et deux étagères réglables indépen
 
 La référence `assets/prototype/adjustable-reference.png` complète cette explication. Elle est présentée comme une **référence technique**, séparément des photographies du prototype physique. Les précisions actuelles sur les deux étagères mobiles et la demande de plastique pour la prochaine version priment sur les descriptions plus anciennes du dossier.
 
-La source actuelle de projection est `assets/generated/atelier-lightweight-v4.png`. Cette planche générée montre une coque fine et deux étagères réglables, dans une finition mate projetée ivoire et taupe. Les fichiers `overview.webp`, `open.webp`, `adjustment.webp` et `mechanism.webp` sous `public/images/atelier/` en sont les vues optimisées : ensemble, module ouvert, schéma technique de réglage et détail des vis intérieures. Ce sont des rendus de conception, pas des photographies supplémentaires du prototype fabriqué. La version intermédiaire `atelier-lightweight-v3.png` reste archivée et ne sert plus de source aux visuels courants.
+Les quatre sources actuelles sont les planches `assets/generated/atelier-plastic-silver-v5.png`, `atelier-vegan-kaki-v5.png`, `atelier-vegan-cafe-v5.png` et `atelier-vegan-caramel-v5.png`. Elles montrent la même base plastique fine et ses deux étagères réglables, avec quatre finitions de projection. Les trois versions vegan ajoutent un habillage extérieur fin ; elles conservent le gabarit du module, sans le transformer en malle volumineuse.
 
-La composition exacte du plastique, ses épaisseurs, le traitement de surface éventuel, la masse finale, la résistance et la compatibilité avec d’autres bagages restent à confirmer. Une finition peinte peut être envisagée ; elle n’est pas publiée comme une caractéristique validée. La finesse de la coque et l’objectif de légèreté ne constituent pas une mesure de poids ni une preuve de performance.
+Les fichiers `overview.webp`, `open.webp`, `adjustment.webp` et `mechanism.webp` sous `public/images/atelier/` proviennent de la planche plastique : vue d’ensemble, module ouvert, schéma technique et détail intérieur. Les trois paires `vegan-kaki.webp` / `vegan-kaki-overview.webp`, `vegan-cafe.webp` / `vegan-cafe-overview.webp` et `vegan-caramel.webp` / `vegan-caramel-overview.webp` montrent respectivement les finitions Kaki, Café foncé et Café clair. Tous sont des rendus de conception, pas des photographies du prototype fabriqué. Les planches précédentes restent archivées.
+
+Les pièces d’aspect métallisé sont prévues en **plastique peint argenté**, notamment les crochets, clips, boutons et languettes. Cet aspect visuel ne confirme pas la matière du filetage intérieur ou de tous les éléments porteurs. Le polymère de la coque et des étagères, les habillages vegan, leurs épaisseurs, la peinture, la masse finale, la résistance et la compatibilité avec les bagages restent à valider. La finesse de la coque et l’objectif de légèreté ne constituent pas une mesure de poids ni une preuve de performance.
 
 La prochaine version prévoit une façade fine en plastique fermée par clips et un joint périphérique, des bandes de mousse à l’avant et à l’arrière de la ligne des vis et des guides, ainsi que de fines bandes de silicone ou d’élastomère légèrement agrippantes à l’avant et à l’arrière de chaque étagère et du fond. Ces aménagements, comme la suspension, sont des **évolutions proposées et non validées, absentes du prototype photographié**.
 
-L’objectif est de limiter les petits déplacements des vêtements sans retenir les peluches ni marquer les tissus. L’adhérence, le contact textile, les mousses, les clips et le joint devront être essayés. Aucune immobilité totale, étanchéité ou propriété « sans peluches » n’est garantie. Les anciennes directions chocolat/cognac à aspect cuir et teinte laiton, ainsi que les concepts textiles suspendus, restent des archives ; elles ne définissent plus le produit actuel. Le modèle actif conserve le SKU `DNT-AT-01`, la finition projetée `ivoire-taupe` et le prix annoncé de 34,99 €.
+L’objectif est de limiter les petits déplacements des vêtements sans retenir les peluches ni marquer les tissus. L’adhérence, le contact textile, les mousses, les clips et le joint devront être essayés. Aucune immobilité totale, étanchéité ou propriété « sans peluches » n’est garantie. Les anciennes projections volumineuses chocolat/cognac à détails teinte laiton, ainsi que les concepts textiles suspendus, restent des archives. La direction actuelle est celle des quatre modules fins à éléments en plastique peint argenté, avec un prix de base annoncé de 34,99 € pour la simulation.
 
 Voir [docs/ASSETS.md](docs/ASSETS.md) pour les emplacements et [docs/ATELIER_DESIGN.md](docs/ATELIER_DESIGN.md) pour la provenance de la projection actuelle. Les anciens prompts restent archivés dans `docs/IMAGE_PROMPTS.md`. `npm run assets` exécute `scripts/prepare-current-assets.mjs` et reconstruit les WebP actuels à partir des sources incluses, sans appel API ni chemin propre à un ordinateur. Les photos du produit final devront remplacer les projections avant la vente, avec une mise à jour des libellés et des spécifications vérifiées.
 

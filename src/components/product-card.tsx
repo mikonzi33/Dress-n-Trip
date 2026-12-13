@@ -31,7 +31,9 @@ export function ProductCard({
         <Link href={productHref(initial)} className="card-title">
           {initial.name}
         </Link>
-        <p className="card-color">{initial.color.name} · Finition projetée</p>
+        <p className="card-color">
+          {initial.color.name} · {initial.color.materialLabel}
+        </p>
         <p className="card-description">
           Deux étagères réglables, trois espaces et un blocage intérieur à vis.
         </p>

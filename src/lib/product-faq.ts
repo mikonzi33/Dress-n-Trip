@@ -9,7 +9,15 @@ export const productFaq = [
   },
   {
     title: 'Quelle différence entre le prototype et la projection Atelier ?',
-    text: 'Les photos du cadre clair montrent le prototype physique à deux étagères réglables et blocage interne à vis. Les rendus Atelier projettent un corps et des étagères en plastique, dans des tons mats ivoire et taupe. La façade à clips et son joint, la suspension et les bandes souples intérieures restent des ajouts prévus, absents du prototype photographié.',
+    text: 'Les photos du cadre clair montrent le prototype physique à deux étagères réglables et blocage interne à vis. Les rendus Atelier projettent une base fine en plastique, en finition Ivoire & taupe ou avec un habillage fin en cuir vegan Kaki, Café foncé ou Café clair. La façade à clips et son joint, la suspension et les bandes souples restent des ajouts prévus, absents du prototype photographié.',
+  },
+  {
+    title: 'Les pièces argentées sont-elles en métal ?',
+    text: 'Les pièces d’aspect métallisé sont prévues en plastique peint argenté : crochets, clips, boutons et languettes. Cette finition ne confirme pas la matière du filetage intérieur ni celle de tous les éléments porteurs. Leur construction, la tenue de la peinture et leur résistance doivent être validées.',
+  },
+  {
+    title: 'Que puis-je personnaliser dans la démonstration ?',
+    text: 'Vous pouvez choisir entre quatre finitions projetées : plastique Ivoire & taupe, vegan Kaki, vegan Café foncé et vegan Café clair. Deux curseurs illustrent le réglage en hauteur des étagères. Seule la finition choisie, identifiée par son SKU, est ajoutée au panier ; les hauteurs de prévisualisation ne sont pas conservées, car elles illustrent le réglage physique du module.',
   },
   {
     title: 'Comment se ferme la façade et sera-t-elle étanche ?',
@@ -21,10 +29,10 @@ export const productFaq = [
   },
   {
     title: 'Le module sera-t-il léger ?',
-    text: 'La légèreté est une priorité de conception pour le corps et les étagères en plastique envisagés. Aucun poids final, polymère, revêtement ou niveau de charge n’est encore validé. Ils seront précisés après essais sur une version complète. Un seul modèle en développement est présenté ; des formats et coloris supplémentaires restent à l’étude. Les vêtements, la valise et les éléments de décor ne sont pas inclus.',
+    text: 'La légèreté est une priorité de conception pour la base plastique et les habillages vegan fins envisagés. Aucun poids final, polymère, revêtement ou niveau de charge n’est encore validé. Ils seront précisés après essais sur une version complète. Les quatre finitions sont des projections de ce même modèle ; d’autres formats restent à l’étude. Les vêtements, la valise et les décors ne sont pas inclus.',
   },
   {
     title: 'Puis-je passer une vraie commande ?',
-    text: 'Pas encore. Le prix affiché est le prix annoncé pour le modèle en développement, mais cette boutique reste une démonstration. Aucun paiement, aucune réservation de stock ni aucune expédition réelle ne sont effectués. Les matières, caractéristiques finales et conditions commerciales doivent être validées avant le lancement.',
+    text: 'Pas encore. Le prix de base annoncé sert au calcul de la démonstration pour les quatre finitions ; le tarif final des habillages vegan reste à valider. Aucun paiement, aucune réservation de stock ni aucune expédition réelle ne sont effectués. Les matières, caractéristiques finales et conditions commerciales doivent être validées avant le lancement.',
   },
 ];

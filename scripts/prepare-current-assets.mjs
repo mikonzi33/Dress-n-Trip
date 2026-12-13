@@ -11,7 +11,7 @@ await sharp('assets/prototype/adjustable-reference.png')
   .resize({ width: 900, withoutEnlargement: true })
   .webp({ quality: 91 })
   .toFile('public/images/prototype/adjustable-reference.webp');
-const source = 'assets/generated/atelier-lightweight-v4.png';
+const source = 'assets/generated/atelier-plastic-silver-v5.png';
 await sharp(source)
   .resize(1800)
   .webp({ quality: 89 })
@@ -31,3 +31,16 @@ await sharp(source)
   .resize(1000)
   .webp({ quality: 90 })
   .toFile('public/images/atelier/mechanism.webp');
+
+for (const finish of ['vegan-kaki', 'vegan-cafe', 'vegan-caramel']) {
+  const finishSource = `assets/generated/atelier-${finish}-v5.png`;
+  await sharp(finishSource)
+    .resize(1800)
+    .webp({ quality: 89 })
+    .toFile(`public/images/atelier/${finish}-overview.webp`);
+  await sharp(finishSource)
+    .extract({ left: 0, top: 0, width: 1000, height: 1024 })
+    .resize(1100)
+    .webp({ quality: 89 })
+    .toFile(`public/images/atelier/${finish}.webp`);
+}

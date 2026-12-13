@@ -31,7 +31,8 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Atelier, la prochaine intention.',
         paragraphs: [
-          'La nouvelle direction Atelier conserve le cadre rectangulaire fin illustré par le dessin de conception. Le corps et les deux étagères sont envisagés en plastique, avec une finition mate ivoire et taupe. Un plastique coloré ou une finition peinte font partie des options à étudier, avec la légèreté comme objectif de conception.',
+          'La direction Atelier conserve un cadre rectangulaire fin et deux étagères en plastique envisagés. Elle se décline en quatre finitions de projet : plastique mat Ivoire & taupe, puis habillage fin en cuir vegan Kaki, Café foncé ou Café clair. Ces trois revêtements sont étudiés sur la même base plastique, avec la légèreté comme objectif.',
+          'Les crochets, clips, boutons et languettes d’aspect métallisé sont prévus en plastique peint argenté. Le choix du polymère, du revêtement et de leurs assemblages reste à valider ; la finition visuelle ne détermine pas la construction du filetage intérieur.',
           'Le design projeté prévoit une façade ouvrante à clips, un joint périphérique, une suspension et de fines bandes de contact souples pour accompagner le maintien des vêtements pliés. Des bandes de mousse sont envisagées à l’avant et à l’arrière de la ligne intérieure de vis et de guidage, sans gêner le réglage ni l’accès aux fixations. Ces ajouts restent à réaliser et à tester sur la prochaine version.',
         ],
       },
@@ -39,7 +40,7 @@ export const infoPages: Record<string, InfoPage> = {
         title: 'Le soin du détail, avec transparence.',
         paragraphs: [
           'Le modèle Atelier est en développement. Le choix du polymère, les finitions, les assemblages, le maintien des vêtements et l’usage en suspension doivent encore être validés sur un prototype complet. Aucun poids final ni résultat de légèreté n’est annoncé à ce stade.',
-          'Les formats et coloris supplémentaires restent à l’étude. Aucun avis client, test de performance, certificat ou partenariat commercial n’est présenté comme acquis. Nous montrons le chemin parcouru et les choix qu’il reste à éprouver.',
+          'Les quatre finitions peuvent être explorées dans la démonstration. D’autres formats restent à l’étude. Aucun avis client, test de performance, certificat ou partenariat commercial n’est présenté comme acquis. Nous montrons le chemin parcouru et les choix qu’il reste à éprouver.',
         ],
       },
     ],
@@ -68,7 +69,15 @@ export const infoPages: Record<string, InfoPage> = {
         title: 'Le plastique, une piste pour alléger le module.',
         paragraphs: [
           'Un corps et deux étagères en plastique sont envisagés pour la prochaine version. Les teintes ivoire et taupe, un aspect mat, le plastique coloré et une éventuelle finition peinte font partie de la recherche. Le polymère, ses épaisseurs, le procédé de fabrication et le revêtement éventuel restent à sélectionner et à tester.',
+          'Les éléments d’aspect métallisé sont prévus en plastique peint argenté : crochets, clips, boutons et languettes conservent une finition visuelle discrète. La construction du filetage et des éléments de fixation porteurs reste à définir et à tester.',
           'La légèreté est un objectif de conception, pas une performance mesurée du modèle final. Le poids réel, la charge supportée, la tenue des surfaces et l’entretien devront être établis sur un prototype complet. Les rendus montrent une projection ; ils ne certifient ni la composition, ni la résistance, ni l’origine de fabrication.',
+        ],
+      },
+      {
+        title: 'Quatre finitions, une même structure fine.',
+        paragraphs: [
+          'La finition Ivoire & taupe présente la direction plastique mate. Les versions Kaki, Café foncé et Café clair explorent un habillage extérieur fin en cuir vegan sur la même coque plastique. Leur composition, leur épaisseur et leur tenue restent à valider, en conservant le gabarit fin du module.',
+          'La fiche permet de choisir la finition et de visualiser le déplacement des deux étagères. Cette prévisualisation illustre le réglage physique ; elle ne constitue pas un plan coté et n’enregistre pas les hauteurs dans le panier ou le récapitulatif de simulation.',
         ],
       },
       {
@@ -90,7 +99,7 @@ export const infoPages: Record<string, InfoPage> = {
         title: 'Les prochaines validations.',
         paragraphs: [
           'Les dimensions, le poids total, la capacité, la compatibilité avec les bagages, les assemblages et les manipulations répétées feront partie des essais sur la version complète. Le maintien des tenues, le contact avec les fibres, les résidus éventuels et l’entrée d’eau devront être évalués ; les effets sur le froissement nécessitent des tests comparatifs.',
-          'Un seul modèle en développement est présenté dans la boutique. D’autres formats et coloris restent à l’étude. Les caractéristiques vérifiées et les photos du produit final seront publiées avant toute vente réelle.',
+          'Un même modèle en développement est proposé en quatre finitions de projection. D’autres formats restent à l’étude. Les caractéristiques vérifiées, les tarifs finaux des habillages vegan et les photos du produit final seront publiés avant toute vente réelle.',
         ],
       },
     ],
@@ -213,14 +222,14 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Objet de la démonstration.',
         paragraphs: [
-          'Vous pouvez découvrir le modèle en développement, créer un panier, enregistrer un favori et valider un formulaire de simulation. La validation ne conclut aucune vente et ne réserve aucun stock.',
+          'Vous pouvez découvrir le modèle en développement, choisir l’une des quatre finitions projetées, prévisualiser le réglage des étagères, créer un panier, enregistrer un favori et valider un formulaire de simulation. La validation ne conclut aucune vente et ne réserve aucun stock.',
         ],
       },
       {
         title: 'Modèle en développement et prix annoncé.',
         paragraphs: [
-          'Le prix affiché sur la fiche est le prix annoncé pour le modèle en développement. Il sert au calcul de cette simulation, sans possibilité de paiement. La fiscalité, la disponibilité et les caractéristiques contractuelles doivent être finalisées avant toute vente réelle.',
-          'Les photos du prototype actuel et les rendus de projection Atelier sont identifiés séparément. Le plastique et ses finitions envisagés, la suspension, la façade à clips avec joint, les bandes de contact souples et les bandes de mousse autour du guidage appartiennent au design projeté. La légèreté, le maintien des vêtements et l’étanchéité sont des objectifs à tester, sans poids ni performance finale validés. Les formats et coloris supplémentaires restent à l’étude. Les vêtements, valises et décors ne sont pas inclus.',
+          'Le prix de base annoncé est utilisé pour les quatre finitions dans cette simulation, sans possibilité de paiement. Les tarifs finaux des habillages vegan, la fiscalité, la disponibilité et les caractéristiques contractuelles doivent être validés avant toute vente réelle.',
+          'Les photos du prototype actuel et les rendus de projection Atelier sont identifiés séparément. Le plastique et ses finitions, les trois habillages vegan, les pièces en plastique peint argenté, la suspension, la façade à clips avec joint, les bandes de contact souples et les mousses autour du guidage appartiennent au design projeté. La légèreté, le maintien et l’étanchéité sont des objectifs à tester. Les vêtements, valises et décors ne sont pas inclus. Les hauteurs affichées dans la prévisualisation ne sont pas enregistrées comme une personnalisation du produit commandé.',
         ],
       },
       {

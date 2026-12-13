@@ -1,21 +1,62 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
+import { Suspense, useState, type CSSProperties } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Expand, Layers3, Info, PanelLeftClose, Grip } from 'lucide-react';
-import { announcedPrice, currentVariant, money, type Product } from '@/lib/catalog';
+import {
+  announcedPrice,
+  colors,
+  currentVariant,
+  money,
+  variantFor,
+  type ColorId,
+  type Product,
+} from '@/lib/catalog';
 import { gallery, imageLabels } from '@/lib/product-design';
 import { AddToCart, FavoriteButton, Quantity } from './shop-controls';
 import { Modal } from './modal';
 import { Accordion } from './accordion';
 import { productFaq } from '@/lib/product-faq';
+import { ShelfConfigurator } from './shelf-configurator';
 
 export function ProductDetail({ product }: { product: Product }) {
+  return (
+    <Suspense
+      fallback={
+        <div className="product-configuration-loading" aria-busy="true">
+          <p className="eyebrow">Dress’n Trip · Concept en développement</p>
+          <h1>{product.name}</h1>
+          <p>Prix annoncé pour le projet : {money(currentVariant.price)}.</p>
+          <p>Chargement des finitions et de la personnalisation…</p>
+        </div>
+      }
+    >
+      <ProductConfiguration product={product} />
+    </Suspense>
+  );
+}
+
+function ProductConfiguration({ product }: { product: Product }) {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const [selected, setSelected] = useState(0);
   const [zoom, setZoom] = useState(false);
-  const image = gallery[selected];
-  const v = currentVariant;
+  const color = colors.find((finish) => finish.id === searchParams.get('couleur')) ?? colors[0];
+  const v = variantFor(product.id, color.id);
+  const images = gallery.map((view) =>
+    view.id === 'open' ? { ...view, src: v.image, alt: v.alt } : view,
+  );
+  const image = images[selected];
+
+  function selectFinish(id: ColorId) {
+    setSelected(0);
+    const query = new URLSearchParams(searchParams.toString());
+    query.set('couleur', id);
+    router.replace(`${pathname}?${query.toString()}`, { scroll: false });
+  }
   return (
     <>
       <div className="product-layout atelier-product-layout">
@@ -39,7 +80,7 @@ export function ProductDetail({ product }: { product: Product }) {
             </span>
           </button>
           <div className="gallery-thumbnails" role="group" aria-label="Vues du projet">
-            {gallery.map((img, index) => (
+            {images.map((img, index) => (
               <button
                 key={img.id}
                 className={selected === index ? 'selected' : ''}
@@ -63,16 +104,43 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
           <p className="product-intro">{product.description}</p>
           <div className="atelier-configuration">
-            <span className="finish-sample" />
+            <span className="finish-sample" style={{ background: v.color.hex }} />
             <div>
               <strong>{v.color.name}</strong>
-              <span>Plastique mat envisagé · Teinte ou peinture à valider</span>
+              <span>{v.color.materialLabel} · Finition projetée</span>
             </div>
             <span>À l’étude</span>
           </div>
+          <fieldset className="finish-selector">
+            <legend>Choisissez votre finition</legend>
+            <div className="finish-options">
+              {colors.map((finish) => (
+                <button
+                  type="button"
+                  key={finish.id}
+                  aria-label={`${finish.name} · ${finish.material === 'vegan' ? 'Cuir vegan' : 'Plastique mat'}`}
+                  aria-pressed={finish.id === v.color.id}
+                  className={finish.id === v.color.id ? 'selected' : ''}
+                  style={{ '--finish-color': finish.hex } as CSSProperties}
+                  onClick={() => selectFinish(finish.id)}
+                >
+                  <span className="finish-option-swatch" aria-hidden="true" />
+                  <span>
+                    <strong>{finish.name}</strong>
+                    <small>{finish.material === 'vegan' ? 'Cuir vegan' : 'Plastique mat'}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
           <p className="atelier-variant-note">
-            Modèle Atelier en développement. D’autres coloris et deux formats sont envisagés ; ils
-            ne constituent pas encore des variantes disponibles.
+            Quatre finitions de conception à essayer dans cette démonstration. La structure reste
+            envisagée en plastique ; les versions en cuir vegan ajoutent un habillage extérieur.
+            Matières, poids et prix définitifs de chaque finition restent à valider.
+          </p>
+          <p className="hardware-material">
+            <strong>Plastique peint argenté — aspect métallisé.</strong> Les pièces d’aspect
+            métallique sont prévues en plastique peint, sans métal massif annoncé.
           </p>
           <div className="buy-row">
             <Quantity value={quantity} onChange={setQuantity} />
@@ -108,7 +176,7 @@ export function ProductDetail({ product }: { product: Product }) {
             items={[
               {
                 title: 'Le concept Atelier, en détail',
-                text: 'Un cadre fin avec exactement deux étagères réglables indépendamment en hauteur, fixées par des vis intérieures. Le prochain modèle explore un corps et des tablettes en plastique, une façade à clips avec joint, une suspension et des mousses encastrées devant et derrière les fixations. Des bandes souples légèrement adhérentes sur les tablettes et le fond visent à limiter les micro-déplacements des vêtements. Ces ajouts restent à développer.',
+                text: 'Un cadre fin avec exactement deux étagères réglables indépendamment en hauteur, fixées par des vis intérieures. Le corps et les tablettes sont envisagés en plastique, avec un habillage extérieur en cuir vegan en option. Les pièces d’aspect métallique sont prévues en plastique peint argenté. Façade à clips avec joint, suspension, mousses devant et derrière les fixations et bandes souples agrippantes restent des équipements à développer.',
               },
               {
                 title: 'Ce que montre le prototype actuel',
@@ -120,12 +188,13 @@ export function ProductDetail({ product }: { product: Product }) {
               },
               {
                 title: 'Prix, livraison & démonstration',
-                text: `Prix annoncé pour le projet : ${announcedPrice}. Le panier et la commande servent à une simulation sans paiement ni livraison. Le tarif de livraison de 0 € est uniquement une hypothèse de calcul. Fiscalité, stocks et conditions de vente réels seront précisés avant lancement.`,
+                text: `Prix annoncé pour le projet : ${announcedPrice}. Toutes les finitions utilisent ce montant dans la simulation ; les tarifs définitifs des versions en cuir vegan restent à confirmer. Aucun paiement ni livraison. Le tarif de livraison de 0 € est une hypothèse de calcul. Fiscalité, stocks et conditions de vente réels seront précisés avant lancement.`,
               },
             ]}
           />
         </div>
       </div>
+      <ShelfConfigurator finish={v.color.name} color={v.color.hex} />
       <section className="pdp-faq">
         <span className="eyebrow">Un projet en toute clarté</span>
         <h2>Du prototype à l’Atelier.</h2>

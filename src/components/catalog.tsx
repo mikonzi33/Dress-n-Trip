@@ -35,7 +35,7 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
           </label>
           <input
             id="catalog-search"
-            placeholder="Atelier, réglable, plastique…"
+            placeholder="Kaki, cuir vegan, réglable…"
             value={filters.search}
             maxLength={100}
             onChange={(e) => update('search', e.target.value)}
@@ -140,15 +140,16 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
           <div className="catalog-note">
             <span className="eyebrow">En toute transparence</span>
             <p>
-              Un modèle premium en développement. Les finitions sont projetées ; la disponibilité et
-              les caractéristiques finales restent à confirmer.
+              Un même module, quatre finitions projetées. Habillage vegan en option et pièces
+              d’aspect métal en plastique peint argenté. Disponibilité, poids et tarifs définitifs
+              restent à confirmer.
             </p>
           </div>
         </aside>
         <div>
           <div className="results-header">
             <p role="status" aria-live="polite">
-              {results.length} modèle{results.length > 1 ? 's' : ''}
+              {results.length} finition{results.length > 1 ? 's' : ''}
               {active ? ' pour votre sélection' : ' à découvrir'}
             </p>
             {active && (

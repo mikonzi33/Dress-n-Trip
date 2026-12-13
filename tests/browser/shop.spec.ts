@@ -1,8 +1,24 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const PRODUCT_URL = '/produit/dressing-de-voyage-atelier/';
 const CURRENT_SKU = 'DNT-AT-01';
+
+async function prepareFullPageCapture(page: Page) {
+  for (const image of await page.locator('main img').all()) {
+    if (!(await image.isVisible())) continue;
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBe(true);
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+  }
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+}
 
 test('homepage presents the new Atelier direction without horizontal overflow', async ({
   page,
@@ -17,13 +33,7 @@ test('homepage presents the new Atelier direction without horizontal overflow', 
   await page.waitForLoadState('networkidle');
   await expect(page.locator('.atelier-hero h1')).toBeVisible();
   await expect(page.locator('.atelier-hero-art img')).toBeVisible();
-  await expect
-    .poll(() =>
-      page
-        .locator('.atelier-hero-art img')
-        .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
-    )
-    .toBe(true);
+  await prepareFullPageCapture(page);
   await page.screenshot({
     path: `docs/qa/home-${testInfo.project.name}.png`,
     fullPage: true,
@@ -112,6 +122,64 @@ test('legacy product URLs keep working and identify the current canonical produc
   }
 });
 
+test('finish selection survives refresh and keeps shelf previews separate from shopping data', async ({
+  page,
+}, testInfo) => {
+  await page.goto(PRODUCT_URL);
+  const darkCafe = page.getByRole('button', { name: 'Café foncé · Cuir vegan', exact: true });
+  await darkCafe.click();
+  await expect(page.getByTestId('selected-sku')).toHaveText('DNT-AT-CF');
+  await expect(page.locator('.gallery-main img')).toHaveAttribute('src', /vegan-cafe.webp/);
+  await expect(page.locator('.pdp-price strong')).toContainText('34,99');
+  await expect(page).toHaveURL(/\?couleur=vegan-cafe$/);
+  await page.reload();
+  await expect(darkCafe).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('selected-sku')).toHaveText('DNT-AT-CF');
+  await expect(page.locator('.gallery-main img')).toHaveAttribute('src', /vegan-cafe.webp/);
+
+  const upperShelf = page.getByRole('slider', { name: 'Hauteur de l’étagère supérieure' });
+  const lowerShelf = page.getByRole('slider', { name: 'Hauteur de l’étagère inférieure' });
+  const upperBefore = Number(await upperShelf.inputValue());
+  const lowerBefore = Number(await lowerShelf.inputValue());
+  await upperShelf.press('ArrowUp');
+  await expect(upperShelf).toHaveValue(String(upperBefore + 1));
+  await expect(page.locator('#upper-shelf-position')).toHaveText(`${upperBefore + 1} %`);
+  await expect(lowerShelf).toHaveValue(String(lowerBefore));
+  await lowerShelf.press('ArrowDown');
+  await expect(lowerShelf).toHaveValue(String(lowerBefore - 1));
+  await expect(page.locator('#lower-shelf-position')).toHaveText(`${lowerBefore - 1} %`);
+  await expect(upperShelf).toHaveValue(String(upperBefore + 1));
+  await expect(page.getByTestId('selected-sku')).toHaveText('DNT-AT-CF');
+
+  await prepareFullPageCapture(page);
+  await expect(page.locator('.gallery-main img')).toHaveAttribute('src', /vegan-cafe.webp/);
+  await page.screenshot({
+    path: `docs/qa/product-${testInfo.project.name}.png`,
+    fullPage: true,
+    animations: 'disabled',
+  });
+
+  await page.locator('.buy-row').getByRole('button', { name: 'Ajouter aux favoris' }).click();
+  await page.locator('.buy-row').getByRole('button', { name: 'Ajouter au panier' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Votre panier' });
+  await expect(drawer.getByText('DNT-AT-CF', { exact: true })).toBeVisible();
+  await expect(drawer.locator('.cart-line-info p')).toContainText('Café foncé');
+  await expect(drawer.locator('.cart-image')).toHaveAttribute('src', /vegan-cafe.webp/);
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('dress-n-trip-shop-v1')!),
+  );
+  expect(saved.state.cart).toEqual([{ sku: 'DNT-AT-CF', quantity: 1 }]);
+  expect(saved.state.favorites).toEqual(['DNT-AT-CF']);
+  await page.keyboard.press('Escape');
+  await page.goto('/favoris/');
+  await expect(page.locator('.wishlist-grid .product-card')).toHaveCount(1);
+  await expect(page.locator('.wishlist-grid .card-color')).toContainText('Café foncé');
+  await expect(page.locator('.wishlist-grid .card-title')).toHaveAttribute(
+    'href',
+    /\?couleur=vegan-cafe$/,
+  );
+});
+
 test('favorites persist the current configuration and allow cart transfer and removal', async ({
   page,
 }) => {
@@ -135,7 +203,7 @@ test('catalogue search, current model filters, sorting and reset remain function
   page,
 }, testInfo) => {
   await page.goto('/boutique/');
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(4);
   if (testInfo.project.name === 'mobile')
     await page.getByRole('button', { name: 'Filtres', exact: true }).click();
   await page.getByLabel('Modèle Atelier', { exact: true }).check();
@@ -143,17 +211,17 @@ test('catalogue search, current model filters, sorting and reset remain function
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Réinitialiser les filtres' }).click();
   await page.getByLabel('Trier par').selectOption('prix-desc');
-  await expect(page.locator('.catalog-grid .card-price')).toContainText('34,99');
+  await expect(page.locator('.catalog-grid .card-price').first()).toContainText('34,99');
   await page.getByLabel('Rechercher dans la collection').fill('atelier taupe');
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   await page.getByLabel('Rechercher dans la collection').fill('inexistant');
   await expect(page.getByText('Aucune escapade de ce côté…')).toBeVisible();
   await page.getByRole('button', { name: 'Voir toute la collection' }).click();
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(4);
   await page.getByLabel('Catégorie', { exact: true }).selectOption('accessoires');
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(0);
   await page.getByRole('button', { name: 'Voir toute la collection' }).click();
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(4);
 });
 
 test('retired saved selections are removed with a clear product-update notification', async ({
@@ -276,14 +344,14 @@ test('mobile navigation and the global search find the current model', async ({
     await expect(menu).toBeVisible();
     await menu.getByRole('link', { name: 'Nos produits' }).click();
     await expect(menu).not.toBeVisible();
-    await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
+    await expect(page.locator('.catalog-grid .product-card')).toHaveCount(4);
   }
   await page.getByRole('button', { name: 'Rechercher un produit' }).click();
   const search = page.getByRole('dialog', { name: 'Que cherchez-vous ?' });
   await expect(search).toBeVisible();
   await search.getByRole('textbox').fill('atelier');
   await search.getByRole('button', { name: 'Lancer la recherche' }).click();
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(4);
 });
 
 test('automated accessibility scan of homepage, product, catalogue and empty checkout', async ({

@@ -1,12 +1,13 @@
-# Vérification Atelier réglable en plastique — 13 décembre 2026
+# Vérification Atelier personnalisable et vegan — 13 décembre 2026
 
 - `npm run lint`, `npm run typecheck`, `npm test` : réussis, **17 tests** métier et persistance.
 - `npm run build` : réussi, **23 pages/réponses statiques générées**, dont la nouvelle fiche Atelier et les deux anciennes routes conservées comme alias.
-- `PLAYWRIGHT_CHANNEL=chrome npm run test:browser` : **22 cas réussis** sur le bureau 1440 × 1000 et le mobile 390 × 844. Galerie, explorateur de détails au clavier, recherche/filtres, ancien stockage, favoris, panier et commande de démonstration vérifiés.
+- `PLAYWRIGHT_CHANNEL=chrome npm run test:browser` : **24 cas réussis** sur le bureau 1440 × 1000 et le mobile 390 × 844. Galerie, choix de finition et URL persistante, curseurs au clavier, recherche/filtres, ancien stockage, favoris, panier et commande de démonstration vérifiés.
 - Prix de référence : **3499 centimes** ; deux unités = 6998, trois = 10497. Reçu de démo sans coordonnées personnelles confirmé.
 - Tiroirs/modales et Échap vérifiés ; aucune violation axe A/AA détectée sur accueil, catalogue, fiche Atelier et commande vide aux deux tailles testées.
-- Aperçu intégré et captures dans `docs/qa/`. Le mobile met le visuel du produit avant le texte du héros. Les captures attendent le chargement effectif du visuel.
-- Deux étagères réglables et blocage intérieur à vis mis en avant ; prix et SKU stables. Explorateur au clavier : réglage, fixation, façade à clips et mousses/bandes. Galerie : dessin fourni explicitement identifié comme référence, distinct des photos et rendus.
+- Captures accueil et fiche produit dans `docs/qa/`. Le mobile met le visuel du produit avant le texte du héros. Les captures attendent le chargement/décodage de toutes les images principales, y compris celles chargées au défilement. Les scénarios accueil et sélection de finition ont été rejoués pour ces captures : 4 cas réussis.
+- Quatre finitions de conception : plastique mat et trois habillages vegan. SKU distincts `DNT-AT-01`, `DNT-AT-KH`, `DNT-AT-CF`, `DNT-AT-CL`, sans fusion entre finitions dans le panier/favoris ; prix de simulation de 3499 centimes. Le choix café foncé conserve son URL, image, SKU et favori après rafraîchissement.
+- Personnalisation : deux curseurs indépendants pilotent le schéma à trois espaces ; leurs valeurs ne figurent pas dans le panier ou le reçu. Les pièces argentées sont explicitement décrites comme du plastique peint. Galerie : dessin fourni identifié comme référence distincte des photos et rendus.
 - Photos du POC physique, dessin fourni et projection plastique clairement distingués. Légèreté, étanchéité, maintien sans micro-mouvements et faible rétention de fibres sont des objectifs à tester, pas des performances établies.
 - Les validations historiques ci-dessous concernent la version initiale ; elles ne décrivent pas le catalogue actuel.
 

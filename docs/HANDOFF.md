@@ -39,3 +39,11 @@ Repères pour les prochains agents :
 - Verified: assets reproductibles, lint, typecheck, 17 tests métier, build statique (23 pages/réponses), 22 tests navigateur bureau/mobile avec axe ; captures et aperçu intégré vérifiés.
 - Memory: le propriétaire confirme deux étagères mobiles haut-bas et un blocage intérieur à vis sur le prototype. La matière plastique concerne la prochaine version ; le poids, les guidages exacts, l’étanchéité et les effets sur les textiles restent à valider. L’ancien rendu malle/cuir est remplacé. Voir ATELIER_DESIGN.md pour la provenance et les prompts.
 - Next: développer et mesurer le prototype complet ; ne pas promettre zéro mouvement, absence de peluches ou imperméabilité sans essais. SKU DNT-AT-01, prix 3499 centimes, démo et compatibilité historique conservés.
+
+## 2026-12-13 23:54 - Codex
+
+- Task: ajouter les finitions vegan kaki/café foncé/café clair, la personnalisation et la précision « plastique peint argenté » pour les pièces d’aspect métallique.
+- Changed: quatre rendus v5 et exports reproductibles, catalogue à quatre SKU, sélection de finition liée à l’URL, accueil interactif, aperçu des deux étagères au clavier, contenus/SEO/docs et tests.
+- Verified: lint, typecheck, 17 tests métier/persistance, build statique (23 pages/réponses), 24 tests navigateur bureau/mobile avec axe réussis ; contrôles visuels complémentaires documentés dans VERIFICATION.md.
+- Memory: même base plastique fine, trois habillages vegan projetés. DNT-AT-01 conservé ; DNT-AT-KH/CF/CL ajoutés, chaque finition a son image et un lien ?couleur=. Le prix de base 3499 sert aux quatre simulations ; prix définitifs vegan à confirmer. Les curseurs sont une prévisualisation locale, pas une personnalisation stockée/commandée. Pièces visuellement métalliques = plastique peint argenté ; filetages/éléments porteurs à valider.
+- Next: valider les matières, finitions, poids, assemblages, maintien et étanchéité sur prototype ; conserver démo et réserves sur les performances. Sources/prompts v5 dans ASSETS.md et IMAGE_PROMPTS_VEGAN.md.

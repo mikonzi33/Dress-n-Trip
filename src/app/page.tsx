@@ -12,7 +12,7 @@ import {
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata(
   'Le Dressing Atelier — Le voyage, dans les détails',
-  `Découvrez Dress’n Trip à ${announcedPrice} : deux étagères réglables, blocage à vis intérieur et évolution en plastique envisagée. Prototype réel et design projeté distingués.`,
+  `Personnalisez votre Dress’n Trip : deux étagères réglables, plastique mat ou cuir vegan kaki et café. Projet à ${announcedPrice} en démonstration. Prototype et projections distingués.`,
   '/',
 );
 export default function HomePage() {
@@ -20,11 +20,11 @@ export default function HomePage() {
     <>
       <Hero />
       <HomeFavorites />
+      <AtelierOffer />
       <DesignExplorer />
       <QualitySection />
       <PrototypeJourney />
       <Benefits />
-      <AtelierOffer />
       <BrandStory />
     </>
   );
