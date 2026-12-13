@@ -35,7 +35,7 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
           </label>
           <input
             id="catalog-search"
-            placeholder="Atelier, silicone, chocolat…"
+            placeholder="Atelier, réglable, plastique…"
             value={filters.search}
             maxLength={100}
             onChange={(e) => update('search', e.target.value)}

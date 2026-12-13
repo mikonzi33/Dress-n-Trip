@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Expand, Layers3, Info, PanelLeftClose, Grip } from 'lucide-react';
 import { announcedPrice, currentVariant, money, type Product } from '@/lib/catalog';
-import { gallery } from '@/lib/product-design';
+import { gallery, imageLabels } from '@/lib/product-design';
 import { AddToCart, FavoriteButton, Quantity } from './shop-controls';
 import { Modal } from './modal';
 import { Accordion } from './accordion';
@@ -33,11 +33,7 @@ export function ProductDetail({ product }: { product: Product }) {
               sizes="(max-width:800px)95vw,52vw"
               priority
             />
-            <span className="gallery-badge">
-              {image.kind === 'prototype'
-                ? 'Photo du prototype actuel'
-                : 'Rendu du concept Atelier'}
-            </span>
+            <span className="gallery-badge">{imageLabels[image.kind].badge}</span>
             <span className="zoom-icon">
               <Expand size={19} />
             </span>
@@ -55,16 +51,12 @@ export function ProductDetail({ product }: { product: Product }) {
               </button>
             ))}
           </div>
-          <p className="concept-caption">
-            {image.kind === 'prototype'
-              ? 'Photographie fournie du prototype physique actuel. La version Atelier et ses ajouts ne sont pas encore fabriqués.'
-              : 'Projection de design générée : forme, finitions et équipements à valider sur un prochain prototype.'}
-          </p>
+          <p className="concept-caption">{imageLabels[image.kind].caption}</p>
         </div>
         <div className="product-info">
           <p className="eyebrow">Dress’n Trip · Concept premium</p>
           <h1>{product.name}</h1>
-          <p className="product-subtitle">L’esprit d’un dressing, l’allure d’un bel objet.</p>
+          <p className="product-subtitle">La hauteur s’ajuste. Le rangement prend sa place.</p>
           <div className="pdp-price">
             <strong>{money(v.price)}</strong>
             <span>Prix annoncé pour le projet</span>
@@ -73,8 +65,8 @@ export function ProductDetail({ product }: { product: Product }) {
           <div className="atelier-configuration">
             <span className="finish-sample" />
             <div>
-              <strong>Chocolat & cognac</strong>
-              <span>Finition projetée en revêtement vegan</span>
+              <strong>{v.color.name}</strong>
+              <span>Plastique mat envisagé · Teinte ou peinture à valider</span>
             </div>
             <span>À l’étude</span>
           </div>
@@ -101,30 +93,30 @@ export function ProductDetail({ product }: { product: Product }) {
           <div className="atelier-product-features">
             <span>
               <Layers3 />
-              Trois compartiments
+              Deux étagères réglables
             </span>
             <span>
               <PanelLeftClose />
-              Façade ouvrante prévue
+              Blocage intérieur à vis
             </span>
             <span>
               <Grip />
-              Silicone & mousses à tester
+              Plastique envisagé · Objectif de légèreté
             </span>
           </div>
           <Accordion
             items={[
               {
                 title: 'Le concept Atelier, en détail',
-                text: 'Une évolution du module rigide : façade ouvrante, extérieur en cuir vegan envisagé, deux points de suspension renforcés, retenues silicone dans chaque compartiment et coussinets de mousse encastrés dans les parois latérales. Les rendus présentent une intention de conception, pas un produit fabriqué.',
+                text: 'Un cadre fin avec exactement deux étagères réglables indépendamment en hauteur, fixées par des vis intérieures. Le prochain modèle explore un corps et des tablettes en plastique, une façade à clips avec joint, une suspension et des mousses encastrées devant et derrière les fixations. Des bandes souples légèrement adhérentes sur les tablettes et le fond visent à limiter les micro-déplacements des vêtements. Ces ajouts restent à développer.',
               },
               {
                 title: 'Ce que montre le prototype actuel',
-                text: 'Les photographies montrent un cadre rigide clair à trois compartiments, chargé de vêtements puis inséré dans une valise cabine. Il ne présente pas les équipements premium de la projection Atelier. Il ne comporte notamment aucun système de suspension.',
+                text: 'Les photographies montrent le module clair chargé de vêtements, hors valise puis en valise cabine. L’équipe confirme que ses deux étagères se déplacent déjà vers le haut et le bas et se fixent par un blocage intérieur à vis. Le dessin fourni sert de référence de forme. Façade, suspension, silicone et mousses sont des ajouts projetés.',
               },
               {
                 title: 'Matières, dimensions & essais',
-                text: 'Composition du revêtement vegan, silicone, mousse, poids, dimensions, charge de suspension et entretien : à confirmer. Maintien des vêtements, réduction des plis et protection contre les liquides devront être évalués. Aucun résultat de performance ou certification n’est revendiqué.',
+                text: 'La légèreté et l’étanchéité sont des objectifs, sans poids final ni performance mesurée. Polymère, épaisseurs, finition, silicone ou autre élastomère, mousse, dimensions et charge restent à valider. Les essais devront vérifier le maintien, la collecte de peluches, les traces ou résidus sur les tissus et la tenue du joint. Aucun mouvement nul, caractère imperméable ou résultat de performance n’est garanti.',
               },
               {
                 title: 'Prix, livraison & démonstration',
@@ -149,11 +141,7 @@ export function ProductDetail({ product }: { product: Product }) {
         className="zoom-modal"
       >
         <Image src={image.src} alt={image.alt} width={1200} height={1200} sizes="90vw" />
-        <p className="concept-caption">
-          {image.kind === 'prototype'
-            ? 'Photo du prototype physique actuel.'
-            : 'Rendu du concept premium en développement.'}
-        </p>
+        <p className="concept-caption">{imageLabels[image.kind].caption}</p>
       </Modal>
     </>
   );

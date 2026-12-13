@@ -18,8 +18,8 @@ export function Hero() {
           <em>on l’installe.</em>
         </h1>
         <p>
-          Votre mini-dressing de voyage prend une nouvelle dimension. Une structure à trois
-          compartiments, un intérieur pensé avec soin et l’allure d’un bel objet que l’on emporte.
+          Deux étagères qui montent et descendent, trois espaces à composer. Le module de voyage
+          évolue vers une structure en plastique, avec la légèreté comme priorité.
         </p>
         <div className="atelier-hero-actions">
           <Link href={productHref()} className="button button-green">
@@ -32,7 +32,7 @@ export function Hero() {
         <div className="atelier-hero-proof">
           <span>
             <Layers3 size={20} />
-            Trois compartiments
+            Deux étagères réglables
           </span>
           <span>
             <Luggage size={20} />
@@ -47,7 +47,7 @@ export function Hero() {
       <div className="atelier-hero-art">
         <Image
           src="/images/atelier/overview.webp"
-          alt="Projection premium Dress’n Trip : module ouvert suspendu, façade fermée et détail des retenues en silicone avec mousse encastrée"
+          alt="Projection Dress’n Trip en plastique ivoire et taupe : deux étagères réglables, schéma haut-bas et détail du blocage intérieur à vis"
           width={1800}
           height={1200}
           sizes="(max-width: 900px) 100vw, 65vw"
@@ -75,8 +75,8 @@ export function HomeFavorites() {
       <div>
         <p>
           Préparer ses vêtements, les regrouper dans un même module, l’insérer dans sa valise
-          existante. Dress’n Trip part de ce geste et imagine une évolution premium, à la fois
-          structurée et soignée.
+          existante. Les deux étagères se règlent en hauteur, puis se fixent avec les vis
+          intérieures. Le rangement s’adapte à ce que l’on emporte.
         </p>
         <p>
           Du premier prototype aux détails de la version Atelier, découvrez un projet qui se
@@ -98,9 +98,9 @@ export function DesignExplorer() {
       <div className="section">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Le luxe des détails utiles</p>
-            <h2>Chaque détail a sa place.</h2>
-            <p>Quatre pistes de conception pour le prochain prototype.</p>
+            <p className="eyebrow">Le réglage au cœur du projet</p>
+            <h2>À chaque voyage, sa répartition.</h2>
+            <p>Déplacer les étagères. Choisir la hauteur. Bloquer avec les vis intérieures.</p>
           </div>
           <span className="atelier-section-note">
             Design projeté
@@ -144,8 +144,8 @@ export function DesignExplorer() {
               );
             })}
             <p className="atelier-disclosure">
-              La suspension, la façade, les retenues et les mousses sont des évolutions dessinées,
-              encore absentes du prototype photographié.
+              Clips, joint, bandes de contact, mousses et suspension sont des évolutions dessinées.
+              Étanchéité, réduction des mouvements et absence de peluches restent à tester.
             </p>
           </div>
         </div>
@@ -157,20 +157,21 @@ export function QualitySection() {
   return (
     <section className="section atelier-material">
       <div className="atelier-material-copy">
-        <span className="eyebrow">L’allure, jusque dans la finition</span>
+        <span className="eyebrow">Moins de matière, plus de justesse</span>
         <h2>
-          Une belle matière.
+          Un cadre fin.
           <br />
-          <em>Une intention précise.</em>
+          <em>Un objectif de légèreté.</em>
         </h2>
         <p>
-          Une enveloppe en cuir vegan envisagée, des bordures cognac, des surpiqûres claires et des
-          éléments ton laiton. À l’intérieur, une palette douce laisse toute leur place aux
-          vêtements.
+          Un corps et deux étagères en plastique sont envisagés. Une finition mate, ivoire et taupe,
+          donne le ton ; plastique teinté ou surface peinte restent des options à comparer. Le
+          dessin privilégie des parois fines et des fixations discrètes.
         </p>
         <p>
-          La composition du revêtement, les mousses et le silicone seront choisis puis testés. Aucun
-          niveau de résistance ou de protection n’est encore annoncé.
+          Des mousses encadrent les fixations dans le dessin. Des bandes souples légèrement
+          adhérentes sont envisagées au contact des vêtements, avec l’objectif de limiter les
+          micro-déplacements sans retenir les fibres. Poids, matières et résultats restent à tester.
         </p>
         <Link href="/notre-savoir-faire/" className="text-link">
           Matières & développement
@@ -178,8 +179,8 @@ export function QualitySection() {
       </div>
       <div className="atelier-material-image">
         <Image
-          src="/images/atelier/closed.webp"
-          alt="Projection du revêtement extérieur chocolat avec finitions cognac et fermeture ton laiton"
+          src="/images/atelier/mechanism.webp"
+          alt="Détail projeté du support de tablette en plastique avec sa molette de blocage intérieure"
           width={800}
           height={1000}
           sizes="(max-width: 760px) 90vw, 40vw"
@@ -198,7 +199,8 @@ export function PrototypeJourney() {
             <p className="eyebrow">Le projet, en vrai</p>
             <h2>Tout commence par un prototype.</h2>
             <p>
-              Un cadre rigide clair. Trois compartiments. Une insertion réelle en valise cabine.
+              Un cadre rigide clair, deux étagères réglables et un blocage à vis intérieur confirmé
+              par l’équipe. Une insertion réelle en valise cabine.
             </p>
           </div>
           <span className="photo-tag">Photographies du prototype actuel</span>
@@ -227,9 +229,9 @@ export function PrototypeJourney() {
           <div className="prototype-context">
             <h3>Un point de départ concret.</h3>
             <p>
-              Ce premier modèle physique permet d’observer le rangement et l’insertion. Il ne
-              comporte pas encore la façade, le revêtement premium, les mousses, les retenues
-              silicone ou le système de suspension dessinés pour l’Atelier.
+              Le prototype possède déjà le principe de réglage haut-bas et de fixation intérieure à
+              vis. Il ne comporte pas encore la façade, les mousses, les retenues silicone ou le
+              système de suspension dessinés pour l’Atelier.
             </p>
             <p>
               Dimensions finales, poids, compatibilité avec d’autres bagages, tenue des vêtements et
@@ -250,13 +252,13 @@ export function Benefits() {
       {[
         {
           icon: Layers3,
-          title: 'Une organisation structurée',
-          text: 'Trois compartiments dans le prototype actuel.',
+          title: 'Deux étagères réglables',
+          text: 'Trois espaces, une hauteur choisie pour chaque étagère.',
         },
         {
           icon: Grip,
-          title: 'Un maintien repensé',
-          text: 'Retenues silicone et mousses latérales à tester.',
+          title: 'Un blocage à vis intérieur',
+          text: 'Les étagères se fixent après le réglage de leur hauteur.',
         },
         {
           icon: ShieldCheck,
@@ -289,7 +291,8 @@ export function AtelierOffer() {
         <span className="eyebrow">Le prochain chapitre de Dress’n Trip</span>
         <h2>Le Dressing Atelier</h2>
         <p>
-          Le concept premium à trois compartiments, dans sa finition projetée chocolat & cognac.
+          Deux étagères réglables, une structure en plastique envisagée et une finition projetée
+          ivoire & taupe. La légèreté reste un objectif à vérifier sur prototype.
         </p>
         <strong className="atelier-offer-price">{money(currentVariant.price)}</strong>
         <span className="atelier-price-label">Prix annoncé pour le projet</span>

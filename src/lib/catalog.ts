@@ -1,7 +1,5 @@
 /** Current project model. Future sizes and finishes are not commercial variants. */
-export const colors = [
-  { id: 'chocolat-cognac', name: 'Chocolat & cognac', hex: '#634332' },
-] as const;
+export const colors = [{ id: 'ivoire-taupe', name: 'Ivoire & taupe', hex: '#c4b29a' }] as const;
 export type ColorId = (typeof colors)[number]['id'];
 export type FormatId = 'atelier';
 export const products = [
@@ -13,7 +11,7 @@ export const products = [
     price: 3499,
     code: 'AT',
     description:
-      'Un mini-dressing rigide à trois compartiments, repensé avec une façade ouvrante, une suspension et des finitions premium. Une évolution en développement à partir de notre prototype physique.',
+      'Deux étagères réglables en hauteur, trois espaces à organiser et un blocage intérieur à vis. Une évolution à corps et étagères en plastique envisagés, avec la légèreté comme objectif de conception.',
   },
 ];
 export type Product = (typeof products)[number];
@@ -30,7 +28,7 @@ export function variantFor(format: FormatId, color: ColorId) {
     color: shade,
     sku: 'DNT-AT-01',
     image: '/images/atelier/open.webp',
-    alt: 'Projection du Dressing Atelier ouvert : trois compartiments, façade latérale, retenues silicone et suspension, finition chocolat et cognac',
+    alt: 'Projection du Dressing Atelier en plastique ivoire et taupe : deux étagères réglables, vis de blocage intérieures et façade ouverte',
     stock: 'demo' as const,
   };
 }
@@ -60,7 +58,7 @@ export function filterCatalog(filters: CatalogFilters) {
   return variants
     .filter((v) => {
       const haystack = normalize(
-        `${v.name} ${v.label} ${v.color.name} mini dressing rigide amovible trois compartiments cabine silicone mousse vegan suspension ${v.sku}`,
+        `${v.name} ${v.label} ${v.color.name} mini dressing rigide amovible trois compartiments deux étagères réglables hauteur vis plastique léger cabine silicone mousse suspension ${v.sku}`,
       );
       return (
         words.every((word) => haystack.includes(word)) &&

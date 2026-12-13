@@ -5,7 +5,7 @@ import { PageFrame } from '@/components/page-layout';
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata(
   'Le Dressing Atelier',
-  `Le concept premium Dress’n Trip à ${announcedPrice} : une évolution à trois compartiments, présentée en démonstration.`,
+  `Dress’n Trip à ${announcedPrice} : deux étagères réglables, trois espaces, blocage intérieur à vis et plastique envisagé. Boutique de démonstration.`,
   '/boutique/',
 );
 export default function BoutiquePage() {
@@ -13,7 +13,7 @@ export default function BoutiquePage() {
     <PageFrame
       title="Le Dressing Atelier."
       eyebrow="La collection Dress’n Trip"
-      description="Un seul projet, une nouvelle ambition : trois compartiments et des détails premium en développement."
+      description="Deux étagères réglables, trois espaces à composer. Une évolution en plastique, avec la légèreté comme objectif de développement."
     >
       <Suspense fallback={<p className="state-loading">Chargement de la collection…</p>}>
         <Catalog />

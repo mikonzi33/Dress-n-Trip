@@ -7,23 +7,27 @@ await sharp('assets/prototype/valise.png')
   .resize({ width: 1000, withoutEnlargement: true })
   .webp({ quality: 91 })
   .toFile('public/images/prototype/valise.webp');
-const source = 'assets/generated/atelier-premium.png';
+await sharp('assets/prototype/adjustable-reference.png')
+  .resize({ width: 900, withoutEnlargement: true })
+  .webp({ quality: 91 })
+  .toFile('public/images/prototype/adjustable-reference.webp');
+const source = 'assets/generated/atelier-lightweight-v4.png';
 await sharp(source)
   .resize(1800)
   .webp({ quality: 89 })
   .toFile('public/images/atelier/overview.webp');
 await sharp(source)
-  .extract({ left: 0, top: 0, width: 1030, height: 1024 })
+  .extract({ left: 0, top: 0, width: 1000, height: 1024 })
   .resize(1100)
   .webp({ quality: 89 })
   .toFile('public/images/atelier/open.webp');
 await sharp(source)
-  .extract({ left: 1080, top: 0, width: 456, height: 570 })
+  .extract({ left: 1015, top: 14, width: 500, height: 505 })
   .resize(800)
   .webp({ quality: 89 })
-  .toFile('public/images/atelier/closed.webp');
+  .toFile('public/images/atelier/adjustment.webp');
 await sharp(source)
-  .extract({ left: 1035, top: 590, width: 501, height: 430 })
+  .extract({ left: 1015, top: 534, width: 500, height: 458 })
   .resize(1000)
   .webp({ quality: 90 })
-  .toFile('public/images/atelier/detail.webp');
+  .toFile('public/images/atelier/mechanism.webp');

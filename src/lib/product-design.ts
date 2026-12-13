@@ -3,21 +3,21 @@ export const gallery = [
     id: 'open',
     label: 'le concept ouvert',
     src: '/images/atelier/open.webp',
-    alt: 'Rendu du concept Atelier ouvert avec trois compartiments, deux crochets et sa façade ouvrante',
+    alt: 'Projection du module en plastique mat : deux étagères réglables, bandes de contact, façade ouverte avec clips et joint périphérique',
     kind: 'concept',
   },
   {
-    id: 'closed',
-    label: 'le concept fermé',
-    src: '/images/atelier/closed.webp',
-    alt: 'Rendu du concept fermé : extérieur chocolat, bordures cognac et fermoir ton laiton',
+    id: 'adjustment',
+    label: 'le réglage des étagères',
+    src: '/images/atelier/adjustment.webp',
+    alt: 'Schéma de concept : deux étagères se déplacent indépendamment vers le haut et le bas dans un cadre rigide',
     kind: 'concept',
   },
   {
-    id: 'detail',
-    label: 'les détails intérieurs',
-    src: '/images/atelier/detail.webp',
-    alt: 'Projection des retenues en silicone et des coussinets en mousse encastrés dans la paroi intérieure',
+    id: 'mechanism',
+    label: 'le blocage à vis intérieur',
+    src: '/images/atelier/mechanism.webp',
+    alt: 'Détail projeté du blocage à vis, encadré par deux bandes de mousse, et des bandes de contact sur la tablette',
     kind: 'concept',
   },
   {
@@ -34,33 +34,73 @@ export const gallery = [
     alt: 'Photo du prototype physique actuel inséré dans une valise cabine bordeaux',
     kind: 'prototype',
   },
+  {
+    id: 'reference',
+    label: 'le dessin de référence fourni',
+    src: '/images/prototype/adjustable-reference.webp',
+    alt: 'Dessin de référence fourni par l’équipe : cadre rectangulaire fin avec deux étagères, jaune et verte',
+    kind: 'reference',
+  },
 ] as const;
+
+export const imageLabels = {
+  concept: {
+    badge: 'Rendu du concept Atelier',
+    caption:
+      'Projection générée : corps et étagères en plastique envisagés. Géométrie des guidages, assemblages et poids à valider sur un prochain prototype.',
+  },
+  prototype: {
+    badge: 'Photo du prototype actuel',
+    caption:
+      'Photographie fournie du prototype physique actuel. L’équipe confirme deux étagères réglables et un blocage intérieur à vis ; les nouveaux équipements restent à développer.',
+  },
+  reference: {
+    badge: 'Dessin de référence fourni',
+    caption:
+      'Dessin de conception transmis par l’équipe, utilisé comme référence de forme et de disposition. Ce document n’est pas une photographie du produit fabriqué.',
+  },
+} as const;
+
 export const designDetails = [
   {
-    id: 'front',
-    title: 'Une façade qui se referme',
-    text: 'Un panneau ouvrant et un fermoir ton laiton pour réunir les vêtements dans un module fermé. Un détail de conception à valider sur le prochain prototype.',
+    id: 'adjustment',
+    title: 'Des étagères réglables',
+    text: 'Deux étagères intérieures, chacune mobile vers le haut ou le bas, pour répartir trois espaces selon les vêtements. Un principe déjà présent sur le prototype, confirmé par l’équipe.',
     image: gallery[1],
-    icon: 'door',
+    icon: 'layers',
   },
   {
-    id: 'silicone',
-    title: 'Des retenues en silicone',
-    text: 'Des bandes intérieures envisagées devant chaque compartiment pour accompagner le maintien des vêtements. Leur fixation et leur tension restent à tester.',
+    id: 'locking',
+    title: 'Un blocage à vis intérieur',
+    text: 'Après le réglage, les vis intérieures fixent les étagères à la hauteur choisie. Le rendu explore des supports compacts et des guidages intégrés ; leur forme définitive reste à valider.',
     image: gallery[2],
     icon: 'grip',
   },
   {
-    id: 'foam',
-    title: 'Des mousses encastrées',
-    text: 'Des coussinets intégrés aux parois latérales, sous une finition douce. L’objectif : soigner le contact avec les vêtements sans encombrer les étagères.',
-    image: gallery[2],
+    id: 'plastic',
+    title: 'La légèreté comme objectif',
+    text: 'Un corps et des étagères en plastique sont envisagés, avec une finition mate, teintée ou peinte. Épaisseur, polymère, assemblage et poids seront déterminés sur prototype.',
+    image: gallery[0],
     icon: 'layers',
   },
   {
+    id: 'front',
+    title: 'Une façade à clips',
+    text: 'Un panneau fin se ferme avec des clips, contre un joint périphérique envisagé. L’étanchéité est un objectif à tester ; elle n’est pas encore démontrée.',
+    image: gallery[0],
+    icon: 'door',
+  },
+  {
+    id: 'damping',
+    title: 'Des bandes qui amortissent',
+    text: 'Des bandes de mousse sont prévues devant et derrière les lignes de fixation, pour amortir le jeu sans gêner les vis. Sur les tablettes, des bandes souples légèrement adhérentes visent à limiter les micro-déplacements sans retenir les fibres. Matière, tenue et contact textile à tester.',
+    image: gallery[2],
+    icon: 'grip',
+  },
+  {
     id: 'hanging',
-    title: 'Une suspension intégrée',
-    text: 'Deux points de suspension renforcés sont dessinés au sommet du module. La fixation et la charge admissible devront être validées avant tout usage suspendu.',
+    title: 'Une suspension à développer',
+    text: 'Des attaches rabattables sont esquissées au sommet. Leur fixation, la stabilité et la charge admissible devront être validées avant tout usage suspendu.',
     image: gallery[0],
     icon: 'hanger',
   },

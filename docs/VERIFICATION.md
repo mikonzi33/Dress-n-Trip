@@ -1,4 +1,4 @@
-# Vérification Atelier — 13 décembre 2026
+# Vérification Atelier réglable en plastique — 13 décembre 2026
 
 - `npm run lint`, `npm run typecheck`, `npm test` : réussis, **17 tests** métier et persistance.
 - `npm run build` : réussi, **23 pages/réponses statiques générées**, dont la nouvelle fiche Atelier et les deux anciennes routes conservées comme alias.
@@ -6,7 +6,8 @@
 - Prix de référence : **3499 centimes** ; deux unités = 6998, trois = 10497. Reçu de démo sans coordonnées personnelles confirmé.
 - Tiroirs/modales et Échap vérifiés ; aucune violation axe A/AA détectée sur accueil, catalogue, fiche Atelier et commande vide aux deux tailles testées.
 - Aperçu intégré et captures dans `docs/qa/`. Le mobile met le visuel du produit avant le texte du héros. Les captures attendent le chargement effectif du visuel.
-- Photos du POC physique et rendu Atelier clairement distingués. Le rendu ne prouve ni fabrication, ni composition finale, ni charge de suspension ou performance.
+- Deux étagères réglables et blocage intérieur à vis mis en avant ; prix et SKU stables. Explorateur au clavier : réglage, fixation, façade à clips et mousses/bandes. Galerie : dessin fourni explicitement identifié comme référence, distinct des photos et rendus.
+- Photos du POC physique, dessin fourni et projection plastique clairement distingués. Légèreté, étanchéité, maintien sans micro-mouvements et faible rétention de fibres sont des objectifs à tester, pas des performances établies.
 - Les validations historiques ci-dessous concernent la version initiale ; elles ne décrivent pas le catalogue actuel.
 
 ## Historique — 16 novembre 2026

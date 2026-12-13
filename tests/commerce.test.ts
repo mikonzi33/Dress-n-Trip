@@ -26,11 +26,11 @@ describe('current Atelier catalogue', () => {
     expect(products).toHaveLength(1);
     expect(colors).toHaveLength(1);
     expect(variants).toHaveLength(1);
-    expect(variantFor('atelier', 'chocolat-cognac')).toMatchObject({
+    expect(variantFor('atelier', 'ivoire-taupe')).toMatchObject({
       sku: CURRENT_SKU,
       price: 3499,
       slug: 'dressing-de-voyage-atelier',
-      color: { id: 'chocolat-cognac', name: 'Chocolat & cognac' },
+      color: { id: 'ivoire-taupe', name: 'Ivoire & taupe' },
     });
   });
 
@@ -90,8 +90,8 @@ describe('catalogue search and filters', () => {
   const base = { search: '', color: '', format: '', category: '', sort: 'selection' };
 
   it('finds the current model using case-insensitive French words', () => {
-    expect(filterCatalog({ ...base, search: 'ATELIER chocolat' })).toHaveLength(1);
-    expect(filterCatalog({ ...base, search: 'cognac' })).toHaveLength(1);
+    expect(filterCatalog({ ...base, search: 'ATELIER ivoire' })).toHaveLength(1);
+    expect(filterCatalog({ ...base, search: 'taupe' })).toHaveLength(1);
   });
 
   it('combines model, color, category and sorting without inventing extra variants', () => {
@@ -99,7 +99,7 @@ describe('catalogue search and filters', () => {
       filterCatalog({
         ...base,
         format: 'atelier',
-        color: 'chocolat-cognac',
+        color: 'ivoire-taupe',
         category: 'dressing',
         sort: 'prix-desc',
       }).map((variant) => variant.sku),
@@ -111,6 +111,7 @@ describe('catalogue search and filters', () => {
   it('returns an empty state for retired choices, proposed accessories and no match', () => {
     expect(filterCatalog({ ...base, format: 'grand' })).toEqual([]);
     expect(filterCatalog({ ...base, color: 'terracotta' })).toEqual([]);
+    expect(filterCatalog({ ...base, color: 'chocolat-cognac' })).toEqual([]);
     expect(filterCatalog({ ...base, category: 'accessoires' })).toEqual([]);
     expect(filterCatalog({ ...base, search: 'inexistant' })).toEqual([]);
     expect(filterCatalog(base)).toHaveLength(1);

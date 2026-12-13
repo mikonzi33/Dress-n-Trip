@@ -12,6 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - Read `README.md`, `docs/HANDOFF.md` and the original `CODEX_MASTER_PROMPT.md` before substantive changes.
 - Preserve the cream/forest brand and the rigid three-compartment product direction documented in `docs/ATELIER_DESIGN.md`. Distinguish the photographed physical prototype from the projected premium Atelier design.
+- The module has exactly two independently height-adjustable internal shelves, secured by interior screw locks (owner-confirmed prototype principle). Current projected direction is thin plastic body and shelves, ivory/taupe matte or optional painted finish. Low weight is a design goal, not a measured specification; the old leather trunk rendering is superseded.
 - Keep the store in explicitly labeled demo mode until real business, product, payment and fulfillment details are validated. Never fabricate reviews, certifications, partnerships, specifications or availability.
 - Active product data lives in `src/lib/catalog.ts`; use integer cents and stable variant SKUs.
 - The current development model is `DNT-AT-01` at 3499 cents. Additional sizes and finishes are planned, not current inventory. Keep legacy product URL aliases and the explicit retirement notice for old cart/favorite SKUs.

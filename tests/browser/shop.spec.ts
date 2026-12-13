@@ -37,13 +37,20 @@ test('homepage presents the new Atelier direction without horizontal overflow', 
     page.locator('main a[href="/produit/dressing-de-voyage-atelier/"]').first(),
   ).toBeVisible();
   const details = page.getByRole('group', { name: 'Explorer les détails du concept' });
-  await details.getByRole('button', { name: 'Des retenues en silicone' }).click();
-  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /detail.webp/);
-  await expect(
-    details.getByText('Des bandes intérieures envisagées', { exact: false }),
-  ).toBeVisible();
-  await details.getByRole('button', { name: 'Une suspension intégrée' }).press('Enter');
+  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /adjustment.webp/);
+  await details.getByRole('button', { name: 'Un blocage à vis intérieur' }).click();
+  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /mechanism.webp/);
+  await expect(details.locator('.detail-description')).toContainText('vis intérieures');
+  await details.getByRole('button', { name: 'Des étagères réglables' }).press('Enter');
+  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /adjustment.webp/);
+  await details.getByRole('button', { name: 'Une façade à clips' }).click();
   await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /open.webp/);
+  await expect(details.locator('.detail-description')).toContainText(
+    'L’étanchéité est un objectif à tester',
+  );
+  await details.getByRole('button', { name: 'Des bandes qui amortissent' }).click();
+  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /mechanism.webp/);
+  await expect(details.locator('.detail-description')).toContainText('micro-déplacements');
 });
 
 test('current product gallery, persistent cart and quantities use the new price', async ({
@@ -52,6 +59,21 @@ test('current product gallery, persistent cart and quantities use the new price'
   await page.goto(PRODUCT_URL);
   await expect(page.getByTestId('selected-sku')).toHaveText(CURRENT_SKU);
   await expect(page.locator('.pdp-price strong')).toContainText('34,99');
+  await expect(page.locator('.atelier-product-features')).toContainText('Deux étagères réglables');
+  await page
+    .getByRole('button', { name: 'Voir le dessin de référence fourni', exact: true })
+    .click();
+  await expect(page.locator('.product-gallery .gallery-badge')).toHaveText(
+    'Dessin de référence fourni',
+  );
+  await expect(page.locator('.product-gallery .concept-caption')).toContainText(
+    'n’est pas une photographie',
+  );
+  await page.getByRole('button', { name: 'Voir le concept ouvert', exact: true }).click();
+  await expect(page.locator('.gallery-main img')).toHaveAttribute('src', /open.webp/);
+  await expect(page.locator('.product-gallery .gallery-badge')).toHaveText(
+    'Rendu du concept Atelier',
+  );
   await page.getByRole('button', { name: 'Agrandir l’image du produit' }).click();
   await expect(page.getByRole('dialog', { name: 'Le concept en détail' })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -97,7 +119,7 @@ test('favorites persist the current configuration and allow cart transfer and re
   await page.locator('.buy-row').getByRole('button', { name: 'Ajouter aux favoris' }).click();
   await page.goto('/favoris/');
   await expect(page.locator('.wishlist-grid .product-card')).toHaveCount(1);
-  await expect(page.locator('.card-color')).toContainText(/Chocolat.*cognac/);
+  await expect(page.locator('.card-color')).toContainText(/Ivoire.*taupe/);
   await page.reload();
   await expect(page.locator('.wishlist-grid .product-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Ajouter au panier' }).click();
@@ -117,12 +139,12 @@ test('catalogue search, current model filters, sorting and reset remain function
   if (testInfo.project.name === 'mobile')
     await page.getByRole('button', { name: 'Filtres', exact: true }).click();
   await page.getByLabel('Modèle Atelier', { exact: true }).check();
-  await page.getByLabel('Chocolat & cognac', { exact: true }).check();
+  await page.getByLabel('Ivoire & taupe', { exact: true }).check();
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Réinitialiser les filtres' }).click();
   await page.getByLabel('Trier par').selectOption('prix-desc');
   await expect(page.locator('.catalog-grid .card-price')).toContainText('34,99');
-  await page.getByLabel('Rechercher dans la collection').fill('atelier cognac');
+  await page.getByLabel('Rechercher dans la collection').fill('atelier taupe');
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   await page.getByLabel('Rechercher dans la collection').fill('inexistant');
   await expect(page.getByText('Aucune escapade de ce côté…')).toBeVisible();

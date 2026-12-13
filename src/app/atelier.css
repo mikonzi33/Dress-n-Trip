@@ -505,7 +505,7 @@ body {
 .finish-sample {
   width: 36px;
   height: 36px;
-  background: linear-gradient(125deg, #4b3027 50%, #b07b43 50%);
+  background: linear-gradient(125deg, #eee4cf 50%, #ae9983 50%);
   border-radius: 50%;
   border: 3px solid #faf5e8;
   box-shadow: 0 0 0 1px #cabda5;

@@ -12,7 +12,7 @@ import {
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata(
   'Le Dressing Atelier — Le voyage, dans les détails',
-  `Découvrez le nouveau concept premium Dress’n Trip à ${announcedPrice} : trois compartiments, façade ouvrante, suspension et finitions projetées. Prototype réel présenté.`,
+  `Découvrez Dress’n Trip à ${announcedPrice} : deux étagères réglables, blocage à vis intérieur et évolution en plastique envisagée. Prototype réel et design projeté distingués.`,
   '/',
 );
 export default function HomePage() {

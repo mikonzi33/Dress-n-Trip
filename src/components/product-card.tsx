@@ -33,7 +33,7 @@ export function ProductCard({
         </Link>
         <p className="card-color">{initial.color.name} · Finition projetée</p>
         <p className="card-description">
-          Trois compartiments, une nouvelle façon d’organiser le départ.
+          Deux étagères réglables, trois espaces et un blocage intérieur à vis.
         </p>
         <strong className="card-price">{money(initial.price)}</strong>
         <span className="price-note">Prix annoncé · Achat simulé uniquement</span>

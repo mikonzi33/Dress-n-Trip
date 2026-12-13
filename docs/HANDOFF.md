@@ -31,3 +31,11 @@ Repères pour les prochains agents :
 - Verified: lint, typecheck, 17 tests métier/persistance et 22 tests navigateur bureau/mobile avec axe réussis ; build statique réussi. Prix du panier et reçu de démo à 3499 centimes vérifiés.
 - Memory: `docs/ATELIER_DESIGN.md` est la référence actuelle, qui remplace la direction produit textile/cinq couleurs/deux formats des anciens documents. Les photos montrent le POC réel ; les rendus Atelier montrent des équipements projetés. Les anciens SKU sont retirés avec notification, sans conversion silencieuse. Les anciens reçus restent historiques.
 - Next: confirmer matériaux, mécanismes, poids, dimensions et performances sur un prochain prototype ; conserver le paiement en démonstration. Publication liée au commit courant.
+
+## 2026-12-13 23:40 - Codex
+
+- Task: corriger la silhouette Atelier selon le dessin fourni et les dernières précisions du propriétaire : étagères réglables, plastique et objectif de faible poids.
+- Changed: rendu v4 et cadrages, galerie avec dessin de référence identifié, accueil/catalogue/PDP/contenus/SEO, finition ivoire-taupe et documentation. Ajouts projetés : façade à clips avec joint, mousses devant/derrière les fixations, bandes souples agrippantes au contact des vêtements.
+- Verified: assets reproductibles, lint, typecheck, 17 tests métier, build statique (23 pages/réponses), 22 tests navigateur bureau/mobile avec axe ; captures et aperçu intégré vérifiés.
+- Memory: le propriétaire confirme deux étagères mobiles haut-bas et un blocage intérieur à vis sur le prototype. La matière plastique concerne la prochaine version ; le poids, les guidages exacts, l’étanchéité et les effets sur les textiles restent à valider. L’ancien rendu malle/cuir est remplacé. Voir ATELIER_DESIGN.md pour la provenance et les prompts.
+- Next: développer et mesurer le prototype complet ; ne pas promettre zéro mouvement, absence de peluches ou imperméabilité sans essais. SKU DNT-AT-01, prix 3499 centimes, démo et compatibilité historique conservés.

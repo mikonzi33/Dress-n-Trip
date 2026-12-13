@@ -79,7 +79,7 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
             ...productFaq,
             {
               title: 'Quelle finition est envisagée ?',
-              text: 'Le rendu Atelier explore une finition chocolat et cognac, avec un revêtement vegan envisagé. Le prototype photographié est clair. Les autres couleurs et les futurs formats restent à l’étude.',
+              text: 'Le rendu Atelier explore un corps et des étagères en plastique mat ivoire et taupe. Une matière teintée ou une finition peinte sont des options à valider. Le prototype photographié est clair. Les autres couleurs et les futurs formats restent à l’étude.',
             },
             {
               title: 'Mon panier et mes favoris sont-ils sauvegardés ?',
@@ -187,15 +187,15 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
             src={
               slug === 'notre-histoire'
                 ? '/images/atelier/overview.webp'
-                : '/images/atelier/detail.webp'
+                : '/images/atelier/mechanism.webp'
             }
             width={1600}
             height={800}
             sizes="90vw"
             alt={
               slug === 'notre-histoire'
-                ? 'Projection premium du Dressing Atelier ouvert et fermé'
-                : 'Projection des retenues en silicone et de la mousse latérale encastrée'
+                ? 'Projection du Dressing Atelier en plastique avec deux étagères réglables et façade à clips'
+                : 'Projection du blocage intérieur à vis, des mousses tampons et des bandes de contact sur tablette'
             }
             priority
           />

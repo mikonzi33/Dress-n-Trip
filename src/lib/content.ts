@@ -11,76 +11,85 @@ export const infoPages: Record<string, InfoPage> = {
     title: 'L’esprit du voyage.\nLe sens de l’organisation.',
     eyebrow: 'L’esprit Dress’n Trip',
     intro:
-      'Un mini-dressing pour la valise existante. Une idée devenue prototype, qui ouvre aujourd’hui un nouveau chapitre de design.',
+      'Un cadre rectangulaire, deux étagères réglables et trois espaces de rangement. Le mini-dressing évolue à partir de son mécanisme déjà présent sur le prototype.',
     sections: [
       {
         title: 'On ne défait plus sa valise, on l’installe.',
         paragraphs: [
           'La valise que l’on ouvre, les piles de vêtements que l’on déplace, puis que l’on replie au moment de repartir… Dress’n Trip part de ce petit rituel que l’on aimerait simplifier.',
-          'Dress’n Trip imagine un module amovible à trois compartiments pour regrouper les tenues dans la valise que l’on possède déjà. L’organisation accompagne le voyage, du moment où l’on prépare ses affaires à celui où l’on les retrouve.',
+          'Dress’n Trip imagine un module amovible pour regrouper les tenues dans la valise que l’on possède déjà. Deux étagères intérieures créent trois espaces de rangement, dont les hauteurs s’adaptent à l’organisation souhaitée.',
         ],
       },
       {
         title: 'Une première étape bien réelle.',
         paragraphs: [
-          'Les photographies montrent notre prototype physique actuel : un cadre rigide clair, trois compartiments horizontaux et des vêtements rangés à l’intérieur. Le module a été installé dans une valise cabine pour explorer cet usage concret.',
-          'Ce premier prototype ne possède pas encore de système de suspension, de façade ouvrante ou d’habillage Atelier. Sa composition exacte, ses dimensions et son poids ne sont pas publiés comme des caractéristiques définitives.',
+          'Les photographies montrent notre prototype physique actuel : un cadre rigide clair et deux étagères intérieures formant trois compartiments. Chaque étagère se règle indépendamment vers le haut ou vers le bas, puis se bloque à la hauteur choisie au moyen de fixations internes à vis.',
+          'Ce réglage et ce blocage sont déjà présents sur le prototype, selon la confirmation de l’équipe projet. Les photos montrent également le module chargé hors de la valise, puis installé dans une valise cabine.',
+          'Ce premier prototype ne possède pas encore de système de suspension, de façade ouvrante ou de finitions Atelier. Sa composition exacte, ses dimensions et son poids ne sont pas publiés comme des caractéristiques définitives.',
         ],
       },
       {
         title: 'Atelier, la prochaine intention.',
         paragraphs: [
-          'La direction Atelier donne à cette organisation une allure de malle de voyage : teintes chocolat et cognac, habillage extérieur en cuir vegan envisagé et finitions métalliques teinte laiton. Une identité propre à Dress’n Trip, pensée jusque dans les détails intérieurs.',
-          'Le design projeté prévoit une façade ouvrante, une suspension, des retenues en silicone entre les étagères et des coussinets en mousse encastrés dans les parois intérieures. Ces éléments apparaissent dans les rendus de projection ; ils ne sont pas encore présents sur le prototype photographié.',
+          'La nouvelle direction Atelier conserve le cadre rectangulaire fin illustré par le dessin de conception. Le corps et les deux étagères sont envisagés en plastique, avec une finition mate ivoire et taupe. Un plastique coloré ou une finition peinte font partie des options à étudier, avec la légèreté comme objectif de conception.',
+          'Le design projeté prévoit une façade ouvrante à clips, un joint périphérique, une suspension et de fines bandes de contact souples pour accompagner le maintien des vêtements pliés. Des bandes de mousse sont envisagées à l’avant et à l’arrière de la ligne intérieure de vis et de guidage, sans gêner le réglage ni l’accès aux fixations. Ces ajouts restent à réaliser et à tester sur la prochaine version.',
         ],
       },
       {
         title: 'Le soin du détail, avec transparence.',
         paragraphs: [
-          'Le modèle Atelier est en développement. Les matières finales, les assemblages, le maintien des vêtements et l’usage en suspension doivent encore être validés sur un prototype complet.',
+          'Le modèle Atelier est en développement. Le choix du polymère, les finitions, les assemblages, le maintien des vêtements et l’usage en suspension doivent encore être validés sur un prototype complet. Aucun poids final ni résultat de légèreté n’est annoncé à ce stade.',
           'Les formats et coloris supplémentaires restent à l’étude. Aucun avis client, test de performance, certificat ou partenariat commercial n’est présenté comme acquis. Nous montrons le chemin parcouru et les choix qu’il reste à éprouver.',
         ],
       },
     ],
   },
   'notre-savoir-faire': {
-    title: 'Une nouvelle allure.\nChaque détail à éprouver.',
+    title: 'Deux étagères réglables.\nUne organisation à composer.',
     eyebrow: 'Matières & savoir-faire',
     intro:
-      'La ligne Atelier associe une structure organisée à une direction de design inspirée des malles de voyage. Voici ce qui existe aujourd’hui et ce qui guide la prochaine version.',
+      'Le réglage en hauteur et le blocage intérieur à vis font déjà partie du prototype. La ligne Atelier développe ce mécanisme dans un cadre fin, en explorant un corps et des étagères en plastique avec la légèreté comme objectif.',
     sections: [
       {
-        title: 'Trois compartiments, un point de départ tangible.',
+        title: 'Deux étagères intérieures, trois espaces à régler.',
         paragraphs: [
-          'Le prototype physique présente un cadre rigide clair et trois compartiments horizontaux. Les photos fournies montrent le module chargé hors de la valise, puis inséré dans une valise cabine.',
-          'Cette preuve de concept permet d’explorer l’organisation et la manipulation du module. Elle ne démontre pas encore une compatibilité universelle, un gain de place mesuré ou une réduction des plis.',
+          'Le cadre contient exactement deux étagères intérieures. Elles divisent le module en trois espaces de rangement et peuvent chacune être déplacées indépendamment vers le haut ou vers le bas. Le réglage permet de composer la hauteur des compartiments selon les tenues à organiser.',
+          'Cette fonction est confirmée par l’équipe projet sur le prototype actuel. Les photos montrent le module chargé hors de la valise, puis inséré dans une valise cabine. La course de réglage, les dimensions, le poids et la compatibilité avec d’autres bagages restent à préciser.',
         ],
       },
       {
-        title: 'Un habillage Atelier à développer.',
+        title: 'Un blocage à vis à l’intérieur du module.',
         paragraphs: [
-          'Le projet prévoit un extérieur en cuir vegan, dans des tons chauds chocolat et cognac, avec des détails métalliques teinte laiton. « Cuir vegan » désigne ici la matière non animale envisagée pour l’habillage ; sa composition précise et sa provenance restent à sélectionner et à vérifier.',
-          'Les rendus illustrent cette intention esthétique. Ils ne constituent pas une photographie d’un produit fini, ni une certification de matière ou une preuve de durabilité. L’origine de fabrication et les consignes d’entretien seront précisées après validation.',
+          'Chaque étagère est immobilisée à la hauteur choisie par une fixation interne à vis. Ce blocage fait partie du mécanisme actuel : l’aménagement peut être réglé, puis maintenu dans la position retenue.',
+          'La projection explore des guides en plastique intégrés aux parois et de petits éléments de serrage internes. Leur géométrie finale, leur nombre et leur assemblage ne sont pas présentés comme une construction déjà vérifiée. La charge admissible, la tenue du serrage et les manipulations répétées devront être caractérisées par des essais.',
         ],
       },
       {
-        title: 'Maintenir les tenues, accompagner les gestes.',
+        title: 'Le plastique, une piste pour alléger le module.',
         paragraphs: [
-          'Des retenues en silicone entre les étagères sont prévues pour accompagner le maintien des vêtements. Des coussinets en mousse encastrés dans les parois latérales intérieures font également partie du design projeté.',
-          'Leur forme, leur densité, leurs fixations et leur comportement au contact des textiles doivent être testés. Aucun résultat anti-plis, antichoc ou de protection contre les liquides n’est revendiqué à ce stade.',
+          'Un corps et deux étagères en plastique sont envisagés pour la prochaine version. Les teintes ivoire et taupe, un aspect mat, le plastique coloré et une éventuelle finition peinte font partie de la recherche. Le polymère, ses épaisseurs, le procédé de fabrication et le revêtement éventuel restent à sélectionner et à tester.',
+          'La légèreté est un objectif de conception, pas une performance mesurée du modèle final. Le poids réel, la charge supportée, la tenue des surfaces et l’entretien devront être établis sur un prototype complet. Les rendus montrent une projection ; ils ne certifient ni la composition, ni la résistance, ni l’origine de fabrication.',
         ],
       },
       {
-        title: 'Ouvrir, accéder, suspendre : une évolution prévue.',
+        title: 'Des contacts souples, des réglages accessibles.',
         paragraphs: [
-          'La façade ouvrante et le système de suspension appartiennent à la prochaine version Atelier. Ils visent un accès direct aux compartiments et une nouvelle façon d’installer son dressing à destination.',
-          'Le prototype physique actuel n’en est pas équipé. Les mécanismes, la stabilité et la charge admissible devront être validés avant qu’un usage en suspension puisse être recommandé.',
+          'De fines bandes en élastomère souple, de type silicone ou gomme, sont envisagées sur les zones en contact avec les vêtements. Leur légère adhérence vise à limiter les petits glissements des tenues pliées. La matière et l’accroche restent à choisir pour tenir compte notamment des lainages, des fibres et des peluches.',
+          'Des bandes de mousse encastrées sont prévues en avant et en arrière de la ligne intérieure de vis et de guidage. Elles visent à amortir le jeu et les mouvements, en laissant les vis accessibles et les étagères libres de se régler. Leur implantation, leur densité et leur tenue devront être éprouvées.',
+          'Les essais devront mesurer le maintien, l’accumulation de fibres et de peluches, ainsi que les éventuels résidus ou marques sur les tissus. Aucun résultat de maintien absolu, de protection anti-plis ou de compatibilité avec tous les textiles n’est annoncé.',
+        ],
+      },
+      {
+        title: 'Une façade à clips, une protection à éprouver.',
+        paragraphs: [
+          'La prochaine version prévoit une façade ouvrante maintenue fermée par des clips, associée à un joint périphérique. L’ensemble vise à limiter l’entrée d’eau ; l’étanchéité demeure un objectif de conception, sans performance mesurée ni certification à ce stade.',
+          'La fermeture, le joint, leurs manipulations répétées et leur poids devront être testés ensemble. Le système de suspension est lui aussi prévu pour une prochaine version, avec une stabilité et une charge admissible à valider. Ces équipements ne sont pas présents sur le prototype photographié.',
         ],
       },
       {
         title: 'Les prochaines validations.',
         paragraphs: [
-          'Les dimensions, le poids, la capacité, la compatibilité avec les bagages, les assemblages et les manipulations répétées feront partie des essais sur la version complète. Les éventuels effets sur le froissement nécessitent des tests comparatifs.',
+          'Les dimensions, le poids total, la capacité, la compatibilité avec les bagages, les assemblages et les manipulations répétées feront partie des essais sur la version complète. Le maintien des tenues, le contact avec les fibres, les résidus éventuels et l’entrée d’eau devront être évalués ; les effets sur le froissement nécessitent des tests comparatifs.',
           'Un seul modèle en développement est présenté dans la boutique. D’autres formats et coloris restent à l’étude. Les caractéristiques vérifiées et les photos du produit final seront publiées avant toute vente réelle.',
         ],
       },
@@ -211,7 +220,7 @@ export const infoPages: Record<string, InfoPage> = {
         title: 'Modèle en développement et prix annoncé.',
         paragraphs: [
           'Le prix affiché sur la fiche est le prix annoncé pour le modèle en développement. Il sert au calcul de cette simulation, sans possibilité de paiement. La fiscalité, la disponibilité et les caractéristiques contractuelles doivent être finalisées avant toute vente réelle.',
-          'Les photos du prototype actuel et les rendus de projection Atelier sont identifiés séparément. La suspension, la façade ouvrante, les retenues en silicone, les coussinets en mousse et l’habillage extérieur appartiennent au design projeté. Les formats et coloris supplémentaires restent à l’étude. Les vêtements, valises et décors ne sont pas inclus.',
+          'Les photos du prototype actuel et les rendus de projection Atelier sont identifiés séparément. Le plastique et ses finitions envisagés, la suspension, la façade à clips avec joint, les bandes de contact souples et les bandes de mousse autour du guidage appartiennent au design projeté. La légèreté, le maintien des vêtements et l’étanchéité sont des objectifs à tester, sans poids ni performance finale validés. Les formats et coloris supplémentaires restent à l’étude. Les vêtements, valises et décors ne sont pas inclus.',
         ],
       },
       {

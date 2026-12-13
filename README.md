@@ -1,6 +1,6 @@
 # Dress’n Trip
 
-Une boutique française fonctionnelle en **Next.js App Router, TypeScript, React et Tailwind CSS**. La version actuelle présente **Le Dressing Atelier**, un seul modèle en développement, au prix annoncé de **34,99 €** (`3499` centimes, SKU `DNT-AT-01`). L’identité Dress’n Trip associe crème, vert forêt, titres Cormorant Garamond et une nouvelle direction Atelier chocolat, cognac et détails teinte laiton.
+Une boutique française fonctionnelle en **Next.js App Router, TypeScript, React et Tailwind CSS**. La version actuelle présente **Le Dressing Atelier**, un seul modèle en développement, au prix annoncé de **34,99 €** (`3499` centimes, SKU `DNT-AT-01`). L’identité Dress’n Trip associe crème, vert forêt et titres Cormorant Garamond à une direction produit fine, en plastique mat ivoire et taupe. La légèreté est un objectif de conception ; aucun poids mesuré n’est annoncé.
 
 **Cette version est une démonstration complète, pas un service de vente actif.** Elle ne prend aucun paiement et ne transmet aucune commande. Le prix est celui annoncé pour le projet ; les caractéristiques finales, la fiscalité et les conditions commerciales restent à valider avant la vente. Les photos du prototype actuel et les rendus de la version Atelier projetée sont identifiés séparément.
 
@@ -28,9 +28,9 @@ Le build produit **`out/`**, un site statique avec du JavaScript React réelleme
 
 ## Ce qui fonctionne
 
-- Accueil responsive : présentation Atelier, module à trois compartiments, détails du design projeté, photos du prototype physique et histoire de marque.
+- Accueil responsive : présentation Atelier, deux étagères réglables formant trois compartiments, explication du blocage à vis intérieur, distinction entre prototype, référence technique et design projeté, puis histoire de marque.
 - Catalogue d’un seul modèle : recherche insensible aux accents, filtres de catégorie/modèle/finition projetée, tri, résultat vide et réinitialisation. Les formats et coloris supplémentaires sont à l’étude.
-- Fiche actuelle `/produit/dressing-de-voyage-atelier/` : prix annoncé, quantité, galerie ouverte/fermée/détail, photos du prototype, agrandissement et accordéons. Les anciennes URL cabine et grand format restent utilisables comme alias et indiquent la nouvelle URL canonique.
+- Fiche actuelle `/produit/dressing-de-voyage-atelier/` : prix annoncé, quantité, galerie du module ouvert, schéma de réglage, détail du mécanisme, référence technique et photos du prototype, agrandissement et accordéons. Les anciennes URL cabine et grand format restent utilisables comme alias et indiquent la nouvelle URL canonique.
 - Panier persistant avec fusion du même SKU, quantité de 1 à 20, retrait, sous-total et total en centimes entiers. Tiroir accessible depuis l’en-tête et panier complet.
 - Favoris persistants pour le SKU actuel, avec retrait et ajout au panier. Les anciennes sélections des modèles remplacés sont retirées à l’hydratation, avec une notification invitant à revoir le nouveau produit. Pas de compte factice.
 - Commande de démonstration : formulaire français validé, récapitulatif, consentement explicite, annulation et succès exacts. Aucune saisie de carte.
@@ -63,10 +63,10 @@ src/
     content.ts          Contenus éditoriaux et textes provisoires
     product-faq.ts      FAQ commune au serveur et au client
     seo.ts              Origine et métadonnées
-public/images/atelier/  Rendu Atelier optimisé et vues ouverte/fermée/détail
-public/images/prototype/ Photos du prototype physique actuel
-assets/generated/       Source du rendu Atelier ; anciens concepts archivés
-assets/prototype/       Photos extraites de la présentation fournie
+public/images/atelier/  Projection actuelle, vue ouverte, réglage et mécanisme intérieur
+public/images/prototype/ Photos du prototype et référence technique distincte
+assets/generated/       Source de la projection actuelle ; anciens concepts archivés
+assets/prototype/       Photos extraites de la présentation et référence de réglage fournie
 assets/brand/           Logo de marque approuvé
 references/             Références historiques du projet
 data/                   Données d’exemple et tokens originaux, conservés pour contexte
@@ -109,15 +109,21 @@ La clé reste identique pour reconnaître les anciennes sélections. Seul `DNT-A
 
 La commande conserve dans `sessionStorage` un récapitulatif non personnel : référence `DEMO-…`, date, SKU, quantités et total. **Nom, adresse et e-mail n’y figurent pas** et ne sont jamais envoyés. Les récapitulatifs déjà créés conservent leurs valeurs d’origine ; ils ne sont pas recalculés au nouveau tarif. Les formulaires contact/newsletter n’enregistrent aucune donnée. Aucun service de paiement, de messagerie, d’analytics ou de gestion de stock n’est connecté.
 
-## Visuels et remplacement
+## Produit, sources et visuels
 
-Les photographies de `assets/prototype/` montrent le prototype physique fourni : un cadre rigide clair à trois compartiments, chargé hors de la valise puis installé dans une valise cabine. Elles ne montrent pas les ajouts premium.
+Le prototype repose sur un **cadre rigide et deux étagères réglables indépendamment en hauteur**. Les deux étagères créent trois compartiments ; leur position se bloque au moyen de vis accessibles à l’intérieur. Le porteur de projet a confirmé ce fonctionnement pour le prototype existant. Le corps et les étagères en plastique sont une piste pour la prochaine version, pas une composition confirmée du prototype photographié. Les photographies fournies montrent le module chargé hors de la valise, puis inséré dans une valise cabine ; elles ne documentent pas à elles seules tout le mécanisme.
 
-Le visuel `assets/generated/atelier-premium.png` est une planche de projection créée avec l’outil intégré imagegen. Elle propose un habillage extérieur en cuir vegan chocolat/cognac, des détails teinte laiton, une façade ouvrante, une suspension, des retenues en silicone et des coussinets en mousse encastrés. Ces choix sont explicitement présentés comme **prévus et à valider**, sans les attribuer au prototype actuel. Les vues ouverte, fermée et de détail sont des cadrages optimisés de cette même planche.
+La référence `assets/prototype/adjustable-reference.png` complète cette explication. Elle est présentée comme une **référence technique**, séparément des photographies du prototype physique. Les précisions actuelles sur les deux étagères mobiles et la demande de plastique pour la prochaine version priment sur les descriptions plus anciennes du dossier.
 
-Les anciens rendus et leurs fichiers servis sont conservés comme archives et pour la compatibilité des anciennes URL d’image. Les pages client actuelles ne les utilisent plus pour présenter le produit.
+La source actuelle de projection est `assets/generated/atelier-lightweight-v4.png`. Cette planche générée montre une coque fine et deux étagères réglables, dans une finition mate projetée ivoire et taupe. Les fichiers `overview.webp`, `open.webp`, `adjustment.webp` et `mechanism.webp` sous `public/images/atelier/` en sont les vues optimisées : ensemble, module ouvert, schéma technique de réglage et détail des vis intérieures. Ce sont des rendus de conception, pas des photographies supplémentaires du prototype fabriqué. La version intermédiaire `atelier-lightweight-v3.png` reste archivée et ne sert plus de source aux visuels courants.
 
-Voir [docs/ASSETS.md](docs/ASSETS.md) pour les emplacements et [docs/ATELIER_DESIGN.md](docs/ATELIER_DESIGN.md) pour le prompt et la provenance du nouveau rendu. Les anciens prompts restent archivés dans `docs/IMAGE_PROMPTS.md`. `npm run assets` exécute `scripts/prepare-current-assets.mjs` et reconstruit les WebP actuels à partir des sources incluses, sans appel API ni chemin propre à un ordinateur. Les photos de la version Atelier finalisée devront remplacer les projections avant la vente, avec une mise à jour des libellés et des spécifications vérifiées.
+La composition exacte du plastique, ses épaisseurs, le traitement de surface éventuel, la masse finale, la résistance et la compatibilité avec d’autres bagages restent à confirmer. Une finition peinte peut être envisagée ; elle n’est pas publiée comme une caractéristique validée. La finesse de la coque et l’objectif de légèreté ne constituent pas une mesure de poids ni une preuve de performance.
+
+La prochaine version prévoit une façade fine en plastique fermée par clips et un joint périphérique, des bandes de mousse à l’avant et à l’arrière de la ligne des vis et des guides, ainsi que de fines bandes de silicone ou d’élastomère légèrement agrippantes à l’avant et à l’arrière de chaque étagère et du fond. Ces aménagements, comme la suspension, sont des **évolutions proposées et non validées, absentes du prototype photographié**.
+
+L’objectif est de limiter les petits déplacements des vêtements sans retenir les peluches ni marquer les tissus. L’adhérence, le contact textile, les mousses, les clips et le joint devront être essayés. Aucune immobilité totale, étanchéité ou propriété « sans peluches » n’est garantie. Les anciennes directions chocolat/cognac à aspect cuir et teinte laiton, ainsi que les concepts textiles suspendus, restent des archives ; elles ne définissent plus le produit actuel. Le modèle actif conserve le SKU `DNT-AT-01`, la finition projetée `ivoire-taupe` et le prix annoncé de 34,99 €.
+
+Voir [docs/ASSETS.md](docs/ASSETS.md) pour les emplacements et [docs/ATELIER_DESIGN.md](docs/ATELIER_DESIGN.md) pour la provenance de la projection actuelle. Les anciens prompts restent archivés dans `docs/IMAGE_PROMPTS.md`. `npm run assets` exécute `scripts/prepare-current-assets.mjs` et reconstruit les WebP actuels à partir des sources incluses, sans appel API ni chemin propre à un ordinateur. Les photos du produit final devront remplacer les projections avant la vente, avec une mise à jour des libellés et des spécifications vérifiées.
 
 ## Déploiement
 
