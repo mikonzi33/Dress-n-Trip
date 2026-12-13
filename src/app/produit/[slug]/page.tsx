@@ -1,47 +1,55 @@
-import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { products } from '@/lib/catalog';
+import {
+  products,
+  productAliases,
+  resolveProduct,
+  currentVariant,
+  announcedPrice,
+} from '@/lib/catalog';
 import { origin, pageMetadata } from '@/lib/seo';
 import { ProductDetail } from '@/components/product-detail';
 import { Breadcrumbs } from '@/components/page-layout';
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return [...products.map((p) => p.slug), ...productAliases].map((slug) => ({ slug }));
 }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = products.find((p) => p.slug === slug);
+  const p = resolveProduct(slug);
   return p
     ? pageMetadata(
-        `${p.name} — ${p.label}`,
-        `${p.description} Concept en développement, caractéristiques et prix provisoires.`,
+        `${p.name} — Concept premium`,
+        `${p.description} Prix annoncé : ${announcedPrice}. Photographies du prototype et projection Atelier distinctes.`,
         `/produit/${p.slug}/`,
       )
     : {};
 }
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  const product = resolveProduct(slug);
   if (!product) notFound();
-  // A concept Product with no Offer, availability, reviews, or unverified commercial claims.
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `${product.name} — ${product.label} (concept)`,
-    description: `${product.description} Illustration de concept, aucune vente réelle.`,
-    image: `${origin}/images/catalog/vert-olive.webp`,
+    name: `${product.name} (concept en développement)`,
+    description: `${product.description} Aucun achat réel dans cette démonstration.`,
+    image: `${origin}${currentVariant.image}`,
     url: `${origin}/produit/${product.slug}/`,
     brand: { '@type': 'Brand', name: 'Dress’n Trip' },
   };
   return (
     <div className="section page-section product-page">
-      <Breadcrumbs product current={product.label} />
+      <Breadcrumbs product current={product.name} />
+      {slug !== product.slug && (
+        <p className="legacy-product-note">
+          Le projet a évolué. Retrouvez ici le nouveau Dressing Atelier, présenté au prix annoncé de{' '}
+          {announcedPrice}.
+        </p>
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }}
       />
-      <Suspense fallback={<p className="state-loading">Préparation de votre dressing…</p>}>
-        <ProductDetail product={product} key={product.id} />
-      </Suspense>
+      <ProductDetail product={product} />
     </div>
   );
 }

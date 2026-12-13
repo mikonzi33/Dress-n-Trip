@@ -1,15 +1,18 @@
+import { announcedPrice } from '@/lib/catalog';
 import {
   Benefits,
   BrandStory,
-  ColorCollection,
+  DesignExplorer,
   Hero,
   HomeFavorites,
   QualitySection,
+  PrototypeJourney,
+  AtelierOffer,
 } from '@/components/home';
 import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata(
-  'Voyagez léger, restez organisé.',
-  'Le dressing qui vous suit, de la valise au placard. Découvrez notre concept d’organisateur de voyage, en cinq coloris et deux formats.',
+  'Le Dressing Atelier — Le voyage, dans les détails',
+  `Découvrez le nouveau concept premium Dress’n Trip à ${announcedPrice} : trois compartiments, façade ouvrante, suspension et finitions projetées. Prototype réel présenté.`,
   '/',
 );
 export default function HomePage() {
@@ -17,9 +20,11 @@ export default function HomePage() {
     <>
       <Hero />
       <HomeFavorites />
-      <ColorCollection />
+      <DesignExplorer />
       <QualitySection />
+      <PrototypeJourney />
       <Benefits />
+      <AtelierOffer />
       <BrandStory />
     </>
   );

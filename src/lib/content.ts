@@ -8,65 +8,80 @@ export type InfoPage = {
 };
 export const infoPages: Record<string, InfoPage> = {
   'notre-histoire': {
-    title: 'Moins déballer.\nPlus découvrir.',
+    title: 'L’esprit du voyage.\nLe sens de l’organisation.',
     eyebrow: 'L’esprit Dress’n Trip',
-    intro: 'Et si l’on passait moins de temps à ranger, et plus de temps à profiter du voyage ?',
+    intro:
+      'Un mini-dressing pour la valise existante. Une idée devenue prototype, qui ouvre aujourd’hui un nouveau chapitre de design.',
     sections: [
       {
-        title: 'Une idée simple, une envie d’ailleurs.',
+        title: 'On ne défait plus sa valise, on l’installe.',
         paragraphs: [
           'La valise que l’on ouvre, les piles de vêtements que l’on déplace, puis que l’on replie au moment de repartir… Dress’n Trip part de ce petit rituel que l’on aimerait simplifier.',
-          'Le concept : un dressing souple qui accueille vos vêtements dans la valise et se suspend à l’arrivée. Vos affaires restent ensemble. Votre esprit peut déjà être ailleurs.',
+          'Dress’n Trip imagine un module amovible à trois compartiments pour regrouper les tenues dans la valise que l’on possède déjà. L’organisation accompagne le voyage, du moment où l’on prépare ses affaires à celui où l’on les retrouve.',
         ],
       },
       {
-        title: 'Le quotidien comme point de départ.',
+        title: 'Une première étape bien réelle.',
         paragraphs: [
-          'Nous imaginons un objet utile, accessible et agréable à utiliser. Des compartiments ouverts pour voir ses affaires, un format pliable pour passer d’un lieu à un autre, et cinq nuances faciles à aimer.',
-          'Il ne s’agit pas d’une promesse de performance déjà éprouvée : c’est notre intention de conception, que les prototypes et les essais devront confirmer.',
+          'Les photographies montrent notre prototype physique actuel : un cadre rigide clair, trois compartiments horizontaux et des vêtements rangés à l’intérieur. Le module a été installé dans une valise cabine pour explorer cet usage concret.',
+          'Ce premier prototype ne possède pas encore de système de suspension, de façade ouvrante ou d’habillage Atelier. Sa composition exacte, ses dimensions et son poids ne sont pas publiés comme des caractéristiques définitives.',
         ],
       },
       {
-        title: 'Une collection qui prend forme.',
+        title: 'Atelier, la prochaine intention.',
         paragraphs: [
-          'Dress’n Trip est un projet en développement. Les images sont des illustrations de concept ; les deux formats, les matières, les dimensions et les prix sont provisoires.',
-          'Nous choisissons de vous montrer cette étape avec transparence. Il n’existe pas encore d’avis clients vérifiés ni d’historique de commercialisation à raconter. La suite s’écrira avec le produit final.',
+          'La direction Atelier donne à cette organisation une allure de malle de voyage : teintes chocolat et cognac, habillage extérieur en cuir vegan envisagé et finitions métalliques teinte laiton. Une identité propre à Dress’n Trip, pensée jusque dans les détails intérieurs.',
+          'Le design projeté prévoit une façade ouvrante, une suspension, des retenues en silicone entre les étagères et des coussinets en mousse encastrés dans les parois intérieures. Ces éléments apparaissent dans les rendus de projection ; ils ne sont pas encore présents sur le prototype photographié.',
+        ],
+      },
+      {
+        title: 'Le soin du détail, avec transparence.',
+        paragraphs: [
+          'Le modèle Atelier est en développement. Les matières finales, les assemblages, le maintien des vêtements et l’usage en suspension doivent encore être validés sur un prototype complet.',
+          'Les formats et coloris supplémentaires restent à l’étude. Aucun avis client, test de performance, certificat ou partenariat commercial n’est présenté comme acquis. Nous montrons le chemin parcouru et les choix qu’il reste à éprouver.',
         ],
       },
     ],
   },
   'notre-savoir-faire': {
-    title: 'Le sens du détail.\nL’envie de faire simple.',
+    title: 'Une nouvelle allure.\nChaque détail à éprouver.',
     eyebrow: 'Matières & savoir-faire',
     intro:
-      'Une conception centrée sur la praticité, le rangement et la réutilisation. Des intentions claires, des choix à valider.',
+      'La ligne Atelier associe une structure organisée à une direction de design inspirée des malles de voyage. Voici ce qui existe aujourd’hui et ce qui guide la prochaine version.',
     sections: [
       {
-        title: 'D’abord, l’usage.',
+        title: 'Trois compartiments, un point de départ tangible.',
         paragraphs: [
-          'Le concept réunit trois compartiments et une suspension à deux points, illustrés dans les visuels. L’objectif est de retrouver ses vêtements sans tout déplacer à chaque arrivée.',
-          'Le passage entre position repliée et suspendue, l’accès aux compartiments et la compatibilité avec différentes penderies feront partie des essais sur prototype.',
+          'Le prototype physique présente un cadre rigide clair et trois compartiments horizontaux. Les photos fournies montrent le module chargé hors de la valise, puis inséré dans une valise cabine.',
+          'Cette preuve de concept permet d’explorer l’organisation et la manipulation du module. Elle ne démontre pas encore une compatibilité universelle, un gain de place mesuré ou une réduction des plis.',
         ],
       },
       {
-        title: 'Matières : choisir, puis vérifier.',
+        title: 'Un habillage Atelier à développer.',
         paragraphs: [
-          'Le tissage olive et les finitions visibles sont des représentations du concept. La composition, le grammage, la résistance des coutures, la tenue des fermetures et la charge admissible restent à confirmer.',
-          'Aucune propriété déperlante, imperméable, certification ou origine de fabrication n’est revendiquée. Les consignes d’entretien seront définies à partir des matières finales.',
+          'Le projet prévoit un extérieur en cuir vegan, dans des tons chauds chocolat et cognac, avec des détails métalliques teinte laiton. « Cuir vegan » désigne ici la matière non animale envisagée pour l’habillage ; sa composition précise et sa provenance restent à sélectionner et à vérifier.',
+          'Les rendus illustrent cette intention esthétique. Ils ne constituent pas une photographie d’un produit fini, ni une certification de matière ou une preuve de durabilité. L’origine de fabrication et les consignes d’entretien seront précisées après validation.',
         ],
       },
       {
-        title: 'Deux formats envisagés.',
+        title: 'Maintenir les tenues, accompagner les gestes.',
         paragraphs: [
-          'Un format cabine et un grand format sont proposés pour explorer différents besoins de rangement. Les illustrations ne montrent pas leur échelle respective.',
-          'Dimensions ouvertes et repliées, poids, capacité et compatibilité avec les bagages : à confirmer pour chaque format avant toute vente réelle.',
+          'Des retenues en silicone entre les étagères sont prévues pour accompagner le maintien des vêtements. Des coussinets en mousse encastrés dans les parois latérales intérieures font également partie du design projeté.',
+          'Leur forme, leur densité, leurs fixations et leur comportement au contact des textiles doivent être testés. Aucun résultat anti-plis, antichoc ou de protection contre les liquides n’est revendiqué à ce stade.',
         ],
       },
       {
-        title: 'La suite, étape par étape.',
+        title: 'Ouvrir, accéder, suspendre : une évolution prévue.',
         paragraphs: [
-          'Étape prévue : valider les matériaux et les dimensions sur prototype. Étape prévue : tester les fixations, les fermetures et les manipulations répétées. Étape prévue : publier les caractéristiques vérifiées et les photos du produit final.',
-          'Ce programme est prévisionnel. Aucune de ces étapes n’est présentée comme achevée.',
+          'La façade ouvrante et le système de suspension appartiennent à la prochaine version Atelier. Ils visent un accès direct aux compartiments et une nouvelle façon d’installer son dressing à destination.',
+          'Le prototype physique actuel n’en est pas équipé. Les mécanismes, la stabilité et la charge admissible devront être validés avant qu’un usage en suspension puisse être recommandé.',
+        ],
+      },
+      {
+        title: 'Les prochaines validations.',
+        paragraphs: [
+          'Les dimensions, le poids, la capacité, la compatibilité avec les bagages, les assemblages et les manipulations répétées feront partie des essais sur la version complète. Les éventuels effets sur le froissement nécessitent des tests comparatifs.',
+          'Un seul modèle en développement est présenté dans la boutique. D’autres formats et coloris restent à l’étude. Les caractéristiques vérifiées et les photos du produit final seront publiées avant toute vente réelle.',
         ],
       },
     ],
@@ -124,7 +139,7 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Images et contenu.',
         paragraphs: [
-          'Les visuels de marque et les références proviennent du dossier de projet fourni. Les images produit de la boutique sont des rendus de concept générés : elles ne représentent pas un stock fabriqué.',
+          'Les visuels de marque et les références proviennent du dossier de projet fourni. Les photographies du cadre clair montrent le prototype physique actuel. Les rendus Atelier sont des projections de design générées : ils montrent une évolution envisagée, pas un stock fabriqué ni un produit fini.',
           'Les droits sur le nom, le logo, le domaine et l’ensemble des ressources doivent être vérifiés par l’éditeur avant exploitation commerciale. Aucun partenariat de distribution n’est annoncé.',
         ],
       },
@@ -189,14 +204,14 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Objet de la démonstration.',
         paragraphs: [
-          'Vous pouvez explorer le catalogue, choisir un coloris et un format, créer un panier, enregistrer des favoris et valider un formulaire de simulation. La validation ne conclut aucune vente et ne réserve aucun stock.',
+          'Vous pouvez découvrir le modèle en développement, créer un panier, enregistrer un favori et valider un formulaire de simulation. La validation ne conclut aucune vente et ne réserve aucun stock.',
         ],
       },
       {
-        title: 'Produits et prix indicatifs.',
+        title: 'Modèle en développement et prix annoncé.',
         paragraphs: [
-          'Les cinq coloris et deux formats sont provisoires. Les prix exploratoires de 24,90 € et 34,90 € servent exclusivement au test. Fiscalité, disponibilité et caractéristiques contractuelles ne sont pas confirmées.',
-          'Les visuels sont des illustrations de concept. Les vêtements, valises et décors ne font pas partie d’une offre.',
+          'Le prix affiché sur la fiche est le prix annoncé pour le modèle en développement. Il sert au calcul de cette simulation, sans possibilité de paiement. La fiscalité, la disponibilité et les caractéristiques contractuelles doivent être finalisées avant toute vente réelle.',
+          'Les photos du prototype actuel et les rendus de projection Atelier sont identifiés séparément. La suspension, la façade ouvrante, les retenues en silicone, les coussinets en mousse et l’habillage extérieur appartiennent au design projeté. Les formats et coloris supplémentaires restent à l’étude. Les vêtements, valises et décors ne sont pas inclus.',
         ],
       },
       {
@@ -242,6 +257,6 @@ export const articles = [
     tag: 'Sur place',
     text: 'Choisissez un espace pour vos affaires dès l’arrivée. Sortez ce qui doit être aéré, séparez les objets du trajet de ceux du séjour et placez vos essentiels à portée de main. Ce petit rituel permet de retrouver rapidement ses repères.',
     extra:
-      'Si vous suspendez un organisateur, vérifiez d’abord la stabilité de la penderie et l’adéquation des fixations. Ne surchargez pas l’installation. Au moment du retour, rassemblez vos affaires par compartiment et faites un dernier tour de la chambre, des prises jusqu’aux étagères.',
+      'Posez votre module de rangement sur une surface stable et adaptée, sans forcer les parois de la valise. Suivez les indications du produit final pour sa manipulation et sa charge. Au moment du retour, rassemblez vos affaires par compartiment et faites un dernier tour de la chambre, des prises jusqu’aux étagères.',
   },
 ];

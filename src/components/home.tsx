@@ -1,276 +1,330 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Check,
-  Feather,
-  Layers3,
-  Luggage,
-  MoveRight,
-  Sparkles,
-  Timer,
-  ShieldCheck,
-} from 'lucide-react';
 import { useState } from 'react';
-import { colors, money, productHref, variantFor, type ColorId } from '@/lib/catalog';
-import { ProductCard } from './product-card';
+import { Layers3, Luggage, ShieldCheck, PanelLeftClose, Grip, Sparkles, Plus } from 'lucide-react';
+import { currentVariant, money, productHref } from '@/lib/catalog';
+import { designDetails } from '@/lib/product-design';
+import { AddToCart, FavoriteButton } from './shop-controls';
 
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <Image
-        src="/images/concept/hero.webp"
-        alt="Illustration du concept : un dressing olive rangé dans une valise sur un lit et suspendu dans un placard"
-        fill
-        sizes="100vw"
-        priority
-        className="hero-image"
-      />
-      <div className="hero-shade" />
-      <div className="hero-content">
-        <p className="eyebrow">L’organisation prend le large</p>
+    <section className="atelier-hero" aria-labelledby="hero-title">
+      <div className="atelier-hero-copy">
+        <span className="eyebrow">Dress’n Trip · L’Atelier du voyage</span>
         <h1 id="hero-title">
-          Voyagez léger,
+          On ne défait plus sa valise,
           <br />
-          restez organisé.
+          <em>on l’installe.</em>
         </h1>
-        <p className="hero-description">
-          De la valise au placard, sans tout déballer.
-          <br />
-          Votre dressing vous suit, où que vous alliez.
+        <p>
+          Votre mini-dressing de voyage prend une nouvelle dimension. Une structure à trois
+          compartiments, un intérieur pensé avec soin et l’allure d’un bel objet que l’on emporte.
         </p>
-        <div className="hero-steps">
+        <div className="atelier-hero-actions">
+          <Link href={productHref()} className="button button-green">
+            Découvrir le Dressing Atelier
+          </Link>
+          <a className="text-link" href="#design">
+            Explorer les détails
+          </a>
+        </div>
+        <div className="atelier-hero-proof">
           <span>
-            <Luggage />
-            <span>
-              On range
-              <br />
-              dans la valise
-            </span>
+            <Layers3 size={20} />
+            Trois compartiments
           </span>
-          <MoveRight size={17} />
           <span>
-            <Layers3 />
-            <span>
-              On suspend
-              <br />à l’arrivée
-            </span>
-          </span>
-          <MoveRight size={17} />
-          <span>
-            <Sparkles />
-            <span>
-              On profite
-              <br />
-              du voyage
-            </span>
+            <Luggage size={20} />
+            Un module amovible
           </span>
         </div>
-        <Link href="/boutique/" className="button button-lime">
-          Découvrir nos produits <ArrowRight size={20} />
-        </Link>
-        <span className="hero-caption">Visuel de concept · Collection en développement</span>
+        <p className="atelier-disclosure">
+          Projection de design premium. Le prototype physique actuel est présenté plus bas. Le
+          produit final et ses performances restent en développement.
+        </p>
       </div>
-      <div className="hero-side-note">Moins déballer. Plus profiter.</div>
+      <div className="atelier-hero-art">
+        <Image
+          src="/images/atelier/overview.webp"
+          alt="Projection premium Dress’n Trip : module ouvert suspendu, façade fermée et détail des retenues en silicone avec mousse encastrée"
+          width={1800}
+          height={1200}
+          sizes="(max-width: 900px) 100vw, 65vw"
+          priority
+        />
+        <div className="atelier-art-caption">
+          <span>Le Dressing Atelier</span>
+          <span>Concept en développement</span>
+        </div>
+      </div>
     </section>
   );
 }
 export function HomeFavorites() {
   return (
-    <section className="section featured-section">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">Vos prochains essentiels</p>
-          <h2>Nos coups de cœur</h2>
-          <p>Un peu d’ordre dans la valise. Plus de liberté dans le voyage.</p>
-        </div>
-        <Link className="text-link" href="/boutique/">
-          Voir la collection <ArrowRight size={17} />
+    <section className="section atelier-intro">
+      <div>
+        <span className="eyebrow">Une idée simple, plus aboutie</span>
+        <h2>
+          Un accessoire.
+          <br />
+          <em>Votre valise reste la vôtre.</em>
+        </h2>
+      </div>
+      <div>
+        <p>
+          Préparer ses vêtements, les regrouper dans un même module, l’insérer dans sa valise
+          existante. Dress’n Trip part de ce geste et imagine une évolution premium, à la fois
+          structurée et soignée.
+        </p>
+        <p>
+          Du premier prototype aux détails de la version Atelier, découvrez un projet qui se
+          construit concrètement.
+        </p>
+        <Link className="text-link" href="/notre-histoire/">
+          L’histoire du projet
         </Link>
       </div>
-      <div className="featured-grid">
-        <ProductCard initial={variantFor('cabine', 'vert-olive')} horizontal />
-        <ProductCard initial={variantFor('grand', 'beige')} horizontal />
-        <ProductCard initial={variantFor('cabine', 'bleu-marine')} horizontal />
-      </div>
-      <p className="concept-caption">
-        La collection est présentée en démonstration. Visuels de concept et prix provisoires.
-      </p>
     </section>
   );
 }
-export function ColorCollection() {
-  const [color, setColor] = useState<ColorId>('vert-olive');
-  const variant = variantFor('cabine', color);
+const icons = { door: PanelLeftClose, grip: Grip, layers: Layers3, hanger: Luggage };
+export function DesignExplorer() {
+  const [selected, setSelected] = useState(0);
+  const detail = designDetails[selected];
   return (
-    <section className="color-section section" aria-labelledby="colors-title">
-      <div className="section-heading">
-        <div>
-          <p className="eyebrow">À chaque voyage, sa nuance</p>
-          <h2 id="colors-title">Un dressing. Cinq façons de partir.</h2>
-          <p>Choisissez le coloris qui vous accompagnera dans toutes vos échappées.</p>
+    <section id="design" className="atelier-design">
+      <div className="section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Le luxe des détails utiles</p>
+            <h2>Chaque détail a sa place.</h2>
+            <p>Quatre pistes de conception pour le prochain prototype.</p>
+          </div>
+          <span className="atelier-section-note">
+            Design projeté
+            <br />
+            Essais à venir
+          </span>
         </div>
-        <span className="collection-note">
-          5 coloris · 2 formats
-          <br />
-          Une même idée du voyage
-        </span>
-      </div>
-      <div className="color-lineup">
-        {colors.map((c) => (
-          <button
-            key={c.id}
-            className={`color-tile ${color === c.id ? 'selected' : ''}`}
-            onClick={() => setColor(c.id)}
-            aria-pressed={color === c.id}
+        <div className="atelier-design-grid">
+          <div className="atelier-detail-image">
+            <Image
+              key={detail.image.src}
+              src={detail.image.src}
+              alt={detail.image.alt}
+              width={1100}
+              height={1100}
+              sizes="(max-width: 800px) 90vw, 45vw"
+            />
+            <span>Rendu de concept</span>
+          </div>
+          <div
+            className="atelier-detail-list"
+            role="group"
+            aria-label="Explorer les détails du concept"
           >
-            <span className="color-product">
-              <Image
-                src={`/images/catalog/${c.id}.webp`}
-                alt={`Concept du dressing suspendu ${c.name.toLowerCase()}`}
-                width={400}
-                height={400}
-                sizes="(max-width: 600px) 44vw, 19vw"
-              />
-            </span>
-            <span className="color-label">
-              <i style={{ backgroundColor: c.hex }} />
-              {c.name}
-              {color === c.id && <Check size={14} />}
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="color-selection" aria-live="polite">
-        <p>
-          <span className="selection-dot" style={{ backgroundColor: variant.color.hex }} />
-          <strong>{variant.color.name}</strong>
-          <span className="muted">Format cabine · {money(variant.price)}*</span>
-        </p>
-        <Link href={productHref(variant)} className="text-link">
-          Découvrir ce coloris <ArrowRight size={18} />
-        </Link>
+            {designDetails.map((item, index) => {
+              const Icon = icons[item.icon];
+              return (
+                <button
+                  key={item.id}
+                  className={selected === index ? 'selected' : ''}
+                  aria-pressed={selected === index}
+                  onClick={() => setSelected(index)}
+                >
+                  <Icon size={24} strokeWidth={1.4} />
+                  <span>
+                    <strong>{item.title}</strong>
+                    {selected === index && <span className="detail-description">{item.text}</span>}
+                  </span>
+                  <Plus size={18} />
+                </button>
+              );
+            })}
+            <p className="atelier-disclosure">
+              La suspension, la façade, les retenues et les mousses sont des évolutions dessinées,
+              encore absentes du prototype photographié.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 export function QualitySection() {
   return (
-    <section className="quality-section">
-      <div className="section quality-grid">
-        <div className="quality-image">
-          <Image
-            src="/images/concept/material.webp"
-            alt="Détail illustratif du tissage olive et d’une fermeture éclair du concept"
-            width={800}
-            height={570}
-            sizes="(max-width: 760px) 90vw, 45vw"
-          />
-          <span>Détail du concept</span>
-        </div>
-        <div className="quality-copy">
-          <p className="eyebrow">Le sens du détail</p>
-          <h2>
-            Bien pensé.
-            <br />
-            Simplement essentiel.
-          </h2>
-          <p>
-            Des compartiments accessibles, une silhouette qui se replie et l’envie de vous
-            simplifier le quotidien. Chaque détail part d’une idée : garder vos affaires ensemble,
-            du départ à l’arrivée.
-          </p>
-          <div className="quality-values">
-            <span>
-              <Layers3 size={23} />
-              <span>
-                La praticité
-                <br />
-                comme point de départ
-              </span>
-            </span>
-            <span>
-              <ShieldCheck size={23} />
-              <span>
-                Des choix matière
-                <br />
-                en cours de validation
-              </span>
-            </span>
+    <section className="section atelier-material">
+      <div className="atelier-material-copy">
+        <span className="eyebrow">L’allure, jusque dans la finition</span>
+        <h2>
+          Une belle matière.
+          <br />
+          <em>Une intention précise.</em>
+        </h2>
+        <p>
+          Une enveloppe en cuir vegan envisagée, des bordures cognac, des surpiqûres claires et des
+          éléments ton laiton. À l’intérieur, une palette douce laisse toute leur place aux
+          vêtements.
+        </p>
+        <p>
+          La composition du revêtement, les mousses et le silicone seront choisis puis testés. Aucun
+          niveau de résistance ou de protection n’est encore annoncé.
+        </p>
+        <Link href="/notre-savoir-faire/" className="text-link">
+          Matières & développement
+        </Link>
+      </div>
+      <div className="atelier-material-image">
+        <Image
+          src="/images/atelier/closed.webp"
+          alt="Projection du revêtement extérieur chocolat avec finitions cognac et fermeture ton laiton"
+          width={800}
+          height={1000}
+          sizes="(max-width: 760px) 90vw, 40vw"
+        />
+        <span>Finitions projetées · Rendu de concept</span>
+      </div>
+    </section>
+  );
+}
+export function PrototypeJourney() {
+  return (
+    <section id="prototype" className="atelier-prototype">
+      <div className="section">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">Le projet, en vrai</p>
+            <h2>Tout commence par un prototype.</h2>
+            <p>
+              Un cadre rigide clair. Trois compartiments. Une insertion réelle en valise cabine.
+            </p>
           </div>
-          <Link className="text-link" href="/notre-savoir-faire/">
-            Découvrir notre savoir-faire <ArrowRight size={18} />
-          </Link>
+          <span className="photo-tag">Photographies du prototype actuel</span>
+        </div>
+        <div className="prototype-grid">
+          <figure>
+            <Image
+              src="/images/prototype/module.webp"
+              alt="Photo réelle du module clair à trois compartiments, chargé de vêtements et sorti de la valise"
+              width={819}
+              height={783}
+              sizes="(max-width: 700px) 90vw, 42vw"
+            />
+            <figcaption>Le module chargé, hors de la valise.</figcaption>
+          </figure>
+          <figure>
+            <Image
+              src="/images/prototype/valise.webp"
+              alt="Photo réelle du même module rigide inséré dans une valise cabine bordeaux"
+              width={619}
+              height={837}
+              sizes="(max-width: 700px) 90vw, 42vw"
+            />
+            <figcaption>Le prototype inséré dans une valise existante.</figcaption>
+          </figure>
+          <div className="prototype-context">
+            <h3>Un point de départ concret.</h3>
+            <p>
+              Ce premier modèle physique permet d’observer le rangement et l’insertion. Il ne
+              comporte pas encore la façade, le revêtement premium, les mousses, les retenues
+              silicone ou le système de suspension dessinés pour l’Atelier.
+            </p>
+            <p>
+              Dimensions finales, poids, compatibilité avec d’autres bagages, tenue des vêtements et
+              protection contre les liquides : les prochains essais devront les préciser.
+            </p>
+            <Link href="/notre-savoir-faire/" className="text-link">
+              Voir les prochaines étapes
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 export function Benefits() {
-  const benefits = [
-    { icon: Luggage, title: 'De la valise au placard', detail: 'Un concept, deux usages.' },
-    { icon: Layers3, title: 'Organisation facile', detail: 'Vos essentiels à portée de main.' },
-    { icon: ShieldCheck, title: 'Pensé pour durer', detail: 'Matières en cours de validation.' },
-    { icon: Feather, title: 'L’esprit léger', detail: 'Poids final à confirmer.' },
-    { icon: Timer, title: 'Un geste simple', detail: 'Installation à tester sur prototype.' },
-  ];
   return (
-    <section className="benefit-section section" aria-label="Les intentions de conception">
-      <div className="benefit-strip">
-        {benefits.map((b) => (
-          <div key={b.title}>
-            <b.icon size={29} strokeWidth={1.3} />
-            <span>
-              <strong>{b.title}</strong>
-              <small>{b.detail}</small>
-            </span>
-          </div>
-        ))}
+    <section className="section atelier-benefits" aria-label="Les intentions de conception">
+      {[
+        {
+          icon: Layers3,
+          title: 'Une organisation structurée',
+          text: 'Trois compartiments dans le prototype actuel.',
+        },
+        {
+          icon: Grip,
+          title: 'Un maintien repensé',
+          text: 'Retenues silicone et mousses latérales à tester.',
+        },
+        {
+          icon: ShieldCheck,
+          title: 'Un projet transparent',
+          text: 'Des photos réelles, un design projeté et des essais à venir.',
+        },
+      ].map((item) => (
+        <div key={item.title}>
+          <item.icon size={29} strokeWidth={1.25} />
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      ))}
+    </section>
+  );
+}
+export function AtelierOffer() {
+  return (
+    <section className="section atelier-offer">
+      <div className="atelier-offer-visual">
+        <Image
+          src={currentVariant.image}
+          alt={currentVariant.alt}
+          width={1100}
+          height={1100}
+          sizes="(max-width: 760px) 90vw, 45vw"
+        />
+      </div>
+      <div className="atelier-offer-copy">
+        <span className="eyebrow">Le prochain chapitre de Dress’n Trip</span>
+        <h2>Le Dressing Atelier</h2>
+        <p>
+          Le concept premium à trois compartiments, dans sa finition projetée chocolat & cognac.
+        </p>
+        <strong className="atelier-offer-price">{money(currentVariant.price)}</strong>
+        <span className="atelier-price-label">Prix annoncé pour le projet</span>
+        <div className="atelier-offer-controls">
+          <AddToCart variant={currentVariant} />
+          <FavoriteButton sku={currentVariant.sku} />
+        </div>
+        <Link href={productHref()} className="text-link">
+          Voir tous les détails
+        </Link>
+        <p className="atelier-disclosure">
+          Simulation uniquement. Aucun paiement, aucune réservation de stock ni expédition.
+          Composition et caractéristiques définitives à confirmer.
+        </p>
       </div>
     </section>
   );
 }
 export function BrandStory() {
   return (
-    <section className="section story-section">
-      <div className="story-mark">
-        <Sparkles size={28} strokeWidth={1} />
-        <span className="eyebrow">L’esprit Dress’n Trip</span>
-        <h2>
-          Le voyage commence
-          <br />
-          l’esprit libre.
-        </h2>
-      </div>
-      <div className="story-copy">
-        <p>
-          Une idée simple : passer de la valise au placard en un geste. Pour les départs improvisés,
-          les week-ends attendus et les horizons nouveaux.
-        </p>
-        <p>
-          Dress’n Trip imagine des essentiels de rangement pratiques, avec une conviction : les
-          bonnes idées laissent plus de place à ce qui compte.
-        </p>
-        <Link href="/notre-histoire/" className="text-link">
-          Notre histoire, notre intention <ArrowRight size={18} />
-        </Link>
-      </div>
-      <div className="honesty-note">
-        <span className="eyebrow">Construisons la suite</span>
-        <h3>
-          Vos retours
-          <br />
-          après le lancement.
-        </h3>
-        <p>
-          La collection est encore en développement. Les premiers avis auront leur place ici, une
-          fois le produit réellement essayé.
-        </p>
-        <Link href="/contact/" className="text-link">
-          Parlons du concept <ArrowRight size={16} />
-        </Link>
-      </div>
+    <section className="atelier-closing section">
+      <Sparkles size={30} strokeWidth={1.1} />
+      <p className="eyebrow">Le voyage commence dans les détails</p>
+      <h2>
+        Plus de soin dans le départ.
+        <br />
+        <em>Plus de place pour le voyage.</em>
+      </h2>
+      <Link href="/contact/" className="text-link">
+        Partagez vos idées avec nous
+      </Link>
+      <p>
+        Les avis de voyageurs auront leur place après de véritables essais. Pour le moment, nous
+        vous présentons le projet tel qu’il évolue.
+      </p>
     </section>
   );
 }

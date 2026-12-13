@@ -21,7 +21,7 @@ export function Wishlist() {
       <div className="wishlist-grid">
         {favorites.map((sku) => {
           const v = findVariant(sku);
-          return v ? <ProductCard key={sku} initial={v} fixedColor /> : null;
+          return v ? <ProductCard key={sku} initial={v} /> : null;
         })}
       </div>
     </>

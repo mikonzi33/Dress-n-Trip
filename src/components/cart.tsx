@@ -24,7 +24,7 @@ export function EmptyState({ kind = 'cart' }: { kind?: 'cart' | 'favorites' | 's
         {kind === 'cart'
           ? 'Votre panier attend les essentiels de votre prochain voyage.'
           : kind === 'favorites'
-            ? 'Touchez le cœur d’un produit pour le retrouver ici, avec son coloris et son format.'
+            ? 'Touchez le cœur d’un produit pour le retrouver ici, avec la finition projetée du modèle.'
             : 'Essayez une autre recherche ou retirez quelques filtres.'}
       </p>
       <Link className="button button-green" href="/boutique/" onClick={close}>

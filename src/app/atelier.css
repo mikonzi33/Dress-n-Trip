@@ -1,0 +1,1263 @@
+/* The Atelier evolution retains Dress’n Trip's forest/cream identity. */
+body {
+  font-size: 1rem;
+}
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+.button {
+  font-size: 0.875rem;
+  min-height: 3.2rem;
+}
+.text-link {
+  font-size: 0.875rem;
+  min-height: 2.6rem;
+}
+.fine-print,
+.concept-caption,
+.price-note,
+.sku {
+  font-size: 0.75rem;
+}
+.announcement {
+  font-size: 0.75rem;
+  height: 2rem;
+}
+.desktop-nav > a,
+.nav-dropdown > a {
+  font-size: 0.875rem;
+}
+.header-search {
+  font-size: 0.75rem;
+}
+.dropdown-panel {
+  width: 340px;
+}
+.dropdown-panel a,
+.dropdown-panel small {
+  font-size: 0.875rem;
+}
+.atelier-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  min-height: 660px;
+  background: #e8d6bf;
+}
+.atelier-hero-copy {
+  background: var(--forest);
+  color: var(--cream);
+  padding: 64px max(35px, calc((100vw - 1344px) / 2));
+  padding-right: 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.atelier-hero-copy .eyebrow {
+  color: #ded8bb;
+  font-size: 0.75rem;
+}
+.atelier-hero h1 {
+  font-size: clamp(3rem, 4.2vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-top: 24px;
+  max-width: 580px;
+}
+.atelier-hero h1 em,
+.atelier-intro em,
+.atelier-material em,
+.atelier-closing em {
+  font-weight: 500;
+}
+.atelier-hero-copy > p:not(.eyebrow):not(.atelier-disclosure) {
+  color: #e2e7dc;
+  max-width: 520px;
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-top: 24px;
+}
+.atelier-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.atelier-hero-actions .button {
+  background: var(--lime);
+  color: var(--deep);
+  padding-inline: 20px;
+}
+.atelier-hero-actions .text-link {
+  font-size: 0.875rem;
+}
+.atelier-hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 33px;
+}
+.atelier-hero-proof > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.875rem;
+  color: #e5e9dd;
+}
+.atelier-disclosure {
+  font-size: 0.75rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.atelier-hero-copy > .atelier-disclosure {
+  color: #c8d2be;
+  margin-top: 24px;
+  max-width: 530px;
+}
+.atelier-hero-art {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #e8d6bf;
+}
+.atelier-hero-art > img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.atelier-art-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: auto;
+  padding: 17px 26px;
+  border-top: 1px solid #b1a38b;
+  color: #4f392c;
+  font-size: 0.75rem;
+}
+.atelier-art-caption > span:first-child {
+  font-weight: 600;
+}
+.atelier-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  padding-block: 75px;
+}
+.atelier-intro h2 {
+  font-size: 3.3rem;
+  line-height: 1.05;
+  margin-top: 16px;
+}
+.atelier-intro p {
+  font-size: 1rem;
+  line-height: 1.95;
+  margin-bottom: 16px;
+}
+.atelier-intro .text-link {
+  margin-top: 8px;
+}
+.atelier-design {
+  background: #eee9de;
+  padding: 64px 0;
+  scroll-margin-top: 100px;
+}
+.atelier-design .section-heading h2 {
+  font-size: 3rem;
+}
+.atelier-design .section-heading p:not(.eyebrow) {
+  font-size: 1rem;
+  margin-top: 14px;
+}
+.atelier-section-note {
+  font-size: 0.875rem;
+  color: #586451;
+  line-height: 1.8;
+  text-align: right;
+}
+.atelier-design-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  margin-top: 36px;
+}
+.atelier-detail-image {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #e6d3bc;
+}
+.atelier-detail-image > img {
+  width: 100%;
+  height: 500px;
+  object-fit: contain;
+}
+.atelier-detail-image > span {
+  position: absolute;
+  bottom: 15px;
+  left: 17px;
+  font-size: 0.75rem;
+  background: #fff9edeb;
+  padding: 6px 11px;
+  border-radius: 3px;
+}
+.atelier-detail-list > button {
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  padding: 22px 0;
+  border: 0;
+  border-bottom: 1px solid #ced0c1;
+  background: transparent;
+  text-align: left;
+  align-items: flex-start;
+}
+.atelier-detail-list > button:first-child {
+  border-top: 1px solid #ced0c1;
+}
+.atelier-detail-list > button > svg:first-child {
+  margin-top: 2px;
+}
+.atelier-detail-list > button > svg:last-child {
+  margin-left: auto;
+  margin-top: 3px;
+}
+.atelier-detail-list > button.selected > svg:last-child {
+  transform: rotate(45deg);
+}
+.atelier-detail-list strong {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+.detail-description {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.95;
+  color: #596251;
+  margin-top: 13px;
+}
+.atelier-detail-list > .atelier-disclosure {
+  margin-top: 23px;
+}
+.atelier-material {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 95px;
+  align-items: center;
+  padding-block: 75px;
+}
+.atelier-material h2 {
+  font-size: 3.5rem;
+  line-height: 1.04;
+  margin: 17px 0 24px;
+}
+.atelier-material p {
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-top: 17px;
+}
+.atelier-material .text-link {
+  margin-top: 25px;
+}
+.atelier-material-image {
+  position: relative;
+  background: #e9d8c3;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.atelier-material-image img {
+  width: 100%;
+  height: 490px;
+  object-fit: contain;
+}
+.atelier-material-image > span {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  background: #fcf8eeeb;
+  font-size: 0.75rem;
+  padding: 5px 10px;
+}
+.atelier-prototype {
+  padding: 60px 0;
+  background: #e7ebdf;
+  scroll-margin-top: 100px;
+}
+.atelier-prototype h2 {
+  font-size: 3rem;
+}
+.atelier-prototype .section-heading p:not(.eyebrow) {
+  font-size: 1rem;
+}
+.photo-tag {
+  border: 1px solid #aeb9a3;
+  padding: 8px 13px;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+.prototype-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 32px;
+}
+.prototype-grid figure {
+  margin: 0;
+  padding: 16px;
+  background: #f8f6ec;
+  border: 1px solid #d5dacb;
+  border-radius: 7px;
+}
+.prototype-grid figure img {
+  width: 100%;
+  height: 420px;
+  object-fit: contain;
+  background: #f0ede4;
+  border-radius: 3px;
+}
+.prototype-grid figcaption {
+  font-size: 0.875rem;
+  padding: 15px 3px 4px;
+  line-height: 1.7;
+}
+.prototype-context {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr;
+  gap: 30px;
+  padding: 18px 0 0;
+  align-items: start;
+}
+.prototype-context h3 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.prototype-context p {
+  font-size: 0.875rem;
+  line-height: 1.95;
+}
+.prototype-context .text-link {
+  grid-column: 2/-1;
+  justify-self: start;
+}
+.atelier-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: 53px;
+  border-bottom: 1px solid var(--border);
+  gap: 35px;
+}
+.atelier-benefits > div {
+  padding-right: 20px;
+}
+.atelier-benefits > div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 35px;
+}
+.atelier-benefits h3 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: 0;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+.atelier-benefits p {
+  font-size: 0.875rem;
+  line-height: 1.8;
+  margin-top: 8px;
+}
+.atelier-offer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+  padding-block: 70px;
+}
+.atelier-offer-visual {
+  background: #ead8c2;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.atelier-offer-visual img {
+  width: 100%;
+  max-height: 530px;
+  object-fit: contain;
+}
+.atelier-offer h2 {
+  font-size: 3.4rem;
+  margin: 16px 0 22px;
+}
+.atelier-offer-copy > p:not(.atelier-disclosure) {
+  font-size: 1rem;
+  line-height: 1.95;
+}
+.atelier-offer-price {
+  font-size: 2rem;
+  display: block;
+  margin-top: 24px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.atelier-price-label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.atelier-offer-controls {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-top: 25px;
+}
+.atelier-offer-controls + .text-link {
+  margin-top: 17px;
+}
+.atelier-offer-copy > .atelier-disclosure {
+  margin-top: 23px;
+  max-width: 510px;
+}
+.atelier-closing {
+  padding-block: 40px 70px;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+.atelier-closing > svg {
+  margin: 0 auto 17px;
+}
+.atelier-closing h2 {
+  font-size: 3.3rem;
+  margin: 19px 0 24px;
+  line-height: 1.12;
+}
+.atelier-closing > p:last-child {
+  font-size: 0.875rem;
+  max-width: 660px;
+  margin: 22px auto 0;
+  line-height: 1.9;
+}
+.legacy-product-note {
+  font-size: 0.875rem;
+  border-left: 3px solid #ac8d60;
+  padding: 12px 18px;
+  background: #eeeada;
+  margin-bottom: 25px;
+}
+.atelier-product-layout .product-info h1 {
+  font-size: 3.7rem;
+  line-height: 1.05;
+}
+.atelier-product-layout .product-subtitle {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+.atelier-product-layout .product-intro {
+  font-size: 1rem;
+  line-height: 1.95;
+}
+.atelier-product-layout .pdp-price strong {
+  font-size: 2rem;
+}
+.atelier-product-layout .pdp-price span {
+  font-size: 0.75rem;
+}
+.atelier-product-layout .gallery-badge {
+  font-size: 0.75rem;
+}
+.atelier-product-layout .gallery-main > img {
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  background: #e9d8c3;
+}
+.atelier-product-layout .gallery-thumbnails button {
+  width: 75px;
+  height: 75px;
+}
+.atelier-product-layout .product-gallery {
+  display: block;
+}
+.atelier-product-layout .gallery-thumbnails {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.atelier-product-layout .concept-caption {
+  font-size: 0.75rem;
+  line-height: 1.85;
+}
+.atelier-product-layout .product-gallery > .concept-caption {
+  margin-top: 16px;
+}
+.atelier-configuration {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #eeeadf;
+  border: 1px solid #ded5c7;
+  padding: 18px;
+  border-radius: 5px;
+  margin-top: 25px;
+}
+.finish-sample {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(125deg, #4b3027 50%, #b07b43 50%);
+  border-radius: 50%;
+  border: 3px solid #faf5e8;
+  box-shadow: 0 0 0 1px #cabda5;
+  flex-shrink: 0;
+}
+.atelier-configuration strong {
+  display: block;
+  font-size: 0.875rem;
+}
+.atelier-configuration > div > span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.atelier-configuration > span:last-child {
+  font-size: 0.75rem;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.atelier-variant-note {
+  font-size: 0.875rem;
+  line-height: 1.85;
+  margin-top: 15px;
+}
+.atelier-product-layout .buy-row > .button {
+  font-size: 0.875rem;
+}
+.atelier-product-layout .sku {
+  font-size: 0.75rem;
+}
+.atelier-product-layout .pdp-demo p {
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+.atelier-product-features {
+  display: grid;
+  gap: 12px;
+  padding: 23px 0;
+}
+.atelier-product-features > span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 0.875rem;
+}
+.atelier-product-features svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.4;
+}
+.atelier-product-layout .accordion summary {
+  font-size: 0.875rem;
+}
+.atelier-product-layout .accordion details > p {
+  font-size: 0.875rem;
+  line-height: 1.95;
+}
+.atelier-card .card-title {
+  font-size: 2rem;
+}
+.atelier-card .card-content {
+  padding: 25px;
+}
+.atelier-card .card-color {
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.atelier-card .card-eyebrow {
+  font-size: 0.75rem;
+  margin-bottom: 11px;
+}
+.atelier-card .card-price {
+  font-size: 1.5rem;
+}
+.atelier-card .card-description {
+  font-size: 0.875rem;
+  line-height: 1.9;
+  margin-top: 12px;
+}
+.atelier-card .price-note {
+  font-size: 0.75rem;
+  margin-top: 5px;
+}
+.atelier-card .card-content > .button {
+  font-size: 0.875rem;
+  min-height: 44px;
+  margin-top: 20px;
+}
+.atelier-card .product-image {
+  object-fit: contain;
+  background: #ead8c2;
+}
+.catalog-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.catalog-filters .filter-choice,
+.catalog-filters legend,
+.catalog-filters .field label {
+  font-size: 0.875rem;
+}
+.catalog-filters select,
+.sort-control select,
+.catalog-search input,
+.sort-control label {
+  font-size: 0.875rem;
+}
+.results-header p,
+.results-header .text-link,
+.filter-title h2 {
+  font-size: 0.875rem;
+}
+.catalog-note p {
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.catalog-note .eyebrow {
+  font-size: 0.75rem;
+}
+.catalog-toolbar {
+  gap: 16px;
+}
+.search-form label,
+.search-form input,
+.search-form .fine-print {
+  font-size: 0.875rem;
+}
+.page-intro > p:not(.eyebrow) {
+  font-size: 1rem;
+}
+.page-intro h1 {
+  font-size: 3.6rem;
+}
+.breadcrumbs {
+  font-size: 0.75rem;
+}
+.accordion summary,
+.accordion details > p {
+  font-size: 0.875rem;
+}
+.prose-sections p,
+.travel-articles p {
+  font-size: 1rem;
+}
+.prose-section-index {
+  display: none;
+}
+.prose-sections > section {
+  grid-template-columns: 1fr;
+}
+.footer-newsletter p,
+.footer-main > div > a:not(.logo),
+.footer-brand > p {
+  font-size: 0.875rem;
+}
+.footer-main h3 {
+  font-size: 1rem;
+}
+.footer-bottom {
+  font-size: 0.75rem;
+}
+.newsletter-form .checkbox-label,
+.newsletter-form .fine-print,
+.newsletter-field input {
+  font-size: 0.75rem;
+}
+.footer-demo {
+  font-size: 0.75rem;
+}
+.cart-line-info strong,
+.cart-line-info p,
+.cart-line-right,
+.cart-summary > div {
+  font-size: 0.875rem;
+}
+.cart-summary .muted,
+.cart-summary > .fine-print,
+.secure-note {
+  font-size: 0.75rem;
+}
+.quantity output {
+  font-size: 0.875rem;
+}
+.quantity button {
+  width: 38px;
+}
+.field label,
+.checkbox-label {
+  font-size: 0.875rem;
+}
+.form-error {
+  font-size: 0.875rem !important;
+}
+.pdp-faq > .eyebrow {
+  font-size: 0.75rem;
+}
+.pdp-faq h2 {
+  font-size: 2.6rem;
+}
+.order-line > div > strong,
+.order-line > strong {
+  font-size: 0.875rem;
+}
+.order-line p,
+.order-line span {
+  font-size: 0.75rem;
+}
+@media (max-width: 1250px) {
+  .atelier-hero-copy {
+    padding: 45px 32px;
+  }
+  .atelier-hero h1 {
+    font-size: 3.4rem;
+  }
+  .atelier-hero-actions {
+    gap: 12px;
+  }
+  .atelier-hero {
+    min-height: 680px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .atelier-hero-proof {
+    gap: 15px;
+  }
+  .atelier-design-grid {
+    gap: 35px;
+  }
+  .atelier-material {
+    gap: 55px;
+  }
+  .atelier-offer {
+    gap: 45px;
+  }
+  .desktop-nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 1100px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-button {
+    display: flex;
+  }
+  .header-inner > .logo {
+    margin-right: auto;
+  }
+  .prototype-context {
+    grid-template-columns: 1fr 1fr;
+  }
+  .prototype-context h3 {
+    grid-column: 1/-1;
+  }
+  .prototype-context .text-link {
+    grid-column: 1/-1;
+  }
+  .atelier-detail-image > img {
+    height: 440px;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+  .header-search span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .atelier-hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .atelier-hero-copy {
+    padding: 45px 40px;
+  }
+  .atelier-hero h1 {
+    font-size: 3.8rem;
+    max-width: 650px;
+  }
+  .atelier-hero-copy > p:not(.atelier-disclosure) {
+    max-width: 650px;
+  }
+  .atelier-hero-art {
+    max-height: 650px;
+  }
+  .atelier-hero-art img {
+    max-height: 600px;
+    object-fit: contain;
+  }
+  .atelier-hero-proof {
+    margin-top: 27px;
+  }
+  .atelier-intro {
+    padding-block: 50px;
+    gap: 35px;
+  }
+  .atelier-intro h2 {
+    font-size: 2.6rem;
+  }
+  .atelier-design {
+    padding-block: 45px;
+  }
+  .atelier-detail-list strong {
+    font-size: 1rem;
+  }
+  .atelier-design-grid {
+    gap: 28px;
+  }
+  .atelier-material {
+    gap: 35px;
+    padding-block: 55px;
+  }
+  .atelier-material h2 {
+    font-size: 2.8rem;
+  }
+  .atelier-material-image img {
+    height: 450px;
+  }
+  .atelier-benefits {
+    gap: 20px;
+  }
+  .atelier-benefits > div + div {
+    padding-left: 20px;
+  }
+  .atelier-offer {
+    gap: 35px;
+    padding-block: 55px;
+  }
+  .atelier-offer h2 {
+    font-size: 2.8rem;
+  }
+  .prototype-grid figure img {
+    height: 360px;
+  }
+}
+@media (max-width: 700px) {
+  .atelier-hero-art {
+    grid-row: 1;
+  }
+  .announcement {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    height: auto;
+    min-height: 30px;
+    padding: 6px 15px;
+  }
+  .header-search {
+    border: 0;
+    padding: 6px;
+  }
+  .header-inner {
+    height: 74px;
+  }
+  .atelier-hero-copy {
+    padding: 38px 23px 33px;
+  }
+  .atelier-hero h1 {
+    font-size: 3.15rem;
+    line-height: 1.03;
+    margin-top: 20px;
+  }
+  .atelier-hero-copy > p:not(.atelier-disclosure) {
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-top: 20px;
+  }
+  .atelier-hero-actions {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    flex-direction: column;
+    margin-top: 25px;
+  }
+  .atelier-hero-actions .button {
+    font-size: 0.875rem;
+    width: 100%;
+    max-width: 350px;
+  }
+  .atelier-hero-actions .text-link {
+    font-size: 0.875rem;
+  }
+  .atelier-hero-proof {
+    gap: 16px;
+  }
+  .atelier-hero-proof > span {
+    font-size: 0.75rem;
+    gap: 7px;
+  }
+  .atelier-hero-copy > .atelier-disclosure {
+    font-size: 0.75rem;
+    margin-top: 21px;
+  }
+  .atelier-hero-art {
+    min-height: 270px;
+  }
+  .atelier-art-caption {
+    font-size: 0.75rem;
+    padding: 14px 18px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .atelier-intro {
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding-block: 43px;
+  }
+  .atelier-intro h2 {
+    font-size: 2.65rem;
+  }
+  .atelier-intro p {
+    font-size: 1rem;
+  }
+  .atelier-design .section-heading h2,
+  .atelier-prototype h2 {
+    font-size: 2.6rem;
+  }
+  .atelier-design .section-heading p:not(.eyebrow),
+  .atelier-prototype .section-heading p:not(.eyebrow) {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-top: 14px;
+  }
+  .atelier-section-note {
+    display: none;
+  }
+  .atelier-design-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin-top: 25px;
+  }
+  .atelier-detail-image > img {
+    height: 350px;
+  }
+  .atelier-detail-list > button {
+    padding: 20px 0;
+    gap: 12px;
+  }
+  .atelier-detail-list strong {
+    font-size: 1rem;
+  }
+  .detail-description {
+    font-size: 0.875rem;
+  }
+  .atelier-material {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 44px;
+  }
+  .atelier-material h2 {
+    font-size: 2.8rem;
+  }
+  .atelier-material p {
+    font-size: 1rem;
+  }
+  .atelier-material-image img {
+    height: 410px;
+  }
+  .atelier-prototype {
+    padding-block: 40px;
+  }
+  .photo-tag {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.75rem;
+  }
+  .prototype-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 22px;
+  }
+  .prototype-grid figure {
+    padding: 12px;
+  }
+  .prototype-grid figure img {
+    height: 400px;
+  }
+  .prototype-grid figcaption {
+    font-size: 0.875rem;
+    padding: 12px 3px 3px;
+  }
+  .prototype-context {
+    grid-template-columns: 1fr;
+    gap: 17px;
+    padding-top: 12px;
+  }
+  .prototype-context h3 {
+    grid-column: auto;
+    font-size: 2.1rem;
+  }
+  .prototype-context p {
+    font-size: 1rem;
+  }
+  .prototype-context .text-link {
+    grid-column: auto;
+  }
+  .atelier-benefits {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding-block: 35px;
+  }
+  .atelier-benefits > div {
+    padding: 0 0 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .atelier-benefits > div + div {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .atelier-benefits > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .atelier-benefits h3 {
+    font-size: 1rem;
+  }
+  .atelier-benefits p {
+    font-size: 0.875rem;
+  }
+  .atelier-offer {
+    grid-template-columns: 1fr;
+    gap: 29px;
+    padding-block: 42px;
+  }
+  .atelier-offer h2 {
+    font-size: 2.8rem;
+    margin-block: 15px 19px;
+  }
+  .atelier-offer-copy > p {
+    font-size: 1rem;
+  }
+  .atelier-offer-controls .button {
+    flex: 1;
+    font-size: 0.875rem;
+  }
+  .atelier-offer-copy > .atelier-disclosure {
+    font-size: 0.75rem;
+  }
+  .atelier-closing {
+    padding-block: 33px 45px;
+  }
+  .atelier-closing h2 {
+    font-size: 2.6rem;
+    line-height: 1.12;
+  }
+  .atelier-closing p:last-child {
+    font-size: 0.875rem;
+  }
+  .atelier-product-layout .product-info h1 {
+    font-size: 3rem;
+  }
+  .atelier-product-layout .gallery-thumbnails {
+    gap: 8px;
+  }
+  .atelier-product-layout .gallery-thumbnails button {
+    width: 56px;
+    height: 56px;
+  }
+  .atelier-product-layout .concept-caption {
+    font-size: 0.75rem;
+  }
+  .atelier-product-layout .gallery-badge {
+    font-size: 0.75rem;
+    max-width: calc(100% - 25px);
+    text-align: left;
+  }
+  .atelier-configuration {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+  }
+  .atelier-configuration > span:last-child {
+    margin-left: 48px;
+  }
+  .atelier-variant-note {
+    font-size: 0.875rem;
+  }
+  .atelier-product-layout .pdp-demo p {
+    font-size: 0.875rem;
+  }
+  .atelier-product-layout .accordion summary {
+    font-size: 0.875rem;
+  }
+  .atelier-product-layout .accordion details > p {
+    font-size: 0.875rem;
+  }
+  .atelier-product-layout .product-intro {
+    font-size: 1rem;
+  }
+  .atelier-product-layout .buy-row > .button {
+    font-size: 0.875rem;
+  }
+  .atelier-card .card-content {
+    padding: 22px;
+  }
+  .atelier-card .card-title {
+    font-size: 2rem;
+  }
+  .atelier-card .card-color {
+    font-size: 0.875rem;
+  }
+  .atelier-card .card-price {
+    font-size: 1.5rem;
+  }
+  .atelier-card .card-content .button {
+    font-size: 0.875rem;
+    min-height: 46px;
+  }
+  .atelier-card .price-note {
+    font-size: 0.75rem;
+  }
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .catalog-filters .filter-choice,
+  .catalog-filters legend,
+  .catalog-filters .field label {
+    font-size: 0.875rem;
+  }
+  .catalog-search input {
+    font-size: 1rem;
+  }
+  .sort-control label,
+  .sort-control select,
+  .results-header p,
+  .results-header .text-link {
+    font-size: 0.875rem;
+  }
+  .catalog-filters .field select {
+    font-size: 1rem;
+  }
+  .catalog-filters .text-link {
+    font-size: 0.875rem;
+  }
+  .sort-control {
+    gap: 10px;
+  }
+  .sort-control select {
+    max-width: 170px;
+  }
+  .filter-toggle {
+    font-size: 0.875rem;
+  }
+  .page-intro h1,
+  .legal-page .page-intro h1 {
+    font-size: 2.75rem;
+  }
+  .page-intro > p:not(.eyebrow) {
+    font-size: 1rem;
+  }
+  .breadcrumbs {
+    font-size: 0.75rem;
+  }
+  .prose-sections p,
+  .travel-articles p {
+    font-size: 1rem;
+  }
+  .narrow-page > .accordion summary {
+    font-size: 0.875rem;
+  }
+  .narrow-page > .accordion details > p {
+    font-size: 0.875rem;
+  }
+  .footer-newsletter > div > p,
+  .footer-main > div > a:not(.logo),
+  .footer-main > div:last-child a {
+    font-size: 0.875rem;
+  }
+  .footer-main h3 {
+    font-size: 1rem;
+  }
+  .footer-bottom {
+    font-size: 0.75rem;
+    gap: 15px;
+  }
+  .footer-main > div:last-child {
+    display: block;
+  }
+  .newsletter-form .checkbox-label,
+  .newsletter-form .fine-print {
+    font-size: 0.75rem;
+  }
+  .footer-demo {
+    font-size: 0.75rem;
+  }
+  .footer-brand > p {
+    font-size: 0.875rem;
+  }
+  .footer-bottom > div {
+    gap: 15px;
+  }
+  .cart-line {
+    grid-template-columns: 65px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .cart-line-info strong,
+  .cart-line-info p,
+  .cart-line-right {
+    font-size: 0.75rem;
+  }
+  .cart-summary .summary-total {
+    font-size: 0.875rem;
+  }
+  .cart-summary .muted,
+  .cart-summary > .fine-print {
+    font-size: 0.75rem;
+  }
+  .quantity output {
+    font-size: 0.875rem;
+  }
+  .field label,
+  .checkbox-label,
+  .checkout-consent {
+    font-size: 0.875rem;
+  }
+  .checkout-form > .fine-print {
+    font-size: 0.75rem;
+  }
+  .drawer .cart-line {
+    grid-template-columns: 58px minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .drawer .cart-image {
+    width: 58px;
+    height: 85px;
+  }
+  .drawer .cart-line-info strong,
+  .drawer .cart-line-info p {
+    font-size: 0.75rem;
+  }
+  .drawer .cart-line-right {
+    font-size: 0.75rem;
+  }
+  .pdp-faq h2 {
+    font-size: 2.4rem;
+  }
+  .order-summary .order-line {
+    grid-template-columns: 50px minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+  .order-summary .order-line > div > strong,
+  .order-line p,
+  .order-line span {
+    font-size: 0.75rem;
+  }
+  .toast {
+    width: calc(100% - 30px);
+    max-width: 550px;
+    bottom: 15px;
+    gap: 12px;
+    font-size: 0.875rem;
+  }
+}

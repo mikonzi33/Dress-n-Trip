@@ -1,5 +1,6 @@
 'use client';
 import { create } from 'zustand';
+import { announcedPrice, findVariant } from './catalog';
 import { createJSONStorage, persist, type StateStorage } from 'zustand/middleware';
 import {
   addLine,
@@ -38,6 +39,7 @@ type ShopState = {
   cart: CartLine[];
   favorites: string[];
   hydrated: boolean;
+  selectionNeedsReview: boolean;
   add: (sku: string, quantity?: number) => void;
   setQuantity: (sku: string, quantity: number) => void;
   remove: (sku: string) => void;
@@ -50,6 +52,7 @@ export const useShop = create<ShopState>()(
       cart: [],
       favorites: [],
       hydrated: false,
+      selectionNeedsReview: false,
       add: (sku, quantity = 1) => set((s) => ({ cart: addLine(s.cart, sku, quantity) })),
       setQuantity: (sku, quantity) =>
         set((s) => ({
@@ -73,6 +76,13 @@ export const useShop = create<ShopState>()(
           ...current,
           cart: sanitizeCart(data.cart),
           favorites: sanitizeFavorites(data.favorites),
+          selectionNeedsReview:
+            (Array.isArray(data.cart) &&
+              data.cart.some(
+                (line) => line && typeof line.sku === 'string' && !findVariant(line.sku),
+              )) ||
+            (Array.isArray(data.favorites) &&
+              data.favorites.some((sku) => typeof sku === 'string' && !findVariant(sku))),
         };
       },
     },
@@ -98,5 +108,11 @@ export async function hydrateShop() {
     await useShop.persist.rehydrate();
   } finally {
     useShop.setState({ hydrated: true });
+    if (useShop.getState().selectionNeedsReview)
+      useUI
+        .getState()
+        .toast(
+          `Le produit a évolué. Vos anciennes sélections ont été retirées ; découvrez le nouveau modèle à ${announcedPrice}.`,
+        );
   }
 }

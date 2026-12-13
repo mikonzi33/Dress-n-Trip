@@ -3,8 +3,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronDown, Heart, Menu, Search, ShoppingBag, Plane, X } from 'lucide-react';
+import {
+  ChevronRight,
+  ChevronDown,
+  Heart,
+  Menu,
+  Search,
+  ShoppingBag,
+  Plane,
+  X,
+} from 'lucide-react';
 import { hydrateShop, useShop, useUI } from '@/lib/store';
+import { currentVariant, money, productHref } from '@/lib/catalog';
 import { CartDrawer } from './cart';
 import { Modal } from './modal';
 import { Newsletter } from './simple-forms';
@@ -54,7 +64,7 @@ export function SiteHeader() {
       <div className="announcement">
         <span>Pensé pour simplifier chaque départ.</span>
         <span className="announcement-right">
-          Collection en pré-lancement <span>·</span> France / EUR
+          Atelier · Projet en développement <span>·</span> France / EUR
         </span>
       </div>
       <header className="site-header">
@@ -80,17 +90,15 @@ export function SiteHeader() {
                     Nos produits <ChevronDown size={13} />
                   </Link>
                   <div className="dropdown-panel">
-                    <span className="eyebrow">La collection nomade</span>
+                    <span className="eyebrow">Le Dressing Atelier</span>
                     <Link href="/boutique/">
-                      Tous les produits <ArrowRight size={16} />
+                      Tous les produits <ChevronRight size={16} />
                     </Link>
-                    <Link href="/produit/dressing-de-voyage-cabine/">
-                      Le format cabine <span>24,90 €*</span>
+                    <Link href={productHref()}>
+                      Le modèle Atelier <span>{money(currentVariant.price)}</span>
                     </Link>
-                    <Link href="/produit/dressing-de-voyage-grand-format/">
-                      Le grand format <span>34,90 €*</span>
-                    </Link>
-                    <small>* Prix de démonstration</small>
+                    <Link href="/#prototype">Le prototype physique</Link>
+                    <small>Prix annoncé · Simulation uniquement</small>
                   </div>
                 </div>
               ) : (
@@ -143,17 +151,17 @@ export function SiteHeader() {
           {links.map((link) => (
             <Link key={link.href} href={link.href} onClick={closeMenus}>
               {link.label}
-              <ArrowRight size={19} />
+              <ChevronRight size={19} />
             </Link>
           ))}
           <Link href="/notre-histoire/" onClick={closeMenus}>
-            Notre histoire <ArrowRight size={19} />
+            Notre histoire <ChevronRight size={19} />
           </Link>
           <Link href="/favoris/" onClick={closeMenus}>
             Mes favoris ({favorites.length}) <Heart size={19} />
           </Link>
           <Link href="/contact/" onClick={closeMenus}>
-            Nous contacter <ArrowRight size={19} />
+            Nous contacter <ChevronRight size={19} />
           </Link>
         </nav>
         <p className="fine-print">Boutique de démonstration. Aucun paiement réel.</p>
@@ -167,22 +175,22 @@ export function SiteHeader() {
             setSearch(false);
           }}
         >
-          <label htmlFor="global-search">Un format, une couleur, une envie…</label>
+          <label htmlFor="global-search">Le nouveau modèle, ses détails, son histoire…</label>
           <div className="search-field">
             <Search size={20} />
             <input
               id="global-search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Essayez « cabine » ou « beige »"
+              placeholder="Essayez « Atelier » ou « silicone »"
               maxLength={100}
             />
             <button type="submit" className="icon-button" aria-label="Lancer la recherche">
-              <ArrowRight />
+              <ChevronRight />
             </button>
           </div>
           <p className="fine-print">
-            Découvrez les 5 coloris de notre dressing de voyage, en deux formats.
+            Découvrez le concept premium Atelier et les photographies du prototype actuel.
           </p>
         </form>
         <Link className="text-link" href="/boutique/" onClick={() => setSearch(false)}>
@@ -207,17 +215,17 @@ export function SiteFooter() {
         <div className="footer-brand">
           <Logo light />
           <p>
-            De la valise au placard,
+            On ne défait plus sa valise,
             <br />
-            sans tout déballer.
+            on l’installe.
           </p>
           <span className="footer-demo">Boutique de démonstration</span>
         </div>
         <div>
           <h3>La collection</h3>
           <Link href="/boutique/">Tous les produits</Link>
-          <Link href="/produit/dressing-de-voyage-cabine/">Format cabine</Link>
-          <Link href="/produit/dressing-de-voyage-grand-format/">Grand format</Link>
+          <Link href={productHref()}>Le Dressing Atelier</Link>
+          <Link href="/#prototype">Le prototype actuel</Link>
           <Link href="/favoris/">Mes favoris</Link>
         </div>
         <div>

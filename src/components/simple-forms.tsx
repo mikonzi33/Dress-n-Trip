@@ -161,7 +161,7 @@ export function ContactForm() {
           onChange={(e) => setData({ ...data, subject: e.target.value })}
         >
           <option>Une question sur le concept</option>
-          <option>Les formats et coloris</option>
+          <option>Le prototype et le concept Atelier</option>
           <option>Le lancement de la collection</option>
           <option>Une autre question</option>
         </select>

@@ -1,53 +1,43 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
-import { money, productHref, variantFor, type Variant } from '@/lib/catalog';
-import { AddToCart, ColorPicker, FavoriteButton } from './shop-controls';
+import { currentVariant, money, productHref, type Variant } from '@/lib/catalog';
+import { AddToCart, FavoriteButton } from './shop-controls';
 
 export function ProductCard({
-  initial,
+  initial = currentVariant,
   horizontal = false,
-  fixedColor = false,
 }: {
-  initial: Variant;
+  initial?: Variant;
   horizontal?: boolean;
-  fixedColor?: boolean;
 }) {
-  const [color, setColor] = useState(initial.color.id);
-  const variant = variantFor(initial.id, color);
   return (
-    <article className={`product-card ${horizontal ? 'horizontal' : ''}`}>
+    <article className={`product-card atelier-card ${horizontal ? 'horizontal' : ''}`}>
       <div className="card-image-wrap">
-        <Link
-          href={productHref(variant)}
-          aria-label={`${variant.name}, ${variant.label}, ${variant.color.name}`}
-        >
+        <Link href={productHref(initial)} aria-label={`${initial.name}, ${initial.color.name}`}>
           <Image
             className="product-image"
-            src={variant.image}
-            alt={variant.alt}
+            src={initial.image}
+            alt={initial.alt}
             width={600}
             height={600}
-            sizes={
-              horizontal
-                ? '(max-width: 700px) 40vw, 200px'
-                : '(max-width: 600px) 90vw, (max-width: 1000px) 45vw, 30vw'
-            }
+            sizes="(max-width: 700px) 90vw, 450px"
           />
         </Link>
-        <FavoriteButton sku={variant.sku} />
+        <FavoriteButton sku={initial.sku} />
       </div>
       <div className="card-content">
-        <span className="eyebrow card-eyebrow">{variant.label}</span>
-        <Link href={productHref(variant)} className="card-title">
-          {variant.name}
+        <span className="eyebrow card-eyebrow">Design en développement</span>
+        <Link href={productHref(initial)} className="card-title">
+          {initial.name}
         </Link>
-        <p className="card-color">{variant.color.name} · Organisateur suspendu</p>
-        <strong className="card-price">{money(variant.price)}</strong>
-        {!fixedColor && <ColorPicker selected={color} onSelect={setColor} small />}
-        <AddToCart variant={variant} compact />
-        <span className="price-note">Prix de démonstration</span>
+        <p className="card-color">{initial.color.name} · Finition projetée</p>
+        <p className="card-description">
+          Trois compartiments, une nouvelle façon d’organiser le départ.
+        </p>
+        <strong className="card-price">{money(initial.price)}</strong>
+        <span className="price-note">Prix annoncé · Achat simulé uniquement</span>
+        <AddToCart variant={initial} compact />
       </div>
     </article>
   );

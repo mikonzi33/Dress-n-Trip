@@ -19,10 +19,10 @@ export function pageMetadata(
       locale: 'fr_FR',
       images: [
         {
-          url: '/images/concept/hero.webp',
-          width: 1600,
-          height: 900,
-          alt: 'Le dressing de voyage Dress’n Trip — illustration du concept',
+          url: '/images/atelier/overview.webp',
+          width: 1800,
+          height: 1200,
+          alt: 'Dress’n Trip Atelier — projection du design premium',
         },
       ],
     },

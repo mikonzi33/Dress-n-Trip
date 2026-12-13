@@ -12,7 +12,7 @@ export default function PanierPage() {
     <PageFrame
       title="Votre prochaine escapade."
       eyebrow="Mon panier"
-      description="Vos essentiels, réunis au même endroit. Tous les prix sont provisoires."
+      description="Vos essentiels, réunis au même endroit. Prix annoncé pour le projet, commande de démonstration."
     >
       <CartPage />
     </PageFrame>

@@ -1,17 +1,29 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('homepage follows the brand direction with working color lineup and no horizontal overflow', async ({
+const PRODUCT_URL = '/produit/dressing-de-voyage-atelier/';
+const CURRENT_SKU = 'DNT-AT-01';
+
+test('homepage presents the new Atelier direction without horizontal overflow', async ({
   page,
 }, testInfo) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Voyagez léger,restez organisé.',
+  await expect(page.locator('.atelier-hero h1')).toHaveText(
+    /On ne défait plus sa valise,\s*on l’installe\./,
   );
-  await expect(page.locator('.featured-grid .product-card')).toHaveCount(3);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
+  await page.waitForLoadState('networkidle');
+  await expect(page.locator('.atelier-hero h1')).toBeVisible();
+  await expect(page.locator('.atelier-hero-art img')).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator('.atelier-hero-art img')
+        .evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0),
+    )
+    .toBe(true);
   await page.screenshot({
     path: `docs/qa/home-${testInfo.project.name}.png`,
     fullPage: true,
@@ -21,20 +33,25 @@ test('homepage follows the brand direction with working color lineup and no hori
     path: `docs/qa/preview-${testInfo.project.name}.png`,
     animations: 'disabled',
   });
-  await page.locator('.color-lineup').getByRole('button').filter({ hasText: 'Terracotta' }).click();
-  await expect(page.locator('.color-selection a')).toHaveAttribute('href', /couleur=terracotta/);
+  await expect(
+    page.locator('main a[href="/produit/dressing-de-voyage-atelier/"]').first(),
+  ).toBeVisible();
+  const details = page.getByRole('group', { name: 'Explorer les détails du concept' });
+  await details.getByRole('button', { name: 'Des retenues en silicone' }).click();
+  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /detail.webp/);
+  await expect(
+    details.getByText('Des bandes intérieures envisagées', { exact: false }),
+  ).toBeVisible();
+  await details.getByRole('button', { name: 'Une suspension intégrée' }).press('Enter');
+  await expect(page.locator('.atelier-detail-image img')).toHaveAttribute('src', /open.webp/);
 });
 
-test('product selection, gallery zoom, persistent cart and quantity changes', async ({ page }) => {
-  await page.goto('/produit/dressing-de-voyage-cabine/');
-  await page
-    .locator('.pdp-picker')
-    .getByRole('button', { name: 'Terracotta', exact: true })
-    .click();
-  await expect(page.getByTestId('selected-sku')).toHaveText('DNT-S-05');
-  await page.getByRole('button', { name: /Grand format/ }).click();
-  await expect(page.getByTestId('selected-sku')).toHaveText('DNT-L-05');
-  await expect(page.locator('.pdp-price strong')).toContainText('34,90');
+test('current product gallery, persistent cart and quantities use the new price', async ({
+  page,
+}) => {
+  await page.goto(PRODUCT_URL);
+  await expect(page.getByTestId('selected-sku')).toHaveText(CURRENT_SKU);
+  await expect(page.locator('.pdp-price strong')).toContainText('34,99');
   await page.getByRole('button', { name: 'Agrandir l’image du produit' }).click();
   await expect(page.getByRole('dialog', { name: 'Le concept en détail' })).toBeVisible();
   await page.keyboard.press('Escape');
@@ -43,62 +60,113 @@ test('product selection, gallery zoom, persistent cart and quantity changes', as
   await page.locator('.buy-row').getByRole('button', { name: 'Ajouter au panier' }).click();
   const drawer = page.getByRole('dialog', { name: 'Votre panier' });
   await expect(drawer).toBeVisible();
-  await expect(drawer.locator('.summary-total strong')).toContainText('69,80');
+  await expect(drawer.locator('.summary-total strong')).toContainText('69,98');
   await page.keyboard.press('Escape');
   await page.reload();
   await page.getByRole('button', { name: /Ouvrir le panier, 2 articles/ }).click();
   await expect(drawer.locator('.cart-line')).toHaveCount(1);
+  await expect(drawer.getByText(CURRENT_SKU, { exact: true })).toBeVisible();
   await drawer.getByRole('button', { name: /Augmenter quantité/ }).click();
-  await expect(drawer.locator('.summary-total strong')).toContainText('104,70');
-  await drawer.getByRole('button', { name: /Retirer Terracotta Grand format du panier/ }).click();
+  await expect(drawer.locator('.summary-total strong')).toContainText('104,97');
+  await drawer.getByRole('button', { name: /Retirer .* du panier/ }).click();
   await expect(drawer.getByText('Votre panier attend')).toBeVisible();
 });
 
-test('favorites preserve the exact variant and can move to cart or be removed', async ({
+test('legacy product URLs keep working and identify the current canonical product', async ({
   page,
 }) => {
-  await page.goto('/produit/dressing-de-voyage-cabine/?couleur=beige');
+  for (const route of [
+    '/produit/dressing-de-voyage-cabine/?couleur=beige',
+    '/produit/dressing-de-voyage-grand-format/?couleur=terracotta',
+  ]) {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByTestId('selected-sku')).toHaveText(CURRENT_SKU);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/produit\/dressing-de-voyage-atelier\/$/,
+    );
+    await expect(page.locator('.pdp-price strong')).toContainText('34,99');
+  }
+});
+
+test('favorites persist the current configuration and allow cart transfer and removal', async ({
+  page,
+}) => {
+  await page.goto(PRODUCT_URL);
   await page.locator('.buy-row').getByRole('button', { name: 'Ajouter aux favoris' }).click();
   await page.goto('/favoris/');
   await expect(page.locator('.wishlist-grid .product-card')).toHaveCount(1);
-  await expect(page.locator('.card-color')).toContainText('Beige');
+  await expect(page.locator('.card-color')).toContainText(/Chocolat.*cognac/);
   await page.reload();
   await expect(page.locator('.wishlist-grid .product-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Ajouter au panier' }).click();
   await expect(
-    page.getByRole('dialog', { name: 'Votre panier' }).getByText('DNT-S-02'),
+    page.getByRole('dialog', { name: 'Votre panier' }).getByText(CURRENT_SKU, { exact: true }),
   ).toBeVisible();
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'Retirer des favoris' }).click();
   await expect(page.getByText('Un coup de cœur en vue ?')).toBeVisible();
 });
 
-test('catalog search, combined filters, sorting and empty/reset behavior', async ({
+test('catalogue search, current model filters, sorting and reset remain functional', async ({
   page,
 }, testInfo) => {
   await page.goto('/boutique/');
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(10);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   if (testInfo.project.name === 'mobile')
     await page.getByRole('button', { name: 'Filtres', exact: true }).click();
-  await page.getByLabel('Grand format', { exact: true }).check();
-  await page.getByLabel('Beige', { exact: true }).check();
+  await page.getByLabel('Modèle Atelier', { exact: true }).check();
+  await page.getByLabel('Chocolat & cognac', { exact: true }).check();
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
-  await expect(page.locator('.card-eyebrow')).toHaveText('Grand format');
   await page.getByRole('button', { name: 'Réinitialiser les filtres' }).click();
   await page.getByLabel('Trier par').selectOption('prix-desc');
-  await expect(page.locator('.catalog-grid .card-price').first()).toContainText('34,90');
-  await page.getByLabel('Rechercher dans la collection').fill('cabine bleu');
+  await expect(page.locator('.catalog-grid .card-price')).toContainText('34,99');
+  await page.getByLabel('Rechercher dans la collection').fill('atelier cognac');
   await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   await page.getByLabel('Rechercher dans la collection').fill('inexistant');
   await expect(page.getByText('Aucune escapade de ce côté…')).toBeVisible();
   await page.getByRole('button', { name: 'Voir toute la collection' }).click();
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(10);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
+  await page.getByLabel('Catégorie', { exact: true }).selectOption('accessoires');
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Voir toute la collection' }).click();
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
 });
 
-test('demo checkout validates, never asks for a card, and records no personal data', async ({
+test('retired saved selections are removed with a clear product-update notification', async ({
   page,
 }) => {
-  await page.goto('/produit/dressing-de-voyage-cabine/');
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'dress-n-trip-shop-v1',
+      JSON.stringify({
+        state: {
+          cart: [
+            { sku: 'DNT-S-01', quantity: 2 },
+            { sku: 'DNT-L-05', quantity: 1 },
+          ],
+          favorites: ['DNT-S-02'],
+        },
+        version: 0,
+      }),
+    );
+  });
+  await page.goto('/panier/');
+  await expect(page.locator('.toast')).toContainText('Le produit a évolué');
+  await expect(page.locator('main').getByText('Votre panier attend')).toBeVisible();
+  await expect(page.locator('.cart-line')).toHaveCount(0);
+  const saved = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('dress-n-trip-shop-v1')!),
+  );
+  expect(saved.state.cart).toEqual([]);
+  expect(saved.state.favorites).toEqual([]);
+});
+
+test('demo checkout validates and records the new total without personal data', async ({
+  page,
+}) => {
+  await page.goto(PRODUCT_URL);
   await page.locator('.buy-row').getByRole('button', { name: 'Ajouter au panier' }).click();
   await page.getByRole('link', { name: 'Continuer en mode démo' }).click();
   await expect(
@@ -122,7 +190,8 @@ test('demo checkout validates, never asks for a card, and records no personal da
   const receipt = await page.evaluate(() => sessionStorage.getItem('dress-n-trip-demo-receipt'));
   expect(receipt).not.toContain('test@example.com');
   expect(receipt).not.toContain('rue Exemple');
-  expect(JSON.parse(receipt!).total).toBe(2490);
+  expect(JSON.parse(receipt!).total).toBe(3499);
+  expect(JSON.parse(receipt!).items).toEqual([{ sku: CURRENT_SKU, quantity: 1 }]);
   await page.goto('/panier/');
   await expect(page.locator('main').getByText('Votre panier attend')).toBeVisible();
 });
@@ -149,9 +218,7 @@ test('contact and newsletter give honest validated demo feedback', async ({ page
   ).toBeVisible();
 });
 
-test('all informational routes and 404 load with French metadata and working images', async ({
-  page,
-}) => {
+test('all informational routes and 404 load with French metadata', async ({ page }) => {
   for (const path of [
     '/notre-histoire/',
     '/notre-savoir-faire/',
@@ -177,7 +244,9 @@ test('all informational routes and 404 load with French metadata and working ima
   await expect(page.getByRole('heading', { name: 'Cette page a pris le large.' })).toBeVisible();
 });
 
-test('mobile navigation, search modal and keyboard dismissal work', async ({ page }, testInfo) => {
+test('mobile navigation and the global search find the current model', async ({
+  page,
+}, testInfo) => {
   await page.goto('/');
   if (testInfo.project.name === 'mobile') {
     await page.getByRole('button', { name: 'Ouvrir le menu' }).click();
@@ -185,20 +254,20 @@ test('mobile navigation, search modal and keyboard dismissal work', async ({ pag
     await expect(menu).toBeVisible();
     await menu.getByRole('link', { name: 'Nos produits' }).click();
     await expect(menu).not.toBeVisible();
-    await expect(page.locator('.catalog-grid .product-card')).toHaveCount(10);
+    await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
   }
   await page.getByRole('button', { name: 'Rechercher un produit' }).click();
   const search = page.getByRole('dialog', { name: 'Que cherchez-vous ?' });
   await expect(search).toBeVisible();
-  await search.getByRole('textbox').fill('terracotta');
+  await search.getByRole('textbox').fill('atelier');
   await search.getByRole('button', { name: 'Lancer la recherche' }).click();
-  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(2);
+  await expect(page.locator('.catalog-grid .product-card')).toHaveCount(1);
 });
 
-test('automated accessibility scan of homepage, PDP, catalog and checkout empty state', async ({
+test('automated accessibility scan of homepage, product, catalogue and empty checkout', async ({
   page,
 }) => {
-  for (const route of ['/', '/boutique/', '/produit/dressing-de-voyage-cabine/', '/commande/']) {
+  for (const route of ['/', '/boutique/', PRODUCT_URL, '/commande/']) {
     await page.goto(route);
     const scan = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])

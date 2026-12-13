@@ -1,3 +1,4 @@
+import { announcedPrice } from '@/lib/catalog';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -71,14 +72,14 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
         <PageIntro
           eyebrow="On vous répond"
           title={titles[slug]}
-          text="Le concept, les formats et le fonctionnement de cette démonstration, en toute clarté."
+          text="Le prototype réel, la projection Atelier et le fonctionnement de la démonstration."
         />
         <Accordion
           items={[
             ...productFaq,
             {
-              title: 'Quels coloris sont présentés ?',
-              text: 'Le concept est décliné en vert olive, beige, anthracite, bleu marine et terracotta, pour chacun des deux formats. Les teintes et les images sont indicatives et seront confirmées sur le produit final.',
+              title: 'Quelle finition est envisagée ?',
+              text: 'Le rendu Atelier explore une finition chocolat et cognac, avec un revêtement vegan envisagé. Le prototype photographié est clair. Les autres couleurs et les futurs formats restent à l’étude.',
             },
             {
               title: 'Mon panier et mes favoris sont-ils sauvegardés ?',
@@ -90,7 +91,7 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
             },
             {
               title: 'Quand le produit sera-t-il lancé ?',
-              text: 'Aucune date n’est confirmée. La composition, les dimensions, les essais, les prix, les stocks et les services commerciaux doivent encore être validés avant lancement.',
+              text: `Aucune date n’est confirmée. Le prix annoncé pour le projet est de ${announcedPrice}. Les matériaux, dimensions, essais, stocks et services commerciaux doivent être validés avant lancement.`,
             },
           ]}
         />
@@ -113,10 +114,10 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
         />
         <div className="tips-hero">
           <Image
-            src="/images/concept/packed.webp"
+            src="/images/prototype/valise.webp"
             width={800}
             height={700}
-            alt="Illustration du concept : vêtements regroupés dans un organisateur à l’intérieur d’une valise"
+            alt="Photographie du prototype réel à trois compartiments, inséré dans une valise"
           />
           <div>
             <Sparkles size={30} strokeWidth={1} />
@@ -185,20 +186,20 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
           <Image
             src={
               slug === 'notre-histoire'
-                ? '/images/concept/hero.webp'
-                : '/images/concept/material.webp'
+                ? '/images/atelier/overview.webp'
+                : '/images/atelier/detail.webp'
             }
             width={1600}
             height={800}
             sizes="90vw"
             alt={
               slug === 'notre-histoire'
-                ? 'Le concept Dress’n Trip, de la valise au placard'
-                : 'Détail illustratif des matières du concept'
+                ? 'Projection premium du Dressing Atelier ouvert et fermé'
+                : 'Projection des retenues en silicone et de la mousse latérale encastrée'
             }
             priority
           />
-          <span>Illustration de concept · Caractéristiques en cours de validation</span>
+          <span>Projection Atelier · Détails de conception en développement</span>
         </div>
       )}
       <div className="prose-sections">
@@ -218,7 +219,7 @@ export default async function InfoRoute({ params }: { params: Promise<{ slug: st
         <Layers3 size={28} strokeWidth={1.2} />
         <h2>
           {editorial
-            ? 'Une idée simple, à découvrir en cinq nuances.'
+            ? 'Du prototype concret aux détails de l’Atelier.'
             : 'Besoin d’un autre repère ?'}
         </h2>
         <Link href={editorial ? '/boutique/' : '/faq/'} className="button button-green">

@@ -1,54 +1,47 @@
+/** Current project model. Future sizes and finishes are not commercial variants. */
 export const colors = [
-  { id: 'vert-olive', name: 'Vert olive', hex: '#74795B' },
-  { id: 'beige', name: 'Beige', hex: '#DDC7AC' },
-  { id: 'anthracite', name: 'Anthracite', hex: '#424444' },
-  { id: 'bleu-marine', name: 'Bleu marine', hex: '#263D58' },
-  { id: 'terracotta', name: 'Terracotta', hex: '#A85B42' },
+  { id: 'chocolat-cognac', name: 'Chocolat & cognac', hex: '#634332' },
 ] as const;
 export type ColorId = (typeof colors)[number]['id'];
-export type FormatId = 'cabine' | 'grand';
+export type FormatId = 'atelier';
 export const products = [
   {
-    id: 'cabine' as const,
-    slug: 'dressing-de-voyage-cabine',
-    name: 'Le Dressing de voyage',
-    label: 'Format cabine',
-    price: 2490,
-    code: 'S',
+    id: 'atelier' as const,
+    slug: 'dressing-de-voyage-atelier',
+    name: 'Le Dressing Atelier',
+    label: 'Concept premium',
+    price: 3499,
+    code: 'AT',
     description:
-      'L’essentiel pour vos petites escapades. Un dressing à ranger dans la valise, puis à suspendre à l’arrivée.',
-  },
-  {
-    id: 'grand' as const,
-    slug: 'dressing-de-voyage-grand-format',
-    name: 'Le Dressing de voyage',
-    label: 'Grand format',
-    price: 3490,
-    code: 'L',
-    description:
-      'Plus de place pour vos envies d’ailleurs. Le même concept nomade, dans un format pensé pour les grandes valises.',
+      'Un mini-dressing rigide à trois compartiments, repensé avec une façade ouvrante, une suspension et des finitions premium. Une évolution en développement à partir de notre prototype physique.',
   },
 ];
 export type Product = (typeof products)[number];
+export const productAliases = ['dressing-de-voyage-cabine', 'dressing-de-voyage-grand-format'];
+export const resolveProduct = (slug: string) =>
+  products.find((p) => p.slug === slug) ??
+  (productAliases.includes(slug) ? products[0] : undefined);
 export function variantFor(format: FormatId, color: ColorId) {
-  const product = products.find((p) => p.id === format)!;
-  const index = colors.findIndex((c) => c.id === color);
-  const shade = colors[index];
+  const product = products.find((p) => p.id === format);
+  const shade = colors.find((c) => c.id === color);
+  if (!product || !shade) throw new Error('Modèle de démonstration inconnu.');
   return {
     ...product,
     color: shade,
-    sku: `DNT-${product.code}-${String(index + 1).padStart(2, '0')}`,
-    image: `/images/catalog/${color}.webp`,
-    alt: `Illustration du concept Dress’n Trip ${shade.name.toLowerCase()}, trois compartiments suspendus — ${product.label.toLowerCase()}`,
+    sku: 'DNT-AT-01',
+    image: '/images/atelier/open.webp',
+    alt: 'Projection du Dressing Atelier ouvert : trois compartiments, façade latérale, retenues silicone et suspension, finition chocolat et cognac',
     stock: 'demo' as const,
   };
 }
 export type Variant = ReturnType<typeof variantFor>;
 export const variants = products.flatMap((p) => colors.map((c) => variantFor(p.id, c.id)));
+export const currentVariant = variants[0];
 export const findVariant = (sku: string) => variants.find((v) => v.sku === sku);
-export const productHref = (v: Variant) => `/produit/${v.slug}/?couleur=${v.color.id}`;
+export const productHref = (v: Variant = currentVariant) => `/produit/${v.slug}/`;
 export const money = (cents: number) =>
   new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(cents / 100);
+export const announcedPrice = money(currentVariant.price);
 export const normalize = (value: string) =>
   value
     .normalize('NFD')
@@ -67,7 +60,7 @@ export function filterCatalog(filters: CatalogFilters) {
   return variants
     .filter((v) => {
       const haystack = normalize(
-        `${v.name} ${v.label} ${v.color.name} organisateur suspendu dressing de voyage ${v.sku}`,
+        `${v.name} ${v.label} ${v.color.name} mini dressing rigide amovible trois compartiments cabine silicone mousse vegan suspension ${v.sku}`,
       );
       return (
         words.every((word) => haystack.includes(word)) &&

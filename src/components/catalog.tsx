@@ -35,7 +35,7 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
           </label>
           <input
             id="catalog-search"
-            placeholder="Un coloris, un format…"
+            placeholder="Atelier, silicone, chocolat…"
             value={filters.search}
             maxLength={100}
             onChange={(e) => update('search', e.target.value)}
@@ -96,8 +96,7 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
             <legend>Votre format</legend>
             {[
               { id: '', name: 'Tous les formats' },
-              { id: 'cabine', name: 'Format cabine' },
-              { id: 'grand', name: 'Grand format' },
+              { id: 'atelier', name: 'Modèle Atelier' },
             ].map((f) => (
               <label className="filter-choice" key={f.id}>
                 <input
@@ -112,7 +111,7 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
             ))}
           </fieldset>
           <fieldset>
-            <legend>Votre coloris</legend>
+            <legend>Finition projetée</legend>
             <label className="filter-choice">
               <input
                 type="radio"
@@ -141,15 +140,15 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
           <div className="catalog-note">
             <span className="eyebrow">En toute transparence</span>
             <p>
-              Une collection en développement. Les prix, les formats et la disponibilité restent à
-              confirmer.
+              Un modèle premium en développement. Les finitions sont projetées ; la disponibilité et
+              les caractéristiques finales restent à confirmer.
             </p>
           </div>
         </aside>
         <div>
           <div className="results-header">
             <p role="status" aria-live="polite">
-              {results.length} déclinaison{results.length > 1 ? 's' : ''}
+              {results.length} modèle{results.length > 1 ? 's' : ''}
               {active ? ' pour votre sélection' : ' à découvrir'}
             </p>
             {active && (
@@ -161,7 +160,7 @@ function CatalogResults({ initialQuery }: { initialQuery: string }) {
           {results.length ? (
             <div className="catalog-grid">
               {results.map((v) => (
-                <ProductCard initial={v} key={v.sku} fixedColor />
+                <ProductCard initial={v} key={v.sku} />
               ))}
             </div>
           ) : (

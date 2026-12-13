@@ -11,9 +11,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Dress’n Trip
 
 - Read `README.md`, `docs/HANDOFF.md` and the original `CODEX_MASTER_PROMPT.md` before substantive changes.
-- Preserve the approved cream/forest visual identity and the three-compartment, two-hook product concept.
+- Preserve the cream/forest brand and the rigid three-compartment product direction documented in `docs/ATELIER_DESIGN.md`. Distinguish the photographed physical prototype from the projected premium Atelier design.
 - Keep the store in explicitly labeled demo mode until real business, product, payment and fulfillment details are validated. Never fabricate reviews, certifications, partnerships, specifications or availability.
 - Active product data lives in `src/lib/catalog.ts`; use integer cents and stable variant SKUs.
+- The current development model is `DNT-AT-01` at 3499 cents. Additional sizes and finishes are planned, not current inventory. Keep legacy product URL aliases and the explicit retirement notice for old cart/favorite SKUs.
 - Keep shared data outside client component modules. Preserve SSR-safe store hydration and the absence of personal data in demo receipts.
 - Run lint, typecheck, unit tests and build for application changes; run the relevant browser tests for shopping or accessibility changes.
 - Keep changes committed and pushed to the configured GitHub remote. Add concise handoff context in `docs/HANDOFF.md` after meaningful work.

@@ -23,3 +23,11 @@ Repères pour les prochains agents :
 - Verified: `npm run build` réussi ; contrôle JSON confirmant que seul `framework` change et présence des pages exportées dans `out/`.
 - Memory: pour ce déploiement statique, conserver le preset Vercel « Other » (`framework: null`), afin de servir `out/` sans le traitement serveur Next.js. Documentation : https://vercel.com/docs/project-configuration/vercel-json#framework.
 - Next: vérifier le statut Vercel associé au commit poussé sur `main`.
+
+## 2026-12-13 19:19 - Codex
+
+- Task: mettre à jour le site selon le prototype fourni et créer l’évolution premium demandée ; appliquer le prix annoncé de 34,99 €.
+- Changed: catalogue Atelier unique `DNT-AT-01`, accueil/PDP et contenus, photographies réelles du prototype, projection premium avec façade/suspension/silicone/mousses/habillage vegan, SEO et compatibilité des anciennes URL.
+- Verified: lint, typecheck, 17 tests métier/persistance et 22 tests navigateur bureau/mobile avec axe réussis ; build statique réussi. Prix du panier et reçu de démo à 3499 centimes vérifiés.
+- Memory: `docs/ATELIER_DESIGN.md` est la référence actuelle, qui remplace la direction produit textile/cinq couleurs/deux formats des anciens documents. Les photos montrent le POC réel ; les rendus Atelier montrent des équipements projetés. Les anciens SKU sont retirés avec notification, sans conversion silencieuse. Les anciens reçus restent historiques.
+- Next: confirmer matériaux, mécanismes, poids, dimensions et performances sur un prochain prototype ; conserver le paiement en démonstration. Publication liée au commit courant.

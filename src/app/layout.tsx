@@ -1,3 +1,4 @@
+import { announcedPrice } from '@/lib/catalog';
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource/cormorant-garamond/500.css';
@@ -5,15 +6,15 @@ import '@fontsource/cormorant-garamond/600.css';
 import { SiteFooter, SiteHeader, ShopRuntime } from '@/components/shell';
 import { origin } from '@/lib/seo';
 import './globals.css';
+import './atelier.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: {
-    default: 'Dress’n Trip — Voyagez léger, restez organisé.',
+    default: 'Dress’n Trip — Le Dressing Atelier',
     template: '%s | Dress’n Trip',
   },
-  description:
-    'De la valise au placard, sans tout déballer. Découvrez le concept du dressing de voyage Dress’n Trip, en 5 coloris et 2 formats. Boutique de démonstration.',
+  description: `Le Dressing Atelier : un mini-dressing de voyage à trois compartiments, repensé avec une façade et des finitions premium. Projet à ${announcedPrice}, boutique de démonstration.`,
   applicationName: 'Dress’n Trip',
   icons: { icon: '/icon.png' },
   openGraph: {
@@ -22,9 +23,9 @@ export const metadata: Metadata = {
     siteName: 'Dress’n Trip',
     images: [
       {
-        url: '/images/concept/hero.webp',
-        width: 1600,
-        height: 900,
+        url: '/images/atelier/overview.webp',
+        width: 1800,
+        height: 1200,
         alt: 'Le concept de dressing de voyage Dress’n Trip',
       },
     ],
