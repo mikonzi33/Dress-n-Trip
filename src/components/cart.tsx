@@ -7,6 +7,7 @@ import { cartSubtotal } from '@/lib/commerce';
 import { useShop, useUI } from '@/lib/store';
 import { Modal } from './modal';
 import { Quantity } from './shop-controls';
+import { demoPolicies } from '@/lib/policies';
 
 export function EmptyState({ kind = 'cart' }: { kind?: 'cart' | 'favorites' | 'search' }) {
   const close = useUI((s) => s.closeCart);
@@ -85,20 +86,20 @@ export function CartSummary({ checkoutLink = true }: { checkoutLink?: boolean })
   return (
     <div className="cart-summary">
       <div>
-        <span>Sous-total</span>
+        <span>Sous-total (TTC, démo)</span>
         <strong>{money(subtotal)}</strong>
       </div>
       <div className="muted">
-        <span>Livraison estimative (démo)</span>
-        <span>0,00 €</span>
+        <span>{demoPolicies.shippingLabel}</span>
+        <span>{money(demoPolicies.shippingCents)}</span>
       </div>
       <div className="summary-total">
         <span>Total de démonstration</span>
         <strong>{money(subtotal)}</strong>
       </div>
       <p className="fine-print">
-        Prix exploratoires. Livraison à 0 € simulée uniquement ; tarifs, fiscalité et disponibilité
-        à confirmer avant commercialisation.
+        {demoPolicies.shippingNote} Prix de base du projet TTC ; conditions commerciales à
+        confirmer.
       </p>
       {checkoutLink && (
         <Link className="button button-green" href="/commande/" onClick={close}>

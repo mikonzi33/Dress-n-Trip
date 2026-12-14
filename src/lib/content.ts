@@ -1,3 +1,5 @@
+import { demoPolicies } from './policies';
+
 export type InfoSection = { title: string; paragraphs: string[] };
 export type InfoPage = {
   title: string;
@@ -114,8 +116,16 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Ce que simule le parcours.',
         paragraphs: [
-          'Le formulaire utilise la France comme pays de livraison. Le tarif de 0,00 € sert uniquement au calcul de démonstration : il ne constitue pas une offre de livraison gratuite.',
+          demoPolicies.shippingNote,
+          'Le formulaire utilise la France pour tester le parcours. Cela ne définit pas encore une zone de livraison commerciale.',
           'Aucun transporteur, délai, numéro de suivi ou promesse de disponibilité n’est associé à cette simulation.',
+        ],
+      },
+      {
+        title: 'Frais de livraison : ce qui reste à fixer.',
+        paragraphs: [
+          'Le dossier du projet prévoit un coût logistique interne. Ce coût n’est pas un tarif de livraison facturé au client et ne confirme pas une livraison offerte. Les frais réels seront indiqués avant toute vente.',
+          'Aucun délai d’expédition ou de livraison n’est confirmé. Les délais de paiement fournisseur du prévisionnel ne sont pas des délais de livraison client.',
         ],
       },
       {
@@ -128,6 +138,7 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Retours et réclamations — TODO.',
         paragraphs: [
+          demoPolicies.returnsNote,
           'Les modalités applicables aux ventes réelles, l’adresse de retour, les frais éventuels, le formulaire et le traitement des remboursements doivent être établis et validés avant toute commercialisation.',
           'Aucune politique de retour commerciale n’est promise dans cette version. Vous pouvez retirer librement les articles de votre panier de démonstration.',
         ],
@@ -151,7 +162,7 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Hébergement — informations à finaliser.',
         paragraphs: [
-          'Le dépôt contient une configuration de publication statique compatible avec Sites ou un hébergement Next.js. Les coordonnées complètes de l’hébergeur retenu pour le domaine commercial doivent être renseignées avant lancement.',
+          'La version de démonstration est publiée sur Vercel. Les coordonnées complètes de l’hébergeur et les informations applicables au futur domaine commercial doivent être finalisées avant lancement.',
         ],
       },
       {
@@ -228,7 +239,8 @@ export const infoPages: Record<string, InfoPage> = {
       {
         title: 'Modèle en développement et prix annoncé.',
         paragraphs: [
-          'Le prix de base annoncé est utilisé pour les quatre finitions dans cette simulation, sans possibilité de paiement. Les tarifs finaux des habillages vegan, la fiscalité, la disponibilité et les caractéristiques contractuelles doivent être validés avant toute vente réelle.',
+          demoPolicies.priceNote,
+          'Le prix du prévisionnel est exprimé toutes taxes comprises (TTC). Il sert ici aux quatre configurations de démonstration, sans calcul de taxe supplémentaire au panier. Le régime fiscal réel, la facturation, la disponibilité et les caractéristiques contractuelles restent à valider avant la vente.',
           'Les photos du prototype actuel et les rendus de projection Atelier sont identifiés séparément. Le plastique et ses finitions, les trois habillages vegan, les pièces en plastique peint argenté, la suspension, la façade à clips avec joint, les bandes de contact souples et les mousses autour du guidage appartiennent au design projeté. La légèreté, le maintien et l’étanchéité sont des objectifs à tester. Les vêtements, valises et décors ne sont pas inclus. Les hauteurs affichées dans la prévisualisation ne sont pas enregistrées comme une personnalisation du produit commandé.',
         ],
       },

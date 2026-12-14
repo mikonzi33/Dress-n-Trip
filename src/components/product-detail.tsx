@@ -5,7 +5,6 @@ import { Suspense, useState, type CSSProperties } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Expand, Layers3, Info, PanelLeftClose, Grip } from 'lucide-react';
 import {
-  announcedPrice,
   colors,
   currentVariant,
   money,
@@ -19,6 +18,7 @@ import { Modal } from './modal';
 import { Accordion } from './accordion';
 import { productFaq } from '@/lib/product-faq';
 import { ShelfConfigurator } from './shelf-configurator';
+import { demoPolicies } from '@/lib/policies';
 
 export function ProductDetail({ product }: { product: Product }) {
   return (
@@ -100,7 +100,7 @@ function ProductConfiguration({ product }: { product: Product }) {
           <p className="product-subtitle">La hauteur s’ajuste. Le rangement prend sa place.</p>
           <div className="pdp-price">
             <strong>{money(v.price)}</strong>
-            <span>Prix annoncé pour le projet</span>
+            <span>{demoPolicies.priceLabel}</span>
           </div>
           <p className="product-intro">{product.description}</p>
           <div className="atelier-configuration">
@@ -188,7 +188,7 @@ function ProductConfiguration({ product }: { product: Product }) {
               },
               {
                 title: 'Prix, livraison & démonstration',
-                text: `Prix annoncé pour le projet : ${announcedPrice}. Toutes les finitions utilisent ce montant dans la simulation ; les tarifs définitifs des versions en cuir vegan restent à confirmer. Aucun paiement ni livraison. Le tarif de livraison de 0 € est une hypothèse de calcul. Fiscalité, stocks et conditions de vente réels seront précisés avant lancement.`,
+                text: `${demoPolicies.priceNote} ${demoPolicies.shippingNote} Fiscalité, stocks, retours et conditions de vente réels seront précisés avant lancement.`,
               },
             ]}
           />

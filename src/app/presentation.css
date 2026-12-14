@@ -1,0 +1,94 @@
+.presentation-film {
+  padding-block: 70px;
+  background: #e7ebdf;
+}
+.presentation-film-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: clamp(35px, 7vw, 110px);
+  align-items: center;
+  max-width: 1200px;
+}
+.presentation-film h2 {
+  font-size: clamp(2.6rem, 4vw, 3.6rem);
+  line-height: 1.08;
+  margin: 18px 0 25px;
+}
+.presentation-film h2 em {
+  font-weight: 500;
+}
+.presentation-film-copy > p:not(.presentation-context) {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+.presentation-highlights {
+  display: grid;
+  gap: 12px;
+  padding-left: 20px;
+  margin-block: 26px;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.presentation-context {
+  border-left: 3px solid #83947b;
+  padding-left: 17px;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: #4c5c46;
+}
+.presentation-description {
+  margin-top: 23px;
+}
+.presentation-description summary {
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding-block: 12px;
+}
+.presentation-description p,
+.presentation-description li {
+  font-size: 0.875rem;
+  line-height: 1.85;
+}
+.presentation-description ol {
+  padding-left: 20px;
+  margin-top: 12px;
+}
+.presentation-description li + li {
+  margin-top: 10px;
+}
+.presentation-player {
+  margin: 0;
+  min-width: 0;
+}
+.presentation-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 9px;
+  background: #f0ece1;
+  box-shadow: 0 12px 35px #0e33231a;
+}
+.presentation-player figcaption {
+  margin-top: 15px;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: #4c5c46;
+}
+.presentation-player > a {
+  margin-top: 5px;
+}
+@media (max-width: 750px) {
+  .presentation-film {
+    padding-block: 43px;
+  }
+  .presentation-film-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .presentation-player {
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+}

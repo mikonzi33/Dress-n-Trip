@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-export const origin =
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://dress-n-trip-atelier.efeyilman18.chatgpt.site';
+export const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://dress-n-trip.vercel.app';
 export function pageMetadata(
   title: string,
   description: string,

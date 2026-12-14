@@ -57,7 +57,15 @@ Le projet prévoit une façade fine fermée par clips avec joint périphérique,
 
 Ces ajouts sont des **propositions de conception non validées, absentes du prototype photographié**. Le maintien des tenues pliées, l’accumulation de fibres et de peluches, les résidus ou marques sur les tissus, la compression des mousses, les clips et le joint doivent être testés. Aucune immobilité totale, étanchéité, propriété « sans peluches » ou résistance certifiée n’est garantie. La légèreté reste un objectif sans masse finale mesurée.
 
-## Logo et archives
+## Film de présentation fourni — 14 décembre 2026
+
+Le fichier fourni `VIDEO-2026-12-14-12-19-12.mp4` est servi sous `public/videos/dress-n-trip-presentation.mp4` : 70 secondes, 1080 × 1920, H.264/YUV420p, sans piste audio. Un remuxage sans réencodage place l’index en tête (`-c copy -movflags +faststart`) ; les scènes et textes d’origine sont conservés. Le fichier autonome est inclus dans le dépôt, sans dépendance au dossier WhatsApp source.
+
+`public/videos/dress-n-trip-poster.webp` est extrait à 13 secondes de ce même film. Le composant `src/components/presentation-film.tsx`, placé sous les photographies du prototype sur l’accueil, conserve le format portrait, les contrôles natifs et `preload="none"`, sans lecture automatique. Une description textuelle couvre les scènes et le lecteur est identifié comme film du projet.
+
+Les séquences animées décrivent un principe et ne valident pas des spécifications industrielles. Le contexte adjacent qualifie l’étanchéité, le maintien et la réduction du froissement comme des objectifs à tester. L’invitation au questionnaire dans le film n’est pas présentée comme une fonctionnalité du lecteur.
+
+## Logo et archives (sources précédentes)
 
 Le logo approuvé est conservé dans `assets/brand/dress-n-trip-logo.png` et servi depuis `public/images/brand/dress-n-trip-logo.png`.
 

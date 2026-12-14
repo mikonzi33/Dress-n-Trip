@@ -41,7 +41,15 @@ La personnalisation associe le choix de finition et un schéma interactif des de
 
 Les anciennes routes cabine et grand format restent générées avec une explication et la canonique Atelier. Les anciens SKU sont retirés du panier et des favoris à l’hydratation avec notification, sans conversion silencieuse. Les reçus de simulation déjà créés conservent leurs montants historiques. Le site reste en démonstration sans paiement ou expédition.
 
-## Prompts historiques (v3 et v4)
+## Contrôle documentaire — 14 décembre 2026
+
+Le guide pédagogique « Guide atelier PPE finance Dress n Trip - prix 34,99 € (corrigé) » comporte 19 pages. Les pages 1, 4 et 8 confirment le prix de base à 34,99 € TTC. Les pages 4 et 8 décrivent des coûts logistiques et une provision pour retours, sans définir un tarif client ni des modalités de retour. Le délai fournisseur de la page 5 est une hypothèse de paiement, pas un délai de livraison. Les modèles financiers, les volumes et les sources fournisseur génériques ne prouvent ni stock, ni partenariat, ni fabrication ou disponibilité.
+
+Conséquences : prix TTC explicite, aucun supplément de TVA au panier de démonstration, coût interne distinct de la livraison client, frais/délais/retours commerciaux encore à définir. Les quatre finitions gardent le montant de base pour la simulation ; les prix finaux vegan ne sont pas confirmés par ce guide. `src/lib/policies.ts` centralise les mentions communes. Le PDF et ses tableaux financiers ne sont pas publiés dans le dépôt ou le site.
+
+Le film fourni montre une photo présentée comme prototype imprimé en 3D et des animations de principe. Il est ajouté sans modifier ses scènes ; le contexte du lecteur distingue ces illustrations du modèle final à deux étagères et maintient les réserves sur les performances. Voir `ASSETS.md` pour sa provenance.
+
+## Prompts historiques (v3 et v4) — archives
 
 Outil intégré imagegen, aucun appel CLI. Le premier rendu ajustable a utilisé le dessin fourni et la photo réelle comme références de forme. L’étape plastique ci-dessous édite ce rendu ; la dernière étape conserve la structure et ajoute les détails demandés.
 

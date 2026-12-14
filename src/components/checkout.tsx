@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
+import { demoPolicies } from '@/lib/policies';
 import { useRouter } from 'next/navigation';
 import { useState, useSyncExternalStore } from 'react';
 import { ArrowRight, CheckCircle2, Info, LockKeyhole } from 'lucide-react';
@@ -154,9 +155,9 @@ export function Checkout() {
             <span className="radio-visual" />
             <div>
               <strong>Livraison de démonstration</strong>
-              <p>Aucune expédition. Tarif de 0 € simulé, délai non défini.</p>
+              <p>{demoPolicies.shippingNote}</p>
             </div>
-            <strong>0,00 €</strong>
+            <strong>{money(demoPolicies.shippingCents)}</strong>
           </div>
           <label className="checkbox-label checkout-consent">
             <input

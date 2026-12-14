@@ -6,6 +6,7 @@ import { Layers3, Luggage, ShieldCheck, PanelLeftClose, Grip, Sparkles, Plus } f
 import { currentVariant, variants, money, productHref } from '@/lib/catalog';
 import { designDetails } from '@/lib/product-design';
 import { AddToCart, FavoriteButton } from './shop-controls';
+import { demoPolicies } from '@/lib/policies';
 
 export function Hero() {
   return (
@@ -313,7 +314,7 @@ export function AtelierOffer() {
           <strong>{selectedFinish.color.name}</strong> · {selectedFinish.color.materialLabel}
         </p>
         <strong className="atelier-offer-price">{money(currentVariant.price)}</strong>
-        <span className="atelier-price-label">Prix annoncé pour le projet</span>
+        <span className="atelier-price-label">{demoPolicies.priceLabel}</span>
         <div className="atelier-offer-controls">
           <AddToCart variant={selectedFinish} />
           <FavoriteButton sku={selectedFinish.sku} />

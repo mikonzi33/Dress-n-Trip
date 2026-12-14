@@ -6,6 +6,8 @@ Une boutique française fonctionnelle en **Next.js App Router, TypeScript, React
 
 ## Démarrer
 
+La publication principale est [dress-n-trip.vercel.app](https://dress-n-trip.vercel.app/). Le prix de base du projet est exprimé **TTC** ; la livraison à 0 € est exclusivement une hypothèse de simulation, sans tarif ou délai client confirmé. Les textes partagés se trouvent dans `src/lib/policies.ts`.
+
 Node.js 22 ou 24 et npm sont recommandés. Aucun compte de service ni secret n’est requis.
 
 ```sh
@@ -35,6 +37,7 @@ Le build produit **`out/`**, un site statique avec du JavaScript React réelleme
 - Favoris persistants par SKU de finition, avec retrait et ajout de la configuration choisie au panier. Les anciennes sélections des modèles remplacés sont retirées à l’hydratation, avec une notification invitant à revoir le produit actuel. Pas de compte factice.
 - Commande de démonstration : formulaire français validé, récapitulatif, consentement explicite, annulation et succès exacts. Aucune saisie de carte.
 - Contact et newsletter : validation locale, retours d’état honnêtes, aucun envoi ou abonnement externe simulé.
+- Film de présentation fourni, intégré sous le prototype sur l’accueil : lecteur vertical natif, lancement volontaire, affiche locale et description textuelle accessible. Aucun téléchargement du MP4 avant lecture (`preload="none"`).
 - Histoire, savoir-faire, trois articles de conseils originaux, FAQ, livraison/retours et pages légales provisoires.
 - Métadonnées par page, canoniques, Open Graph, sitemap, robots, JSON-LD Product en développement **sans offre commerciale, stock, note ou avis inventé**.
 - Navigation clavier, fenêtres natives `dialog` avec Échap et gestion du focus, liens d’évitement, libellés accessibles, contraste vérifié et animations respectant `prefers-reduced-motion`.
@@ -131,6 +134,8 @@ Voir [docs/ASSETS.md](docs/ASSETS.md) pour les emplacements et [docs/ATELIER_DES
 
 ## Déploiement
 
+**Publication principale actuelle : Vercel**, à l’adresse https://dress-n-trip.vercel.app/, automatiquement depuis `main`. Les autres configurations conservées dans le dépôt ne changent pas ce choix. Le domaine Vercel est l’origine canonique par défaut ; `NEXT_PUBLIC_SITE_URL` peut le remplacer pour un futur domaine.
+
 **Sites :** `.openai/hosting.json` référence le projet de démonstration privé et le dossier `out`. Le code source exact doit être poussé vers le dépôt source du projet, puis l’archive du build est enregistrée et publiée avec les outils Sites. Conserver son `project_id` lors des mises à jour.
 
 **Vercel :** importer le dépôt GitHub, choisir Node 22/24, commande `npm run build`, sortie `out`, et définir `NEXT_PUBLIC_SITE_URL` sur le domaine retenu. `vercel.json` utilise `framework: null` (preset « Other ») pour servir l’export statique sans rechercher un manifeste serveur Next.js ; conserver ce réglage et les en-têtes de sécurité existants. Le déploiement reste entièrement statique et ne requiert aucun secret.
@@ -144,3 +149,9 @@ Cette version ne comporte volontairement aucune intégration Stripe incomplète 
 Les autres prérequis : identité commerciale et documents légaux validés, droits de marque, caractéristiques et essais du produit, photos finales, prix/TVA, stock, transport, retours, service client et prestataires de formulaires. La [checklist de lancement](docs/LAUNCH_CHECKLIST.md) conserve tous ces points ouverts. La démonstration ne revendique aucune certification, ancienneté de R&D, avis client ou partenariat commercial.
 
 Consulter [docs/HANDOFF.md](docs/HANDOFF.md) et [docs/VERIFICATION.md](docs/VERIFICATION.md) avant de reprendre le développement.
+
+## Vérification du guide financier et vidéo — 14 décembre 2026
+
+Le guide PPE corrigé confirme le prix public de base à 34,99 € TTC. Ses coûts de transport et provisions pour retours sont des hypothèses internes ; ils ne fixent pas les frais client, les délais ou les conditions de retour. La boutique garde ces éléments à confirmer, sans transformer le budget en politique commerciale. Les stocks prévisionnels, financements, sources fournisseur génériques et objectifs de ventes ne sont pas publiés comme des faits commerciaux. Le PDF n’est pas inclus dans les fichiers publics ou le dépôt.
+
+Le film fourni (`public/videos/dress-n-trip-presentation.mp4`, H.264, 70 secondes, sans audio) mêle photo du prototype et schémas de principe. Ses affirmations de protection contre l’eau et le froissement restent qualifiées comme des objectifs à tester dans le texte adjacent. Le fichier est remuxé sans réencodage pour placer l’index MP4 en tête ; son contenu visuel est préservé. L’affiche est une image extraite du film.

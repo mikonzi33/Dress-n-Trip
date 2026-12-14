@@ -47,3 +47,11 @@ Repères pour les prochains agents :
 - Verified: lint, typecheck, 17 tests métier/persistance, build statique (23 pages/réponses), 24 tests navigateur bureau/mobile avec axe réussis ; contrôles visuels complémentaires documentés dans VERIFICATION.md.
 - Memory: même base plastique fine, trois habillages vegan projetés. DNT-AT-01 conservé ; DNT-AT-KH/CF/CL ajoutés, chaque finition a son image et un lien ?couleur=. Le prix de base 3499 sert aux quatre simulations ; prix définitifs vegan à confirmer. Les curseurs sont une prévisualisation locale, pas une personnalisation stockée/commandée. Pièces visuellement métalliques = plastique peint argenté ; filetages/éléments porteurs à valider.
 - Next: valider les matières, finitions, poids, assemblages, maintien et étanchéité sur prototype ; conserver démo et réserves sur les performances. Sources/prompts v5 dans ASSETS.md et IMAGE_PROMPTS_VEGAN.md.
+
+## 2026-12-14 12:53 - Codex
+
+- Task: intégrer le film fourni dans la partie basse de l’accueil et contrôler les informations commerciales contre le guide PPE corrigé.
+- Changed: lecteur vidéo portrait avec affiche/description accessible et chargement volontaire, mentions TTC et livraison/retours partagées dans policies.ts, FAQ/CGV/panier/commande alignés, origine canonique Vercel et documentation des sources. PDF non publié.
+- Verified: vidéo 70 s H.264 sans audio inspectée, pages pertinentes du PDF rendues/contrôlées, lint/typecheck/17 tests métier/build (23 pages) réussis, 28 tests navigateur bureau/mobile avec axe réussis ; lecture réelle, absence de téléchargement avant lecture, HTTP 206 et aperçu visuel vérifiés.
+- Memory: le prix public du guide est TTC. Ses coûts logistiques et provisions pour retours ne fixent pas les tarifs/délais/conditions client ; les délais fournisseur concernent le paiement. Le film illustre des objectifs non testés, sans valider étanchéité/anti-froissement. Vercel est la publication principale demandée ; ne pas synchroniser Sites sans demande.
+- Next: confirmer les véritables modalités de livraison/retour, la fiscalité/facturation et les performances avant vente ; conserver le mode démo et les réserves adjacentes au film.

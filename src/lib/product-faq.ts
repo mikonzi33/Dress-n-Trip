@@ -1,3 +1,5 @@
+import { demoPolicies } from './policies';
+
 export const productFaq = [
   {
     title: 'Comment se règlent les étagères du module ?',
@@ -30,6 +32,10 @@ export const productFaq = [
   {
     title: 'Le module sera-t-il léger ?',
     text: 'La légèreté est une priorité de conception pour la base plastique et les habillages vegan fins envisagés. Aucun poids final, polymère, revêtement ou niveau de charge n’est encore validé. Ils seront précisés après essais sur une version complète. Les quatre finitions sont des projections de ce même modèle ; d’autres formats restent à l’étude. Les vêtements, la valise et les décors ne sont pas inclus.',
+  },
+  {
+    title: 'Le prix inclut-il les taxes et la livraison ?',
+    text: `${demoPolicies.priceNote} ${demoPolicies.shippingNote} Le coût de transport du prévisionnel est une hypothèse interne, pas un tarif de livraison client.`,
   },
   {
     title: 'Puis-je passer une vraie commande ?',

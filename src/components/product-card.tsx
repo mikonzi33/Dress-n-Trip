@@ -38,7 +38,7 @@ export function ProductCard({
           Deux étagères réglables, trois espaces et un blocage intérieur à vis.
         </p>
         <strong className="card-price">{money(initial.price)}</strong>
-        <span className="price-note">Prix annoncé · Achat simulé uniquement</span>
+        <span className="price-note">Base projet TTC · Achat simulé uniquement</span>
         <AddToCart variant={initial} compact />
       </div>
     </article>

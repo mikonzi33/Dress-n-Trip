@@ -8,6 +8,7 @@ import { origin } from '@/lib/seo';
 import './globals.css';
 import './atelier.css';
 import './configurator.css';
+import './presentation.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),

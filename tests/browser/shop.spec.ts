@@ -63,6 +63,53 @@ test('homepage presents the new Atelier direction without horizontal overflow', 
   await expect(details.locator('.detail-description')).toContainText('micro-déplacements');
 });
 
+test('project film plays on demand with an accessible text alternative', async ({ page }) => {
+  const mediaRequests: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().endsWith('/videos/dress-n-trip-presentation.mp4'))
+      mediaRequests.push(request.url());
+  });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  const video = page.getByLabel('Film de présentation Dress’n Trip', { exact: true });
+  await expect(video).toHaveAttribute('preload', 'none');
+  await expect(video).toHaveAttribute('controls', '');
+  expect(await video.evaluate((node: HTMLVideoElement) => node.autoplay)).toBe(false);
+  expect(mediaRequests).toHaveLength(0);
+  await video.scrollIntoViewIfNeeded();
+  await page.getByText('Lire la description de la vidéo', { exact: true }).click();
+  await expect(page.locator('.presentation-description')).toContainText('sans piste audio');
+  await expect(page.locator('#presentation-context')).toContainText('objectifs à tester');
+  await video.evaluate((node: HTMLVideoElement) => node.play());
+  await expect
+    .poll(() => video.evaluate((node: HTMLVideoElement) => node.currentTime))
+    .toBeGreaterThan(0.1);
+  expect(await video.evaluate((node: HTMLVideoElement) => node.duration)).toBeCloseTo(70, 0);
+  await video.evaluate((node: HTMLVideoElement) => node.pause());
+  const media = await page.request.get('/videos/dress-n-trip-presentation.mp4', {
+    headers: { Range: 'bytes=0-2047' },
+  });
+  expect(media.status()).toBe(206);
+  expect(media.headers()['content-type']).toContain('video/mp4');
+  expect(media.headers()['content-range']).toMatch(/^bytes 0-2047\//);
+});
+
+test('project price and customer delivery conditions stay distinct from cost assumptions', async ({
+  page,
+}) => {
+  await page.goto('/livraison-retours/');
+  await expect(page.locator('main')).toContainText('coût logistique interne');
+  await expect(page.locator('main')).toContainText('ne confirme pas une livraison offerte');
+  await expect(page.locator('main')).toContainText('ne sont pas des délais de livraison client');
+  await expect(page.locator('main')).toContainText('ne constitue pas une politique de retour');
+  await page.goto(PRODUCT_URL);
+  await expect(page.locator('.pdp-price')).toContainText('TTC');
+  await page.locator('.buy-row').getByRole('button', { name: 'Ajouter au panier' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Votre panier' });
+  await expect(drawer).toContainText('Les frais client et les délais réels restent à définir');
+  await expect(drawer.locator('.summary-total strong')).toContainText('34,99');
+});
+
 test('current product gallery, persistent cart and quantities use the new price', async ({
   page,
 }) => {

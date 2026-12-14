@@ -1,8 +1,10 @@
-# Vérification Atelier personnalisable et vegan — 13 décembre 2026
+# Vérification vidéo et politiques du projet — 14 décembre 2026
 
 - `npm run lint`, `npm run typecheck`, `npm test` : réussis, **17 tests** métier et persistance.
 - `npm run build` : réussi, **23 pages/réponses statiques générées**, dont la nouvelle fiche Atelier et les deux anciennes routes conservées comme alias.
-- `PLAYWRIGHT_CHANNEL=chrome npm run test:browser` : **24 cas réussis** sur le bureau 1440 × 1000 et le mobile 390 × 844. Galerie, choix de finition et URL persistante, curseurs au clavier, recherche/filtres, ancien stockage, favoris, panier et commande de démonstration vérifiés.
+- `PLAYWRIGHT_CHANNEL=chrome npm run test:browser` : **28 cas réussis** sur le bureau 1440 × 1000 et le mobile 390 × 844. Galerie, choix de finition, curseurs au clavier, recherche/filtres, stockage, favoris, panier et commande de démonstration vérifiés.
+- Film : aucun téléchargement du MP4 avant lecture, lecture réelle avec progression du temps, durée 70 secondes, contrôles natifs, absence d’autoplay, description accessible et réponse HTTP 206 aux requêtes de plage vérifiés aux deux tailles.
+- Politiques : prix projet TTC, coût interne distinct d’un tarif client, aucun délai fournisseur présenté comme délai de livraison, retours non inventés. Le total de simulation reste 3499 centimes pour une unité, avec livraison simulée à zéro. Origine canonique par défaut mise à jour vers Vercel.
 - Prix de référence : **3499 centimes** ; deux unités = 6998, trois = 10497. Reçu de démo sans coordonnées personnelles confirmé.
 - Tiroirs/modales et Échap vérifiés ; aucune violation axe A/AA détectée sur accueil, catalogue, fiche Atelier et commande vide aux deux tailles testées.
 - Captures accueil et fiche produit dans `docs/qa/`. Le mobile met le visuel du produit avant le texte du héros. Les captures attendent le chargement/décodage de toutes les images principales, y compris celles chargées au défilement. Les scénarios accueil et sélection de finition ont été rejoués pour ces captures : 4 cas réussis.
